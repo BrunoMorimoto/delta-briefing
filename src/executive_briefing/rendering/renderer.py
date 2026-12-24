@@ -17,8 +17,9 @@ _MAX_SUBJECT_HEADLINE_LEN = 140
 _WORDS_PER_MINUTE = 190
 _NUMBER_DOT_RE = re.compile(r"(\d+)\.(\d+)")
 _HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-_TAG_GAP_RE = re.compile(r">\s+<")
-_LINE_WS_RE = re.compile(r"\n[ \t]+")
+_LEADING_WS_RE = re.compile(r"^[ \t]+", re.MULTILINE)
+_TRAILING_WS_RE = re.compile(r"[ \t]+\n")
+_MULTI_NEWLINE_RE = re.compile(r"\n{2,}")
 
 _WEEKDAYS_PT = (
     "Segunda-feira",
@@ -134,10 +135,11 @@ def get_delta_color(delta: str | None, polarity: str = "neutral") -> str:
 
 
 def _compact_email_html(html: str) -> str:
-    """Remove HTML comments and redundant inter-tag whitespace to stay well under Gmail limits."""
+    """Remove HTML comments and line indentation without stripping inline tag spacing."""
     without_comments = _HTML_COMMENT_RE.sub("", html)
-    compacted = _TAG_GAP_RE.sub("><", without_comments)
-    compacted = _LINE_WS_RE.sub("\n", compacted)
+    compacted = _LEADING_WS_RE.sub("", without_comments)
+    compacted = _TRAILING_WS_RE.sub("\n", compacted)
+    compacted = _MULTI_NEWLINE_RE.sub("\n", compacted)
     return compacted.strip()
 
 

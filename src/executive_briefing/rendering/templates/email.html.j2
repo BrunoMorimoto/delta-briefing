@@ -112,10 +112,7 @@
                             {{ ind.value | fmt_indicator(ind.unit) }}
                           </div>
                           <div style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:11px;margin-top:3px;color:#64748b;">
-                            {% if ind.delta %}
-                              <span style="color:{{ ind.delta | delta_color(ind.delta_polarity) }};font-weight:700;">{{ ind.delta | fmt_delta_pt }}</span>
-                            {% endif %}
-                            <span style="font-family:inherit;color:#94a3b8;"> &middot; {{ ind.reference_date[:5] }}</span>
+                            {% if ind.delta %}<span style="color:{{ ind.delta | delta_color(ind.delta_polarity) }};font-weight:700;">{{ ind.delta | fmt_delta_pt }}</span>{% endif %}<span style="font-family:inherit;color:#94a3b8;">{% if ind.delta %}&nbsp;&middot;&nbsp;{% endif %}{{ ind.reference_date[:5] }}</span>
                           </div>
                         </td>
                       </tr>
@@ -134,11 +131,9 @@
               {% if anchor_indicators and pulse_indicators %}
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="dm-card" style="margin-top:4px;background-color:#eff3f8;border-radius:8px;">
                 <tr>
-                  <td class="dm-body" style="padding:9px 14px;font-size:12px;color:#334155;line-height:1.5;">
-                    <span class="dm-subtle" style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#64748b;margin-right:8px;">Âncora macro</span>
-                    {% for anc in anchor_indicators %}
-                      <span style="white-space:nowrap;"><strong>{{ anc.name }}</strong> <span class="dm-text" style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:#0f172a;">{{ anc.value | fmt_indicator(anc.unit) }}</span></span>{% if not loop.last %}<span style="color:#94a3b8;"> &nbsp;&middot;&nbsp; </span>{% endif %}
-                    {% endfor %}
+                  <td class="dm-body" style="padding:10px 14px;font-size:12px;color:#334155;line-height:1.65;">
+                    <span class="dm-subtle" style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#64748b;padding-right:10px;">Âncora macro</span>
+                    {% for anc in anchor_indicators %}<span style="white-space:nowrap;"><strong>{{ anc.name }}</strong>&nbsp;<span class="dm-text" style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:#0f172a;">{{ anc.value | fmt_indicator(anc.unit) }}</span></span>{% if not loop.last %}<span style="color:#94a3b8;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>{% endif %}{% endfor %}
                   </td>
                 </tr>
               </table>
@@ -310,19 +305,10 @@
                       <tr>
                         <td valign="top" class="dm-subtle" style="font-size:12px;line-height:1.5;color:#64748b;">
                           {% if topic.sources %}
-                          <strong>Fontes:</strong>
-                          {% for src in topic.sources %}
-                            {% set href = src.url | safe_url %}
-                            {% if href %}
-                              <a href="{{ href }}" class="dm-link" style="color:#1e40af;text-decoration:none;font-weight:600;">{{ src.source_name }}</a>{% if not loop.last %}, {% endif %}
-                            {% else %}
-                              <span>{{ src.source_name }}</span>{% if not loop.last %}, {% endif %}
-                            {% endif %}
-                          {% endfor %}
+                          <strong>Fontes:</strong> {% for src in topic.sources %}{% set href = src.url | safe_url %}{% if href %}<a href="{{ href }}" class="dm-link" style="color:#1e40af;text-decoration:none;font-weight:600;">{{ src.source_name }}</a>{% else %}<span>{{ src.source_name }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
                           {% endif %}
                           {% if topic.confidence_note %}
-                          <span style="display:inline-block;margin-left:6px;background-color:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;">Fonte única</span>
-                          <span class="dm-subtle" style="font-size:11px;color:#94a3b8;">&middot; aguardar confirmação independente</span>
+                          <span style="display:inline-block;margin-left:6px;background-color:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;">Fonte única</span>&nbsp;<span class="dm-subtle" style="font-size:11px;color:#94a3b8;">&middot;&nbsp;aguardar confirmação independente</span>
                           {% endif %}
                         </td>
                         <td align="right" valign="top" style="white-space:nowrap;padding-left:10px;font-size:11.5px;">
@@ -349,16 +335,8 @@
                 {% set href = note.url | safe_url %}
                 {% set rtheme = note.pillar | pillar_theme %}
                 <tr>
-                  <td class="dm-body dm-border" style="padding:10px 0;{% if not loop.last %}border-bottom:1px solid #e2e8f0;{% endif %}font-size:14px;line-height:1.6;color:#334155;">
-                    <span style="display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:{{ rtheme.text }};background-color:{{ rtheme.bg }};padding:2px 7px;border-radius:99px;margin-right:6px;">
-                      {{ note.pillar_label }}
-                    </span>
-                    <strong class="dm-text" style="color:#0f172a;">{{ note.title }}</strong> &mdash; {{ note.summary }}
-                    {% if href %}
-                      <a href="{{ href }}" class="dm-link" style="color:#1e40af;text-decoration:none;font-size:12.5px;font-weight:600;">[{{ note.source_name }}]</a>
-                    {% else %}
-                      <span class="dm-subtle" style="color:#64748b;font-size:12.5px;">[{{ note.source_name }}]</span>
-                    {% endif %}
+                  <td class="dm-body dm-border" style="padding:11px 0;{% if not loop.last %}border-bottom:1px solid #e2e8f0;{% endif %}font-size:14px;line-height:1.65;color:#334155;">
+                    <span style="display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:{{ rtheme.text }};background-color:{{ rtheme.bg }};padding:2px 7px;border-radius:99px;margin-right:6px;">{{ note.pillar_label }}</span> <strong class="dm-text" style="color:#0f172a;">{{ note.title }}</strong> &mdash; {{ note.summary }} {% if href %}<a href="{{ href }}" class="dm-link" style="color:#1e40af;text-decoration:none;font-size:12.5px;font-weight:600;">[{{ note.source_name }}]</a>{% else %}<span class="dm-subtle" style="color:#64748b;font-size:12.5px;">[{{ note.source_name }}]</span>{% endif %}
                   </td>
                 </tr>
                 {% endfor %}

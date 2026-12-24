@@ -162,6 +162,11 @@ def test_render_html_delta_identity_and_security() -> None:
     assert "Evolução" in html
     assert "Fonte única" in html
     assert "aguardar confirmação independente" in html
+    # Regression: inline tag spacing must never be stripped by HTML compaction.
+    assert "<strong>Selic Meta</strong>&nbsp;<span" in html
+    assert "<strong>Selic Meta</strong><span" not in html
+    assert "<strong>Fontes:</strong> " in html
+    assert "<strong>Fontes:</strong><a" not in html
     # No backend/algorithm jargon exposed to the reader.
     assert "anti-viés" not in html.lower()
     assert "triagem semântica" not in html.lower()

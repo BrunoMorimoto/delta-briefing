@@ -167,6 +167,10 @@ def test_render_html_delta_identity_and_security() -> None:
     assert "<strong>Selic Meta</strong><span" not in html
     assert "<strong>Fontes:</strong> " in html
     assert "<strong>Fontes:</strong><a" not in html
+    # Regression: equal-height side-by-side cards with spacer columns.
+    assert "stack-card" in html
+    assert "stack-gap" in html
+    assert "border-collapse:separate" in html
     # No backend/algorithm jargon exposed to the reader.
     assert "anti-viés" not in html.lower()
     assert "triagem semântica" not in html.lower()

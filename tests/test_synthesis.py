@@ -21,7 +21,12 @@ from executive_briefing.models import (
 )
 from executive_briefing.processing.clustering import cluster_articles
 from executive_briefing.processing.triage import TriagedBundle
-from executive_briefing.synthesis.auditor import audit_briefing, check_number_preservation
+from executive_briefing.synthesis.auditor import (
+    audit_briefing,
+    check_number_preservation,
+    detect_temporal_contradictions,
+    detect_ungrounded_numbers,
+)
 from executive_briefing.synthesis.base import SynthesisError, parse_json_response
 from executive_briefing.synthesis.engine import BriefingSynthesizer
 from executive_briefing.synthesis.providers import (
@@ -455,6 +460,81 @@ def test_audit_briefing_detects_english_leak_without_false_positives() -> None:
     lang_warnings = [w for w in audited.quality_warnings if "Non-Portuguese" in w]
     assert len(lang_warnings) == 1
     assert "Federal Reserve holds benchmark rate steady" in lang_warnings[0]
+
+
+def test_detect_temporal_contradictions_catches_past_extensions_and_ignores_past_metrics() -> None:
+    ed_date = date(2026, 12, 24)
+    bad = (
+        "Os EUA e a China prorrogaram o acordo comercial até 10 de julho de 2026. "
+        "A votação está prevista para agosto de 2026."
+    )
+    issues = detect_temporal_contradictions(bad, ed_date)
+    assert len(issues) == 2
+
+    good = (
+        "A inflação acumulada até novembro de 2026 ficou em 4,82%. "
+        "O acordo foi prorrogado até 10 de julho de 2027 e o leilão está marcado para 28/01/2027. "
+        "Vigência prevista para dezembro de 2026."
+    )
+    assert detect_temporal_contradictions(good, ed_date) == []
+
+
+def test_detect_ungrounded_numbers_flags_invented_figures_and_allows_rounding() -> None:
+    source = build_demo_articles()[:1][0].model_copy(
+        update={
+            "title": "Minimum wage rises to R$ 1,743 in 2027",
+            "summary": "Adjustment of 7.53% injects R$ 97.9 billion into the economy.",
+            "content": "",
+        }
+    )
+    topic = BriefingTopic(
+        pillar=Pillar.MACRO_MARKETS,
+        title="Reajuste do mínimo",
+        bluf="Salário sobe para R$ 1.743 (+7,53%) e injeta R$ 98 bilhões em 2027.",
+        facts=["Outro valor não citado é R$ 245 milhões e alta inventada de 19,4%."],
+    )
+    ungrounded = detect_ungrounded_numbers(topic, [source], indicators=[])
+    assert "19,4%" in ungrounded
+    assert "245" in ungrounded
+    assert "1.743" not in ungrounded
+    assert "7,53%" not in ungrounded
+    assert "98" not in ungrounded
+
+
+def test_editorial_refiner_allows_year_fix_when_resolving_temporal_contradiction() -> None:
+    draft = DailyBriefing(
+        edition_date=date(2026, 12, 24),
+        headline="Trégua EUA-China",
+        topics=[
+            BriefingTopic(
+                pillar=Pillar.POLITICS_REGULATION,
+                region="GLOBAL",
+                title="EUA e China estendem trégua",
+                bluf="Países prorrogaram o acordo até 10 de julho de 2026.",
+                facts=["Acordo estendido até 10 de julho de 2026."],
+            )
+        ],
+    )
+
+    class YearFixingEditor:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt, user_prompt
+            return {
+                "headline": "Trégua EUA-China até 2027",
+                "executive_summary": ["Acordo estendido até 10 de julho de 2027."],
+                "topics": [
+                    {
+                        "title": "EUA e China estendem trégua",
+                        "bluf": "Países prorrogaram o acordo até 10 de julho de 2027.",
+                        "facts": ["Acordo estendido até 10 de julho de 2027."],
+                    }
+                ],
+                "radar": [],
+            }
+
+    refined, warnings = EditorialRefiner(provider=YearFixingEditor()).refine(draft)
+    assert "10 de julho de 2027" in refined.topics[0].bluf
+    assert warnings == []
 
 
 def test_synthesizer_legacy_errors_on_missing_prompt_and_bad_schema(tmp_path: Path) -> None:

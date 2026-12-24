@@ -32,8 +32,9 @@ from executive_briefing.processing.triage import (
     TriageEngine,
 )
 from executive_briefing.rendering.renderer import BriefingRenderer
-from executive_briefing.synthesis.auditor import audit_briefing
+from executive_briefing.synthesis.auditor import audit_briefing, collect_topic_critical_issues
 from executive_briefing.synthesis.engine import (
+    DEFAULT_CORRECTOR_PROMPT_PATH,
     DEFAULT_PROMPT_PATH,
     DEFAULT_RADAR_PROMPT_PATH,
     DEFAULT_TOPIC_PROMPT_PATH,
@@ -96,6 +97,7 @@ class BriefingPipeline:
         prompt_path: Path = DEFAULT_PROMPT_PATH,
         topic_prompt_path: Path = DEFAULT_TOPIC_PROMPT_PATH,
         radar_prompt_path: Path = DEFAULT_RADAR_PROMPT_PATH,
+        corrector_prompt_path: Path = DEFAULT_CORRECTOR_PROMPT_PATH,
         triage_prompt_path: Path = DEFAULT_TRIAGE_PROMPT_PATH,
         triage_map_prompt_path: Path = DEFAULT_TRIAGE_MAP_PROMPT_PATH,
         clarity_prompt_path: Path = DEFAULT_CLARITY_PROMPT_PATH,
@@ -143,6 +145,7 @@ class BriefingPipeline:
             prompt_path=prompt_path,
             topic_prompt_path=topic_prompt_path,
             radar_prompt_path=radar_prompt_path,
+            corrector_prompt_path=corrector_prompt_path,
         )
         self._refiner = refiner or EditorialRefiner(
             provider=create_llm_provider(
@@ -367,18 +370,111 @@ class BriefingPipeline:
         )
 
         # Stage 5: Clarity & Layman-Readability Editor.
+        edit_warnings: list[str] = []
         if self._settings.enable_clarity_editor:
-            refined_briefing, _edit_warnings = self._refiner.refine(draft_briefing)
+            refined_briefing, edit_warnings = self._refiner.refine(draft_briefing)
         else:
             refined_briefing = draft_briefing
 
-        # Stage 6: Final grounded audit & telemetry stamp aligned with published items.
+        # Stage 6A: Surgical self-correction loop for critical temporal/factual/language issues.
         allowed_articles = [
             article
             for bundle in (*topic_bundles, *triage_outcome.radar)
             for article in bundle.articles
         ]
-        briefing = audit_briefing(refined_briefing, allowed_articles)
+        allowed_by_url: dict[str, list[RawArticle]] = {}
+        for article in allowed_articles:
+            if article.url:
+                allowed_by_url.setdefault(normalize_url(article.url), []).append(article)
+
+        corrected_topics = list(refined_briefing.topics)
+        any_corrected = False
+        correction_warnings: list[str] = []
+        for idx, topic in enumerate(corrected_topics):
+            matched_sources: list[RawArticle] = []
+            for citation in topic.sources:
+                if citation.url:
+                    matched_sources.extend(allowed_by_url.get(normalize_url(citation.url), []))
+            issues = collect_topic_critical_issues(
+                topic,
+                target_date,
+                matched_sources,
+                refined_briefing.indicators,
+            )
+            if not issues:
+                continue
+            logger.info(
+                "Attempting surgical self-correction for topic '%s' (%d issue(s))",
+                topic.title,
+                len(issues),
+            )
+            candidate = self._synthesizer.correct_topic(
+                edition_date=target_date,
+                topic=topic,
+                source_articles=matched_sources,
+                issues=issues,
+                indicators=refined_briefing.indicators,
+            )
+            if candidate is None:
+                continue
+            new_issues = collect_topic_critical_issues(
+                candidate,
+                target_date,
+                matched_sources,
+                refined_briefing.indicators,
+            )
+            if len(new_issues) < len(issues):
+                corrected_topics[idx] = candidate
+                any_corrected = True
+                logger.info(
+                    "Self-corrected topic '%s' (issues %d -> %d)",
+                    candidate.title,
+                    len(issues),
+                    len(new_issues),
+                )
+            else:
+                msg = (
+                    f"Self-correction did not reduce issues for '{topic.title}' "
+                    f"({len(issues)} -> {len(new_issues)}); keeping draft."
+                )
+                logger.warning(msg)
+                correction_warnings.append(msg)
+
+        # Stage 6B re-runs full content checks, so drop stale pre-correction content warnings.
+        _reaudited_prefixes = (
+            "Temporal contradiction:",
+            "Ungrounded number(s)",
+            "Non-Portuguese (English)",
+            "Boilerplate phrasing",
+        )
+        persistent_draft_warnings = [
+            w for w in draft_briefing.quality_warnings if not w.startswith(_reaudited_prefixes)
+        ]
+        pre_audit_warnings = [
+            *persistent_draft_warnings,
+            *edit_warnings,
+            *correction_warnings,
+        ]
+        summary_sync_needed = any_corrected or any(
+            "reverted to grounded draft" in w for w in edit_warnings
+        )
+        final_summary = (
+            [t.bluf or t.title for t in corrected_topics[:4]]
+            if summary_sync_needed and corrected_topics
+            else refined_briefing.executive_summary
+        )
+
+        # Stage 6B: Final grounded audit & telemetry stamp aligned with published items.
+        briefing = audit_briefing(
+            refined_briefing.model_copy(
+                update={
+                    "topics": corrected_topics,
+                    "executive_summary": final_summary,
+                    "quality_warnings": pre_audit_warnings,
+                }
+            ),
+            allowed_articles,
+        )
 
         url_to_source_id: dict[str, str] = {
             normalize_url(article.url): article.source_id

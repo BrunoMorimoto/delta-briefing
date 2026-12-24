@@ -22,6 +22,7 @@ from executive_briefing.processing.triage import (
 )
 from executive_briefing.synthesis.base import SynthesisError
 from executive_briefing.synthesis.engine import (
+    DEFAULT_CORRECTOR_PROMPT_PATH,
     DEFAULT_PROMPT_PATH,
     DEFAULT_RADAR_PROMPT_PATH,
     DEFAULT_TOPIC_PROMPT_PATH,
@@ -221,6 +222,7 @@ def _handle_validate_config(args: argparse.Namespace) -> int:
         ("triage_map", DEFAULT_TRIAGE_MAP_PROMPT_PATH),
         ("topic_worker", DEFAULT_TOPIC_PROMPT_PATH),
         ("radar_worker", DEFAULT_RADAR_PROMPT_PATH),
+        ("topic_corrector", DEFAULT_CORRECTOR_PROMPT_PATH),
         ("clarity_editor", DEFAULT_CLARITY_PROMPT_PATH),
     )
     for label, prompt_path in required_prompts:

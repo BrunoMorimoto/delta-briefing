@@ -171,3 +171,64 @@ def test_pipeline_filters_previously_covered_urls_from_recent_memory(tmp_path: P
         src.url for topic in result.briefing.topics for src in topic.sources
     ]
     assert already_seen_url not in emitted_urls
+
+
+def test_pipeline_self_corrects_temporal_contradiction_before_delivery(tmp_path: Path) -> None:
+    import json
+
+    from executive_briefing.models import Pillar, RawArticle
+    from executive_briefing.synthesis.providers import MockLLMProvider
+
+    articles = [
+        RawArticle(
+            source_id="cnbc-world",
+            source_name="CNBC World",
+            pillar=Pillar.POLITICS_REGULATION,
+            region="GLOBAL",
+            source_type="wire",
+            title="US and China extend trade truce through July 10",
+            url="https://www.cnbc.com/2026/12/23/trade-truce-test.html",
+            summary="Agreement set to expire Jan 10 extended six months through July 10.",
+        )
+    ]
+
+    mock = MockLLMProvider()
+
+    class TemporalErrorProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            payload = json.loads(user_prompt)
+            if "single_topic_event" in payload:
+                base = mock.generate_json(system_prompt, user_prompt)
+                base["bluf"] = "EUA e China prorrogaram o acordo até 10 de julho de 2026."
+                base["facts"] = ["Acordo estendido até 10 de julho de 2026."]
+                return base
+            if "detected_issues" in payload:
+                fixed = dict(payload["draft_topic"])
+                fixed["bluf"] = "EUA e China prorrogaram o acordo até 10 de julho de 2027."
+                fixed["facts"] = ["Acordo estendido até 10 de julho de 2027."]
+                return fixed
+            return mock.generate_json(system_prompt, user_prompt)
+
+    provider = TemporalErrorProvider()
+    settings = Settings(
+        _env_file=None,
+        llm_provider="mock",
+        email_provider="dry_run",
+        enable_article_enrichment=False,
+        enable_clarity_editor=False,
+    )
+    pipeline = BriefingPipeline(
+        settings=settings,
+        sources_config=load_sources_config(Path("config/sources.yaml")),
+        archive_dir=tmp_path / "archive",
+        preview_path=tmp_path / "preview.html",
+        synthesizer=BriefingSynthesizer(provider=provider),
+    )
+    result = pipeline.run(
+        edition_date=date(2026, 12, 24),
+        articles=articles,
+        indicators=build_demo_indicators(),
+    )
+    assert "10 de julho de 2027" in result.briefing.topics[0].bluf
+    assert "10 de julho de 2027" in result.briefing.executive_summary[0]
+    assert not any("Temporal contradiction" in w for w in result.briefing.quality_warnings)

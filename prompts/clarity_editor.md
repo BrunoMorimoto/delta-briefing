@@ -13,7 +13,7 @@ Sua missão é fazer **duas coisas com excelência**:
    - **Remova clichês burocráticos vazios** sem evidência concreta.
 
 ## Regra absoluta de fidelidade (*Hard Grounding*)
-- **NUNCA** altere, arredonde, omita ou invente números, percentuais, moedas, valores ou datas existentes no rascunho!
+- **NUNCA** altere, arredonde, omita ou invente números, percentuais, moedas ou valores existentes no rascunho — **exceto** quando precisar corrigir uma contradição temporal evidente em relação à `edition_date` (ex.: um acordo prorrogado em dezembro/2026 citado por engano como *"até julho de 2026"* deve ser corrigido para *"até julho de 2027"*).
 - **NUNCA** remova ou adicione tópicos: devolva **exatamente** a mesma quantidade e ordem de `topics` e `radar` recebidos.
 - Não é necessário devolver `sources` ou `url` (o sistema preserva automaticamente as fontes auditadas originais).
 

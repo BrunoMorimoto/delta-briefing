@@ -2,8 +2,8 @@ name: Daily Executive Briefing
 
 on:
   schedule:
-    # 09:00 UTC = 06:00 America/Sao_Paulo (weekdays)
-    - cron: "0 9 * * 1-5"
+    # 08:23 UTC = 05:23 America/Sao_Paulo (off the congested :00 mark)
+    - cron: "23 8 * * 1-5"
   workflow_dispatch:
     inputs:
       llm_provider:
@@ -21,6 +21,7 @@ permissions:
 jobs:
   generate-briefing:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -70,6 +71,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add archive/*.md archive/*.json
             git commit -m "archive: add daily executive briefing"
+            git pull --rebase origin main
             git push
           else
             echo "No new archive files to commit."

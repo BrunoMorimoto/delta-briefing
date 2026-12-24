@@ -30,6 +30,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_PROMPT_PATH = Path("prompts/anti_bias_briefing.md")
 DEFAULT_TOPIC_PROMPT_PATH = Path("prompts/topic_worker.md")
 DEFAULT_RADAR_PROMPT_PATH = Path("prompts/radar_worker.md")
+DEFAULT_CORRECTOR_PROMPT_PATH = Path("prompts/topic_corrector.md")
 
 
 class _RadarPayload(BaseModel):
@@ -64,6 +65,7 @@ class BriefingSynthesizer:
         prompt_path: Path = DEFAULT_PROMPT_PATH,
         topic_prompt_path: Path = DEFAULT_TOPIC_PROMPT_PATH,
         radar_prompt_path: Path = DEFAULT_RADAR_PROMPT_PATH,
+        corrector_prompt_path: Path = DEFAULT_CORRECTOR_PROMPT_PATH,
         max_clusters: int = 20,
         max_workers: int = 2,
     ) -> None:
@@ -71,8 +73,69 @@ class BriefingSynthesizer:
         self._prompt_path = prompt_path
         self._topic_prompt_path = topic_prompt_path
         self._radar_prompt_path = radar_prompt_path
+        self._corrector_prompt_path = corrector_prompt_path
         self._max_clusters = max_clusters
         self._max_workers = max_workers
+
+    def correct_topic(
+        self,
+        *,
+        edition_date: date,
+        topic: BriefingTopic,
+        source_articles: list[RawArticle],
+        issues: list[str],
+        indicators: list[MarketIndicator],
+    ) -> BriefingTopic | None:
+        """Run one surgical fact-check & temporal correction pass for a single flagged topic."""
+        if not self._corrector_prompt_path.exists():
+            logger.warning(
+                "Corrector prompt not found (%s); skipping surgical correction",
+                self._corrector_prompt_path,
+            )
+            return None
+
+        system_prompt = self._corrector_prompt_path.read_text(encoding="utf-8")
+        payload: dict[str, Any] = {
+            "edition_date": edition_date.isoformat(),
+            "detected_issues": issues,
+            "draft_topic": topic.model_dump(),
+            "indicators": [ind.model_dump() for ind in indicators],
+            "source_articles": [
+                _serialize_article_for_synthesis(article, include_content=True)
+                for article in source_articles[:4]
+            ],
+        }
+        try:
+            raw = self._provider.generate_json(
+                system_prompt,
+                json.dumps(payload, ensure_ascii=False, indent=2),
+            )
+            corrected = BriefingTopic.model_validate(raw)
+        except (SynthesisError, ValidationError, RuntimeError) as exc:
+            logger.warning("Surgical correction failed for '%s': %s", topic.title, exc)
+            return None
+
+        allowed_urls = {normalize_url(a.url) for a in source_articles if a.url} | {
+            normalize_url(c.url) for c in topic.sources if c.url
+        }
+        valid_sources = [
+            src
+            for src in corrected.sources
+            if src.url and (not allowed_urls or normalize_url(src.url) in allowed_urls)
+        ]
+        if not valid_sources:
+            valid_sources = list(topic.sources)
+
+        return corrected.model_copy(
+            update={
+                "pillar": topic.pillar,
+                "region": topic.region,
+                "status": topic.status,
+                "relevance_score": topic.relevance_score,
+                "full_text_enriched": topic.full_text_enriched,
+                "sources": valid_sources,
+            }
+        )
 
     def synthesize_from_triage(
         self,

@@ -4,13 +4,19 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, Field, ValidationError
 
 from executive_briefing.models import BriefingTopic, DailyBriefing, Perspective, RadarNote
-from executive_briefing.synthesis.auditor import check_number_preservation, extract_key_numbers
+from executive_briefing.synthesis.auditor import (
+    _topic_text,
+    check_number_preservation,
+    detect_temporal_contradictions,
+    extract_key_numbers,
+)
 from executive_briefing.synthesis.base import LLMProvider, SynthesisError
 
 logger = logging.getLogger(__name__)
@@ -119,6 +125,19 @@ class EditorialRefiner:
                 }
             )
             dropped_numbers = check_number_preservation(original, candidate)
+            if dropped_numbers:
+                orig_temp = detect_temporal_contradictions(
+                    _topic_text(original),
+                    briefing.edition_date,
+                )
+                cand_temp = detect_temporal_contradictions(
+                    _topic_text(candidate),
+                    briefing.edition_date,
+                )
+                if orig_temp and not cand_temp:
+                    dropped_numbers = [
+                        tok for tok in dropped_numbers if not re.fullmatch(r"20\d{2}", tok)
+                    ]
             if dropped_numbers:
                 msg = (
                     f"Clarity editor dropped numbers in '{original.title}' "

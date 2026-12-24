@@ -7,18 +7,26 @@
   <meta name="supported-color-schemes" content="light dark">
   <title>{{ pub.symbol }} {{ pub.name }} — {{ briefing.edition_date | fmt_date_editorial_pt }}</title>
   <style type="text/css">
-    @media only screen and (max-width: 600px) {
-      .email-wrap { padding: 10px 6px !important; }
-      .section-pad { padding-left: 18px !important; padding-right: 18px !important; }
-      .card-pad { padding: 16px !important; }
-      .lead-title { font-size: 22px !important; line-height: 1.25 !important; }
-      .stack-col {
+    @media screen and (max-width: 640px) {
+      .email-wrap { padding: 0 !important; }
+      .email-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+      }
+      .section-pad { padding-left: 16px !important; padding-right: 16px !important; }
+      .card-pad { padding: 16px 14px !important; }
+      .lead-title { font-size: 23px !important; line-height: 1.24 !important; }
+      .topic-title { font-size: 19px !important; line-height: 1.28 !important; }
+      .body-text { font-size: 16px !important; line-height: 1.65 !important; }
+      .masthead-cell { display: block !important; width: 100% !important; text-align: left !important; }
+      .edition-right {
         display: block !important;
         width: 100% !important;
-        box-sizing: border-box !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        padding-bottom: 10px !important;
+        text-align: left !important;
+        padding-top: 10px !important;
       }
       .stack-card {
         display: block !important;
@@ -32,13 +40,10 @@
         font-size: 0 !important;
         line-height: 0 !important;
       }
-      .edition-right {
-        display: block !important;
-        text-align: left !important;
-        padding-top: 8px !important;
-      }
       .hide-mobile { display: none !important; }
     }
+  </style>
+  <style type="text/css">
     @media (prefers-color-scheme: dark) {
       body, .dm-bg { background-color: #0b1120 !important; color: #e2e8f0 !important; }
       .dm-surface { background-color: #0f172a !important; border-color: #1e293b !important; }
@@ -57,13 +62,13 @@
   <table id="top" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-wrap dm-bg" style="background-color:#f8fafc;padding:28px 14px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="680" cellspacing="0" cellpadding="0" border="0" class="dm-surface" style="max-width:680px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-container dm-surface" style="max-width:640px;width:100%;margin:0 auto;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
 
           <tr>
             <td class="section-pad dm-surface dm-border" style="padding:26px 34px 22px 34px;background-color:#ffffff;border-bottom:1px solid #e2e8f0;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
-                  <td align="left" valign="middle">
+                  <td align="left" valign="middle" class="masthead-cell">
                     <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                       <tr>
                         <td align="center" valign="middle" width="32" height="32" style="width:32px;height:32px;background-color:#0f172a;border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:17px;font-weight:700;color:#f8fafc;line-height:32px;">
@@ -141,7 +146,7 @@
                 <tr>
                   <td class="dm-body" style="padding:10px 14px;font-size:12px;color:#334155;line-height:1.65;">
                     <span class="dm-subtle" style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#64748b;padding-right:10px;">Âncora macro</span>
-                    {% for anc in anchor_indicators %}<span style="white-space:nowrap;"><strong>{{ anc.name }}</strong>&nbsp;<span class="dm-text" style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:#0f172a;">{{ anc.value | fmt_indicator(anc.unit) }}</span></span>{% if not loop.last %}<span style="color:#94a3b8;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>{% endif %}{% endfor %}
+                    {% for anc in anchor_indicators %}<span style="display:inline-block;white-space:nowrap;"><strong>{{ anc.name }}</strong>&nbsp;<span class="dm-text" style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:#0f172a;">{{ anc.value | fmt_indicator(anc.unit) }}</span></span>{% if not loop.last %}<span style="color:#94a3b8;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>{% endif %}{% endfor %}
                   </td>
                 </tr>
               </table>
@@ -235,14 +240,14 @@
                       </tr>
                     </table>
 
-                    <h3 class="dm-text" style="margin:0 0 14px 0;font-size:20px;line-height:1.28;font-weight:800;letter-spacing:-0.3px;color:#0f172a;">
+                    <h3 class="topic-title dm-text" style="margin:0 0 14px 0;font-size:20px;line-height:1.28;font-weight:800;letter-spacing:-0.3px;color:#0f172a;">
                       {{ topic.title }}
                     </h3>
 
                     <p class="dm-subtle" style="margin:0 0 7px 0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:#64748b;">
                       O que aconteceu
                     </p>
-                    <ul class="dm-body" style="margin:0 0 18px 0;padding-left:20px;font-size:15px;line-height:1.65;color:#1e293b;">
+                    <ul class="body-text dm-body" style="margin:0 0 18px 0;padding-left:20px;font-size:15px;line-height:1.65;color:#1e293b;">
                       {% for fact in topic.facts %}
                       <li style="margin-bottom:7px;">{{ fact }}</li>
                       {% endfor %}
@@ -252,7 +257,7 @@
                     <p style="margin:0 0 6px 0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:{{ theme.accent }};">
                       Por que mexe o ponteiro
                     </p>
-                    <p class="dm-body" style="margin:0 0 18px 0;font-size:15px;line-height:1.65;color:#1e293b;">
+                    <p class="body-text dm-body" style="margin:0 0 18px 0;font-size:15px;line-height:1.65;color:#1e293b;">
                       {{ topic.why_it_matters }}
                     </p>
                     {% endif %}
@@ -287,7 +292,7 @@
                     <p class="dm-subtle" style="margin:0 0 7px 0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:#64748b;">
                       Implicações práticas
                     </p>
-                    <ul class="dm-body" style="margin:0 0 18px 0;padding-left:20px;font-size:15px;line-height:1.65;color:#334155;">
+                    <ul class="body-text dm-body" style="margin:0 0 18px 0;padding-left:20px;font-size:15px;line-height:1.65;color:#334155;">
                       {% for implication in topic.executive_implications %}
                       <li style="margin-bottom:7px;">{{ implication }}</li>
                       {% endfor %}

@@ -147,7 +147,10 @@ def test_render_html_delta_identity_and_security() -> None:
     assert "166.987 pts" in html
     assert "US$ 93,05" in html
     assert "17,35" in html
-    assert "@media only screen and (max-width: 600px)" in html
+    assert "@media screen and (max-width: 640px)" in html
+    assert html.count("<style") == 2
+    assert 'width="680"' not in html
+    assert "email-container" in html
     assert 'name="color-scheme" content="light dark"' in html
     assert "@media (prefers-color-scheme: dark)" in html
     assert "mso-hide:all;" in html

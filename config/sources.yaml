@@ -1,0 +1,452 @@
+# Curated sources organized as a 3-Tier Editorial Authority Pyramid:
+# - Tier 1 (weight 1.00): Primary institutional/central bank sources
+# - Tier 2 (weight 0.78–0.90): Established financial, business, and policy journalism
+# - Tier 3 (weight 0.72): High-signal technology and frontier innovation feeds
+# noise_prone flags general-interest wires that mix high-signal news with lifestyle/weather.
+
+sources:
+  # --- Pillar 1: Macroeconomy, markets & monetary policy (daily) ---
+  - id: fed-monetary
+    name: Federal Reserve Monetary Policy
+    url: https://www.federalreserve.gov/feeds/press_monetary.xml
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: institutional
+    language: en
+    cadence: daily
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: bis-press
+    name: Bank for International Settlements
+    url: https://www.bis.org/doclist/all_pressrels.rss
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: institutional
+    language: en
+    cadence: daily
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: ecb-press
+    name: European Central Bank
+    url: https://www.ecb.europa.eu/rss/press.html
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: institutional
+    language: en
+    cadence: daily
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: bcb-noticias
+    name: Banco Central do Brasil
+    url: https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias
+    pillar: macro_markets
+    region: BR
+    source_type: institutional
+    language: pt
+    cadence: daily
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: cvm-legislacao
+    name: CVM Legislação
+    url: https://conteudo.cvm.gov.br/feed/legislacao.xml
+    pillar: macro_markets
+    region: BR
+    source_type: institutional
+    language: pt
+    cadence: daily
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: financial-times
+    name: Financial Times
+    url: https://www.ft.com/rss/home/international
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: financial
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.90
+    noise_prone: false
+    enabled: true
+
+  - id: valor-investe
+    name: Valor Investe
+    url: https://valorinveste.globo.com/rss/valorinveste/
+    pillar: macro_markets
+    region: BR
+    source_type: financial
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.90
+    noise_prone: false
+    enabled: true
+
+  - id: cnbc-finance
+    name: CNBC Finance
+    url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: financial
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: infomoney
+    name: InfoMoney
+    url: https://www.infomoney.com.br/feed/
+    pillar: macro_markets
+    region: BR
+    source_type: financial
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: agencia-brasil-economia
+    name: Agência Brasil Economia
+    url: https://agenciabrasil.ebc.com.br/rss/economia/feed.xml
+    pillar: macro_markets
+    region: BR
+    source_type: wire
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.78
+    noise_prone: true
+    enabled: true
+
+  # --- Pillar 2: Business, banking, M&A & strategy (daily) ---
+  - id: brazil-journal
+    name: Brazil Journal
+    url: https://braziljournal.com/feed
+    pillar: business_management
+    region: BR
+    source_type: financial
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.90
+    noise_prone: false
+    enabled: true
+
+  - id: neofeed
+    name: NeoFeed
+    url: https://neofeed.com.br/feed/
+    pillar: business_management
+    region: BR
+    source_type: financial
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.90
+    noise_prone: false
+    enabled: true
+
+  - id: exame-invest
+    name: Exame Invest
+    url: https://exame.com/invest/feed/
+    pillar: business_management
+    region: BR
+    source_type: financial
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: bbc-business
+    name: BBC Business
+    url: https://feeds.bbci.co.uk/news/business/rss.xml
+    pillar: business_management
+    region: GLOBAL
+    source_type: wire
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  # --- Pillar 3: Politics, regulation & geopolitics (daily) ---
+  - id: poder360
+    name: Poder360
+    url: https://www.poder360.com.br/feed/
+    pillar: politics_regulation
+    region: BR
+    source_type: wire
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: agencia-brasil-politica
+    name: Agência Brasil Política
+    url: https://agenciabrasil.ebc.com.br/rss/politica/feed.xml
+    pillar: politics_regulation
+    region: BR
+    source_type: wire
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.78
+    noise_prone: true
+    enabled: true
+
+  - id: bbc-world
+    name: BBC World
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+    pillar: politics_regulation
+    region: GLOBAL
+    source_type: wire
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: cnbc-world
+    name: CNBC World
+    url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362
+    pillar: politics_regulation
+    region: GLOBAL
+    source_type: wire
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  # --- Pillar 4: Technology, AI & digital transformation (daily) ---
+  - id: mit-tech-review
+    name: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: daily
+    tier: 3
+    authority_weight: 0.80
+    noise_prone: false
+    enabled: true
+
+  - id: ars-technica
+    name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: daily
+    tier: 3
+    authority_weight: 0.72
+    noise_prone: false
+    enabled: true
+
+  - id: techcrunch
+    name: TechCrunch
+    url: https://techcrunch.com/feed/
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: daily
+    tier: 3
+    authority_weight: 0.72
+    noise_prone: false
+    enabled: true
+
+  - id: wired-ai
+    name: Wired AI
+    url: https://www.wired.com/feed/tag/ai/latest/rss
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: daily
+    tier: 3
+    authority_weight: 0.80
+    noise_prone: false
+    enabled: true
+
+  - id: hn-best
+    name: Hacker News Best
+    url: https://hnrss.org/best?count=15
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: daily
+    tier: 3
+    authority_weight: 0.72
+    noise_prone: false
+    enabled: true
+
+  # --- Slow-cycle analytical sources (weekly edition, Phase 2) ---
+  - id: economist-finance
+    name: The Economist Finance & Economics
+    url: https://www.economist.com/finance-and-economics/rss.xml
+    pillar: business_management
+    region: GLOBAL
+    source_type: financial
+    language: en
+    cadence: weekly
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: economist-international
+    name: The Economist International
+    url: https://www.economist.com/international/rss.xml
+    pillar: politics_regulation
+    region: GLOBAL
+    source_type: financial
+    language: en
+    cadence: weekly
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: stratechery
+    name: Stratechery
+    url: https://stratechery.com/feed/
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: weekly
+    tier: 3
+    authority_weight: 0.72
+    noise_prone: false
+    enabled: true
+
+# Primary macro indicators:
+# - display_tier: pulse  -> Daily opening market desk (moves every trading session)
+# - display_tier: anchor -> Compact structural reference strip (policy rates & inflation)
+market_indicators:
+  - id: ibovespa
+    name: Ibovespa
+    provider: yahoo
+    series_id: "^BVSP"
+    unit: "pts"
+    display_tier: pulse
+    delta_mode: pct
+    delta_polarity: up_good
+    source_name: B3 / Yahoo
+    enabled: true
+
+  - id: sp500
+    name: S&P 500
+    provider: fred
+    series_id: "SP500"
+    unit: "pts"
+    display_tier: pulse
+    delta_mode: pct
+    delta_polarity: up_good
+    source_name: FRED
+    enabled: true
+
+  - id: usd-brl-ptax
+    name: USD/BRL (PTAX)
+    provider: bcb_sgs
+    series_id: 1
+    unit: "BRL"
+    display_tier: pulse
+    delta_mode: abs
+    delta_polarity: up_stress
+    source_name: BCB SGS
+    enabled: true
+
+  - id: us-10y-treasury
+    name: US 10Y Treasury
+    provider: fred
+    series_id: "DGS10"
+    unit: "% a.a."
+    display_tier: pulse
+    delta_mode: abs
+    delta_polarity: up_stress
+    source_name: FRED
+    enabled: true
+
+  - id: brent-oil
+    name: Petróleo Brent
+    provider: fred
+    series_id: "DCOILBRENTEU"
+    unit: "USD"
+    display_tier: pulse
+    delta_mode: pct
+    delta_polarity: neutral
+    source_name: FRED
+    enabled: true
+
+  - id: vix
+    name: VIX (Risco)
+    provider: fred
+    series_id: "VIXCLS"
+    unit: "pts"
+    display_tier: pulse
+    delta_mode: abs
+    delta_polarity: up_stress
+    source_name: FRED
+    enabled: true
+
+  - id: selic-meta
+    name: Selic Meta
+    provider: bcb_sgs
+    series_id: 432
+    unit: "% a.a."
+    display_tier: anchor
+    delta_mode: abs
+    delta_polarity: up_stress
+    source_name: BCB SGS
+    enabled: true
+
+  - id: ipca-12m
+    name: IPCA 12m
+    provider: bcb_sgs
+    series_id: 13522
+    unit: "% (12m)"
+    display_tier: anchor
+    delta_mode: abs
+    delta_polarity: up_stress
+    source_name: BCB SGS
+    enabled: true
+
+  - id: fed-funds
+    name: Fed Funds
+    provider: fred
+    series_id: "DFF"
+    unit: "% a.a."
+    display_tier: anchor
+    delta_mode: abs
+    delta_polarity: up_stress
+    source_name: FRED
+    enabled: true

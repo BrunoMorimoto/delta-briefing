@@ -1,0 +1,306 @@
+"""Parallel per-topic briefing synthesizer (Orchestrator-Workers + legacy cluster path)."""
+
+from __future__ import annotations
+
+import json
+import logging
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+from pydantic import BaseModel, Field, ValidationError
+
+from executive_briefing.models import (
+    ArticleCluster,
+    BriefingTopic,
+    DailyBriefing,
+    MarketIndicator,
+    RadarNote,
+    RawArticle,
+    SourceCitation,
+)
+from executive_briefing.processing.clustering import normalize_url
+from executive_briefing.processing.triage import TriagedBundle
+from executive_briefing.synthesis.auditor import audit_briefing
+from executive_briefing.synthesis.base import LLMProvider, SynthesisError
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_PROMPT_PATH = Path("prompts/anti_bias_briefing.md")
+DEFAULT_TOPIC_PROMPT_PATH = Path("prompts/topic_worker.md")
+DEFAULT_RADAR_PROMPT_PATH = Path("prompts/radar_worker.md")
+
+
+class _RadarPayload(BaseModel):
+    radar: list[RadarNote] = Field(default_factory=list)
+
+
+def _serialize_article_for_synthesis(
+    article: RawArticle,
+    *,
+    include_content: bool,
+) -> dict[str, Any]:
+    data: dict[str, Any] = {
+        "source_name": article.source_name,
+        "region": article.region,
+        "source_type": article.source_type,
+        "title": article.title,
+        "url": article.url,
+        "summary": article.summary,
+        "content_source": article.content_source,
+    }
+    if include_content and article.content:
+        data["content"] = article.content[:3000]
+    return data
+
+
+class BriefingSynthesizer:
+    """Synthesizes topics concurrently using isolated workers and runs quality auditing."""
+
+    def __init__(
+        self,
+        provider: LLMProvider,
+        prompt_path: Path = DEFAULT_PROMPT_PATH,
+        topic_prompt_path: Path = DEFAULT_TOPIC_PROMPT_PATH,
+        radar_prompt_path: Path = DEFAULT_RADAR_PROMPT_PATH,
+        max_clusters: int = 20,
+        max_workers: int = 2,
+    ) -> None:
+        self._provider = provider
+        self._prompt_path = prompt_path
+        self._topic_prompt_path = topic_prompt_path
+        self._radar_prompt_path = radar_prompt_path
+        self._max_clusters = max_clusters
+        self._max_workers = max_workers
+
+    def synthesize_from_triage(
+        self,
+        *,
+        edition_date: date,
+        topic_bundles: list[TriagedBundle],
+        radar_bundles: list[TriagedBundle],
+        indicators: list[MarketIndicator],
+        total_sources_consulted: int,
+        total_articles_analyzed: int,
+        recent_topics: list[dict[str, str]] | None = None,
+    ) -> DailyBriefing:
+        """Synthesize each topic in parallel (Orchestrator-Workers) plus radar notes."""
+        if not self._topic_prompt_path.exists():
+            raise SynthesisError(f"Topic prompt file not found: {self._topic_prompt_path}")
+
+        topic_prompt = self._topic_prompt_path.read_text(encoding="utf-8")
+        indicators_dump = [indicator.model_dump() for indicator in indicators]
+        allowed_articles = [
+            article
+            for bundle in (*topic_bundles, *radar_bundles)
+            for article in bundle.articles
+        ]
+
+        worker_warnings: list[str] = []
+
+        def run_topic_worker(bundle: TriagedBundle) -> tuple[BriefingTopic | None, str | None]:
+            single_event: dict[str, Any] = {
+                "event_id": bundle.event.event_id,
+                "pillar": bundle.event.pillar.value,
+                "region": bundle.event.region,
+                "status": bundle.event.status,
+                "relevance_score": bundle.event.score.overall,
+                "canonical_title": bundle.event.canonical_title,
+                "triage_rationale": bundle.event.rationale,
+                "source_count": bundle.source_count,
+                "articles": [
+                    _serialize_article_for_synthesis(article, include_content=True)
+                    for article in bundle.articles[:4]
+                ],
+            }
+            if bundle.event.status == "evolving" and recent_topics:
+                single_event["recent_context"] = recent_topics[:10]
+            payload: dict[str, Any] = {
+                "edition_date": edition_date.isoformat(),
+                "indicators": indicators_dump,
+                "single_topic_event": single_event,
+            }
+            try:
+                raw = self._provider.generate_json(
+                    topic_prompt,
+                    json.dumps(payload, ensure_ascii=False, indent=2),
+                )
+                topic = BriefingTopic.model_validate(raw)
+            except (SynthesisError, ValidationError, RuntimeError) as exc:
+                msg = f"Topic worker failed for '{bundle.event.canonical_title}': {exc}"
+                logger.warning(msg)
+                return None, msg
+
+            allowed_bundle_urls = {normalize_url(a.url) for a in bundle.articles if a.url}
+            valid_sources = [
+                src
+                for src in topic.sources
+                if src.url and normalize_url(src.url) in allowed_bundle_urls
+            ]
+            fallback_warning: str | None = None
+            if not valid_sources and bundle.articles:
+                valid_sources = [
+                    SourceCitation(source_name=a.source_name, title=a.title, url=a.url)
+                    for a in bundle.articles[:4]
+                ]
+                fallback_warning = (
+                    f"Restored verified bundle sources for topic "
+                    f"'{bundle.event.canonical_title}' after empty/unverified citations."
+                )
+                logger.warning(fallback_warning)
+
+            has_full_text = any(a.content_source == "full_text" for a in bundle.articles)
+            return (
+                topic.model_copy(
+                    update={
+                        "pillar": bundle.event.pillar,
+                        "region": bundle.event.region,
+                        "status": bundle.event.status,
+                        "relevance_score": bundle.event.score.overall,
+                        "sources": valid_sources,
+                        "full_text_enriched": has_full_text,
+                    }
+                ),
+                fallback_warning,
+            )
+
+        def run_radar_worker() -> tuple[list[RadarNote], str | None]:
+            if not radar_bundles or not self._radar_prompt_path.exists():
+                return [], None
+            radar_prompt = self._radar_prompt_path.read_text(encoding="utf-8")
+            payload: dict[str, Any] = {
+                "edition_date": edition_date.isoformat(),
+                "radar_events": [
+                    {
+                        "event_id": bundle.event.event_id,
+                        "pillar": bundle.event.pillar.value,
+                        "region": bundle.event.region,
+                        "canonical_title": bundle.event.canonical_title,
+                        "articles": [
+                            _serialize_article_for_synthesis(article, include_content=False)
+                            for article in bundle.articles[:2]
+                        ],
+                    }
+                    for bundle in radar_bundles
+                ],
+            }
+            try:
+                raw = self._provider.generate_json(
+                    radar_prompt,
+                    json.dumps(payload, ensure_ascii=False, indent=2),
+                )
+                return _RadarPayload.model_validate(raw).radar, None
+            except (SynthesisError, ValidationError, RuntimeError) as exc:
+                msg = f"Radar worker failed: {exc}"
+                logger.warning(msg)
+                return [], msg
+
+        total_tasks = len(topic_bundles) + (1 if radar_bundles else 0)
+        worker_count = max(1, min(self._max_workers, total_tasks))
+        synthesized_topics: list[BriefingTopic] = []
+        with ThreadPoolExecutor(max_workers=worker_count) as executor:
+            topic_futures = [executor.submit(run_topic_worker, b) for b in topic_bundles]
+            radar_future = executor.submit(run_radar_worker) if radar_bundles else None
+            for future in topic_futures:
+                topic, warning = future.result()
+                if topic is not None:
+                    synthesized_topics.append(topic)
+                if warning:
+                    worker_warnings.append(warning)
+            if radar_future is not None:
+                synthesized_radar, radar_warning = radar_future.result()
+                if radar_warning:
+                    worker_warnings.append(radar_warning)
+            else:
+                synthesized_radar = []
+
+        if topic_bundles and not synthesized_topics:
+            raise SynthesisError("All parallel topic synthesis workers failed.")
+
+        # Initial draft headline & summary; refined by Stage 5 EditorialRefiner.
+        headline = (
+            synthesized_topics[0].title
+            if synthesized_topics
+            else f"Panorama executivo de {edition_date.isoformat()}"
+        )
+        executive_summary = [topic.bluf or topic.title for topic in synthesized_topics[:4]]
+
+        draft = DailyBriefing(
+            edition_type="daily",
+            edition_date=edition_date,
+            headline=headline,
+            executive_summary=executive_summary,
+            indicators=indicators,
+            topics=synthesized_topics,
+            radar=synthesized_radar,
+            sources_consulted=total_sources_consulted,
+            articles_analyzed=total_articles_analyzed,
+            quality_warnings=worker_warnings,
+        )
+        return audit_briefing(draft, allowed_articles)
+
+    def synthesize(
+        self,
+        *,
+        edition_date: date,
+        clusters: list[ArticleCluster],
+        indicators: list[MarketIndicator],
+        max_topics: int = 6,
+        max_radar_notes: int = 5,
+    ) -> DailyBriefing:
+        """Synthesize a DailyBriefing directly from ArticleClusters (legacy/helper path)."""
+        if not self._prompt_path.exists():
+            raise SynthesisError(f"Prompt file not found: {self._prompt_path}")
+
+        system_prompt = self._prompt_path.read_text(encoding="utf-8")
+        selected_clusters = clusters[: self._max_clusters]
+        allowed_articles = [
+            article for cluster in selected_clusters for article in cluster.articles
+        ]
+
+        all_source_ids = {
+            article.source_id for cluster in clusters for article in cluster.articles
+        }
+        total_articles = sum(len(cluster.articles) for cluster in clusters)
+
+        input_payload: dict[str, Any] = {
+            "edition_date": edition_date.isoformat(),
+            "max_topics": max_topics,
+            "max_radar_notes": max_radar_notes,
+            "sources_consulted": len(all_source_ids),
+            "articles_analyzed": total_articles,
+            "indicators": [indicator.model_dump() for indicator in indicators],
+            "clusters": [
+                {
+                    "cluster_id": cluster.cluster_id,
+                    "pillar": cluster.pillar.value,
+                    "representative_title": cluster.representative_title,
+                    "source_count": cluster.source_count,
+                    "source_types": cluster.source_types,
+                    "articles": [
+                        _serialize_article_for_synthesis(article, include_content=True)
+                        for article in cluster.articles[:5]
+                    ],
+                }
+                for cluster in selected_clusters
+            ],
+        }
+
+        user_prompt = json.dumps(input_payload, ensure_ascii=False, indent=2)
+        raw_result = self._provider.generate_json(system_prompt, user_prompt)
+
+        try:
+            briefing = DailyBriefing.model_validate(raw_result)
+        except ValidationError as exc:
+            raise SynthesisError(f"Synthesized briefing failed schema validation: {exc}") from exc
+
+        stamped = briefing.model_copy(
+            update={
+                "edition_date": edition_date,
+                "indicators": indicators,
+                "sources_consulted": len(all_source_ids),
+                "articles_analyzed": total_articles,
+            }
+        )
+        return audit_briefing(stamped, allowed_articles)

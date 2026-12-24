@@ -1,0 +1,76 @@
+name: Daily Executive Briefing
+
+on:
+  schedule:
+    # 09:00 UTC = 06:00 America/Sao_Paulo (weekdays)
+    - cron: "0 9 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      llm_provider:
+        description: "Override LLM provider (gemini, openai, anthropic, mock)"
+        required: false
+        type: string
+      email_provider:
+        description: "Override email provider (resend, smtp, dry_run)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate-briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run daily briefing pipeline
+        env:
+          LLM_PROVIDER: ${{ inputs.llm_provider || vars.LLM_PROVIDER || 'gemini' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gemini-3.5-flash-lite' }}
+          LLM_TRIAGE_MODEL: ${{ vars.LLM_TRIAGE_MODEL || 'gemini-3.5-flash' }}
+          LLM_SYNTHESIS_MODEL: ${{ vars.LLM_SYNTHESIS_MODEL || 'gemini-3.5-flash' }}
+          LLM_EDITOR_MODEL: ${{ vars.LLM_EDITOR_MODEL || 'gemini-3.5-flash' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EMAIL_PROVIDER: ${{ inputs.email_provider || vars.EMAIL_PROVIDER || 'resend' }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BRIEFING_TIMEZONE: America/Sao_Paulo
+        run: uv run executive-briefing run
+
+      - name: Upload briefing archive artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: executive-briefing-archive
+          path: |
+            archive/*.md
+            archive/*.json
+          if-no-files-found: ignore
+
+      - name: Commit archived edition
+        run: |
+          if [ -n "$(git status --porcelain archive/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add archive/*.md archive/*.json
+            git commit -m "archive: add daily executive briefing"
+            git push
+          else
+            echo "No new archive files to commit."
+          fi

@@ -1,0 +1,32 @@
+role_summary: >-
+  Executivo corporativo de um grande banco no Brasil com visão
+  ampla e interesse genuíno em qualquer acontecimento no Brasil ou no mundo capaz
+  de mexer o ponteiro econômico, regulatório, corporativo ou tecnológico.
+
+high_priority_themes:
+  - "Sistema financeiro, bancos, crédito, liquidez, inadimplência, meios de pagamento (Pix, Open Finance, cartões) e regras de capital ou tributação bancária (ex.: DTA-PDD, crédito compensável, Basileia)."
+  - Decisões, atas e regulação de bancos centrais e autarquias (BCB, CMN, CVM, Fed, ECB, BIS).
+  - Juros, câmbio, inflação, política fiscal e contas públicas no Brasil e nos EUA.
+  - Grandes reestruturações corporativas, M&A relevante, emissões e mercado de capitais no Brasil e no mundo.
+  - Geopolítica comercial, tarifas, sanções, controles de exportação e cadeias globais de suprimentos.
+  - Inteligência artificial corporativa, semicondutores, nuvem e cibersegurança de infraestrutura crítica.
+
+medium_priority_themes:
+  - Transformações estruturais em energia, logística, infraestrutura, varejo, telecomunicações, indústria e aeroespacial com impacto econômico mensurável.
+  - Mudanças regulatórias relevantes de proteção de dados, concorrência e governança corporativa.
+
+deprioritize_or_discard:
+  - Clima, calor recorde ou previsão do tempo local sem impacto macroeconômico sistêmico comprovado.
+  - Turismo sazonal, feriados, datas comemorativas, estilo de vida, entretenimento ou esportes.
+  - Disputas jurídicas isoladas de nicho em games, redes sociais infantis ou apps sem efeito sistêmico sobre mercados ou grandes setores.
+  - Notas policiais, trânsito local ou acontecimentos municipais sem relevância setorial.
+  - Política partidária cotidiana ou trocas administrativas rotineiras sem efeito fiscal, institucional ou regulatório claro.
+  - "Operações padrão de rotina (ex.: lote residual comum de IR, fiscalização sazonal de aeroporto) quando houver pautas mais estruturais."
+
+max_topics_per_pillar: 2
+
+editorial_guidelines:
+  - "Explique em parênteses curtos apenas siglas e jargões realmente técnicos, financeiros, jurídicos ou regulatórios na primeira menção (nunca explique siglas triviais como IA, EUA, BC, STF, PIB, Pix ou CEO)."
+  - Priorize mecanismos causais concretos e números exatos — proibido encher espaço com clichês burocráticos.
+  - Equilibre Brasil e Global sem forçar cota artificial quando não houver notícia material.
+  - Um único artigo de fonte Tier 1 ou Tier 2 sobre lei, decisão de banco central ou grande operação financeira tem prioridade sobre notícias de nicho com múltiplas fontes.

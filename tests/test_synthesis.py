@@ -1,0 +1,456 @@
+"""Tests for LLM retry, parallel workers, Clarity Editor, and Quality Auditor."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+
+import httpx
+import pytest
+
+from executive_briefing.demo import build_demo_articles, build_demo_indicators
+from executive_briefing.models import (
+    BriefingTopic,
+    DailyBriefing,
+    EditorialScore,
+    Pillar,
+    RadarNote,
+    SourceCitation,
+    TriagedEvent,
+)
+from executive_briefing.processing.clustering import cluster_articles
+from executive_briefing.processing.triage import TriagedBundle
+from executive_briefing.synthesis.auditor import audit_briefing, check_number_preservation
+from executive_briefing.synthesis.base import SynthesisError, parse_json_response
+from executive_briefing.synthesis.engine import BriefingSynthesizer
+from executive_briefing.synthesis.providers import (
+    AnthropicProvider,
+    GeminiProvider,
+    MockLLMProvider,
+    ModelCircuitBreaker,
+    OpenAIProvider,
+)
+from executive_briefing.synthesis.refiner import EditorialRefiner
+
+
+def test_parse_json_response_raw_and_fenced() -> None:
+    assert parse_json_response('{"ok": true}') == {"ok": True}
+    assert parse_json_response('```json\n{"ok": 1}\n```') == {"ok": 1}
+    with pytest.raises(SynthesisError):
+        parse_json_response("not valid json")
+    with pytest.raises(SynthesisError):
+        parse_json_response("[1, 2, 3]")
+
+
+def test_gemini_provider_filters_thought_parts_and_retries_503() -> None:
+    attempts = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        assert "secret-test-key" not in str(request.url)
+        assert request.headers.get("x-goog-api-key") == "secret-test-key"
+        if attempts == 1:
+            return httpx.Response(503, text="temporary overload")
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {"text": "internal reasoning...", "thought": True},
+                                {"text": '{"headline": "ok"}'},
+                            ]
+                        }
+                    }
+                ]
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        provider = GeminiProvider(api_key="secret-test-key", client=client)
+        result = provider.generate_json("sys", "user")
+
+    assert attempts == 2
+    assert result == {"headline": "ok"}
+
+
+def test_gemini_provider_does_not_retry_404() -> None:
+    attempts = 0
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        nonlocal attempts
+        attempts += 1
+        return httpx.Response(404, text="model not found")
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(SynthesisError) as exc_info:
+            GeminiProvider(api_key="k", client=client).generate_json("s", "u")
+    assert attempts == 1
+    assert "model not found" in str(exc_info.value)
+
+
+def test_gemini_provider_falls_back_on_persistent_503() -> None:
+    called_urls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        called_urls.append(url)
+        if "gemini-3.5-flash:" in url:
+            return httpx.Response(503, text="high demand")
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": '{"fallback": true}'}]}}]},
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        provider = GeminiProvider(
+            api_key="k",
+            model="gemini-3.5-flash",
+            fallback_model="gemini-3.5-flash-lite",
+            client=client,
+        )
+        result = provider.generate_json("s", "u")
+
+    assert result == {"fallback": True}
+    assert any("gemini-3.5-flash:" in u for u in called_urls)
+    assert any("gemini-3.5-flash-lite:" in u for u in called_urls)
+
+
+def test_gemini_provider_circuit_breaker_skips_tripped_primary_model() -> None:
+    called_urls: list[str] = []
+    breaker = ModelCircuitBreaker(cooldown_seconds=300.0)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        called_urls.append(url)
+        if "gemini-3.5-flash:" in url:
+            return httpx.Response(429, text="rate limit")
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]},
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        first_provider = GeminiProvider(
+            api_key="k",
+            model="gemini-3.5-flash",
+            fallback_model="gemini-3.5-flash-lite",
+            circuit_breaker=breaker,
+            client=client,
+        )
+        assert first_provider.generate_json("s", "u") == {"ok": True}
+        first_call_primary_hits = sum("gemini-3.5-flash:" in u for u in called_urls)
+        assert first_call_primary_hits == 3
+        assert breaker.is_open("gemini-3.5-flash") is True
+
+        called_urls.clear()
+        second_provider = GeminiProvider(
+            api_key="k",
+            model="gemini-3.5-flash",
+            fallback_model="gemini-3.5-flash-lite",
+            circuit_breaker=breaker,
+            client=client,
+        )
+        assert second_provider.generate_json("s", "u") == {"ok": True}
+        assert not any("gemini-3.5-flash:" in u for u in called_urls)
+        assert called_urls and "gemini-3.5-flash-lite:" in called_urls[0]
+
+
+def test_openai_and_anthropic_providers_and_error_handling() -> None:
+    with pytest.raises(SynthesisError):
+        GeminiProvider(api_key="")
+    with pytest.raises(SynthesisError):
+        OpenAIProvider(api_key="")
+    with pytest.raises(SynthesisError):
+        AnthropicProvider(api_key="")
+
+    def openai_ok(request: httpx.Request) -> httpx.Response:
+        assert request.headers.get("Authorization") == "Bearer openai-key"
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": '{"status": "openai"}'}}]},
+        )
+
+    def anthropic_err(request: httpx.Request) -> httpx.Response:
+        assert request.headers.get("x-api-key") == "anthropic-key"
+        return httpx.Response(400, text="bad request")
+
+    with httpx.Client(transport=httpx.MockTransport(openai_ok)) as client:
+        assert OpenAIProvider(api_key="openai-key", client=client).generate_json("s", "u") == {
+            "status": "openai"
+        }
+
+    with httpx.Client(transport=httpx.MockTransport(anthropic_err)) as client:
+        with pytest.raises(SynthesisError) as exc_info:
+            AnthropicProvider(api_key="anthropic-key", client=client).generate_json("s", "u")
+        assert "bad request" in str(exc_info.value)
+
+
+def test_parallel_topic_workers_isolate_single_worker_failure() -> None:
+    articles = build_demo_articles()[:2]
+    bundles = [
+        TriagedBundle(
+            event=TriagedEvent(
+                event_id="e1",
+                pillar=Pillar.MACRO_MARKETS,
+                region="GLOBAL",
+                canonical_title="Valid Topic",
+                article_ids=["A001"],
+                selection_tier="topic",
+                score=EditorialScore(impact=9, persistence=8, novelty=8, breadth=8),
+            ),
+            articles=[articles[0]],
+        ),
+        TriagedBundle(
+            event=TriagedEvent(
+                event_id="e2",
+                pillar=Pillar.MACRO_MARKETS,
+                region="GLOBAL",
+                canonical_title="Broken Topic",
+                article_ids=["A002"],
+                selection_tier="topic",
+                score=EditorialScore(impact=8, persistence=8, novelty=7, breadth=7),
+            ),
+            articles=[articles[1]],
+        ),
+    ]
+
+    mock = MockLLMProvider()
+
+    class FlakyWorkerProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            if "Broken Topic" in user_prompt:
+                raise SynthesisError("simulated worker failure")
+            return mock.generate_json(system_prompt, user_prompt)
+
+    synth = BriefingSynthesizer(provider=FlakyWorkerProvider())
+    briefing = synth.synthesize_from_triage(
+        edition_date=date(2026, 12, 23),
+        topic_bundles=bundles,
+        radar_bundles=[],
+        indicators=build_demo_indicators(),
+        total_sources_consulted=2,
+        total_articles_analyzed=2,
+    )
+    assert len(briefing.topics) == 1
+    assert briefing.topics[0].title == "Valid Topic"
+    assert any("Broken Topic" in w for w in briefing.quality_warnings)
+
+
+def test_topic_worker_restores_bundle_sources_when_llm_returns_unverified_urls() -> None:
+    articles = build_demo_articles()[:1]
+    bundle = TriagedBundle(
+        event=TriagedEvent(
+            event_id="e1",
+            pillar=Pillar.MACRO_MARKETS,
+            region="GLOBAL",
+            canonical_title="Source Recovery Topic",
+            article_ids=["A001"],
+            selection_tier="topic",
+            score=EditorialScore(impact=9, persistence=8, novelty=8, breadth=8),
+        ),
+        articles=articles,
+    )
+
+    class BadSourceProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt, user_prompt
+            return {
+                "pillar": "macro_markets",
+                "title": "Source Recovery Topic",
+                "bluf": "Resumo.",
+                "facts": ["Fato."],
+                "sources": [
+                    {
+                        "source_name": "Invented",
+                        "title": "Fake",
+                        "url": "https://fake.example.com/404",
+                    }
+                ],
+            }
+
+    briefing = BriefingSynthesizer(provider=BadSourceProvider()).synthesize_from_triage(
+        edition_date=date(2026, 12, 23),
+        topic_bundles=[bundle],
+        radar_bundles=[],
+        indicators=[],
+        total_sources_consulted=1,
+        total_articles_analyzed=1,
+    )
+    assert len(briefing.topics[0].sources) == 1
+    assert briefing.topics[0].sources[0].url == articles[0].url
+    assert any("Restored verified bundle sources" in w for w in briefing.quality_warnings)
+
+
+def test_editorial_refiner_preserves_urls_and_flags_dropped_numbers() -> None:
+    original_url = "https://www.bcb.gov.br/detalhenoticia/pix"
+    draft = DailyBriefing(
+        edition_date=date(2026, 12, 23),
+        headline="Rascunho",
+        topics=[
+            BriefingTopic(
+                pillar=Pillar.MACRO_MARKETS,
+                region="BR",
+                title="Lei do DTA-PDD",
+                bluf="Nova lei libera R$ 160 bi em DTA-PDD para bancos.",
+                facts=["Valor estimado supera R$ 160 bilhões em 2026."],
+                sources=[SourceCitation(source_name="BCB", title="Nota", url=original_url)],
+            )
+        ],
+    )
+
+    class EditingProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt, user_prompt
+            return {
+                "headline": "Manchete polida pelo editor",
+                "executive_summary": ["Resumo revisado com clareza."],
+                "topics": [
+                    {
+                        "title": "Lei libera créditos fiscais de bancos",
+                        "bluf": "Nova lei libera DTA-PDD (créditos fiscais de provisão).",
+                        "facts": ["Valor estimado supera bilhões em 2026."],  # dropped 160!
+                    }
+                ],
+                "radar": [],
+            }
+
+    refined, warnings = EditorialRefiner(provider=EditingProvider()).refine(draft)
+    assert refined.headline == "Manchete polida pelo editor"
+    assert refined.topics[0].sources[0].url == original_url
+    assert any("160" in w and "reverted" in w for w in warnings)
+    # Topic should be reverted to the grounded draft so "160" is preserved.
+    assert "160" in refined.topics[0].bluf
+    assert check_number_preservation(draft.topics[0], refined.topics[0]) == []
+
+
+def test_editorial_refiner_reverts_radar_note_on_dropped_numbers() -> None:
+    draft = DailyBriefing(
+        edition_date=date(2026, 12, 23),
+        headline="Rascunho",
+        radar=[
+            RadarNote(
+                pillar=Pillar.MACRO_MARKETS,
+                title="Dólar cai",
+                summary="Dólar recua para R$ 5,64 no pregão.",
+                source_name="Agência Brasil",
+                url="https://agenciabrasil.ebc.com.br/dolar",
+            )
+        ],
+    )
+
+    class RadarDroppingEditor:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt, user_prompt
+            return {
+                "headline": "Rascunho",
+                "executive_summary": [],
+                "topics": [],
+                "radar": [
+                    {
+                        "title": "Dólar cai",
+                        "summary": "Dólar recua no pregão.",  # dropped 5,64!
+                    }
+                ],
+            }
+
+    refined, warnings = EditorialRefiner(provider=RadarDroppingEditor()).refine(draft)
+    assert "5,64" in refined.radar[0].summary
+    assert any("radar" in w.lower() and "reverted" in w for w in warnings)
+
+
+def test_editorial_refiner_falls_back_gracefully_on_error() -> None:
+    draft = DailyBriefing(
+        edition_date=date(2026, 12, 23),
+        headline="Original",
+        topics=[
+            BriefingTopic(
+                pillar=Pillar.TECH_AI,
+                title="Original Topic",
+                facts=["Fato"],
+            )
+        ],
+    )
+
+    class BrokenEditor:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt, user_prompt
+            raise SynthesisError("editor outage")
+
+    result, warnings = EditorialRefiner(provider=BrokenEditor()).refine(draft)
+    assert result.headline == "Original"
+    assert len(warnings) == 1
+
+
+def test_audit_briefing_strips_hallucinated_urls_and_flags_boilerplate() -> None:
+    allowed = build_demo_articles()[:1]
+    briefing = DailyBriefing(
+        edition_date=date(2026, 12, 23),
+        headline="Teste auditoria",
+        topics=[
+            BriefingTopic(
+                pillar=Pillar.MACRO_MARKETS,
+                title="Tema auditado",
+                bluf="Resumo curto.",
+                facts=["Fato verificável."],
+                why_it_matters="Este cenário exige monitoramento constante.",
+                sources=[
+                    SourceCitation(source_name="Valid", title="Valid", url=allowed[0].url),
+                    SourceCitation(
+                        source_name="Fake",
+                        title="Invented",
+                        url="https://hallucinated.example.com/nope",
+                    ),
+                ],
+                confidence_note=None,
+            )
+        ],
+        radar=[
+            RadarNote(
+                pillar=Pillar.TECH_AI,
+                title="Radar fake",
+                summary="Inventado.",
+                source_name="Fake",
+                url="https://hallucinated.example.com/radar",
+            )
+        ],
+    )
+    audited = audit_briefing(briefing, allowed)
+    assert len(audited.topics[0].sources) == 1
+    assert audited.topics[0].confidence_note is not None
+    assert audited.radar == []
+    assert any("unverified URL" in w for w in audited.quality_warnings)
+    assert any("Boilerplate" in w for w in audited.quality_warnings)
+
+
+def test_synthesizer_legacy_errors_on_missing_prompt_and_bad_schema(tmp_path: Path) -> None:
+    clusters = cluster_articles(build_demo_articles())
+    missing_synth = BriefingSynthesizer(
+        provider=MockLLMProvider(),
+        prompt_path=tmp_path / "nope.md",
+    )
+    with pytest.raises(SynthesisError):
+        missing_synth.synthesize(
+            edition_date=date(2026, 12, 23),
+            clusters=clusters,
+            indicators=[],
+        )
+
+    class BrokenProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt, user_prompt
+            return json.loads('{"headline": 123}')
+
+    bad_synth = BriefingSynthesizer(
+        provider=BrokenProvider(),
+        prompt_path=Path("prompts/anti_bias_briefing.md"),
+    )
+    with pytest.raises(SynthesisError):
+        bad_synth.synthesize(
+            edition_date=date(2026, 12, 23),
+            clusters=clusters,
+            indicators=[],
+        )

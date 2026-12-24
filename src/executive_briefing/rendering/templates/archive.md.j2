@@ -1,0 +1,116 @@
+{{ frontmatter }}
+
+**{{ pub.symbol }} {{ pub.name }}** · *{{ pub.tagline }}*
+{% if briefing.edition_type == 'weekly' %}{{ pub.weekly_label }}{% else %}{{ pub.daily_label }}{% endif %}{% if briefing.edition_number %} · Edição nº {{ briefing.edition_number }}{% endif %} · {{ briefing.edition_date | fmt_date_editorial_pt }} · ~{{ briefing.estimated_read_minutes }} min
+
+---
+
+# {{ briefing.headline }}
+
+*{{ briefing.sources_consulted }} fontes independentes · {{ briefing.topics | length }} temas em foco*
+
+{% if briefing.indicators %}
+{% set pulse_indicators = briefing.indicators | selectattr('display_tier', 'equalto', 'pulse') | list %}
+{% set anchor_indicators = briefing.indicators | selectattr('display_tier', 'equalto', 'anchor') | list %}
+## Mesa de abertura · Pulso diário
+
+| Indicador | Valor | Variação | Data Ref. | Fonte |
+| --- | --- | --- | --- | --- |
+{% for ind in (pulse_indicators if pulse_indicators else briefing.indicators) %}
+| {{ ind.name }} | {{ ind.value | fmt_indicator(ind.unit) }} | {{ ind.delta | fmt_delta_pt or "—" }} | {{ ind.reference_date }} | {{ ind.source_name }} |
+{% endfor %}
+
+{% if anchor_indicators and pulse_indicators %}
+**Âncora macro:** {% for anc in anchor_indicators %}{{ anc.name }} {{ anc.value | fmt_indicator(anc.unit) }}{% if not loop.last %} · {% endif %}{% endfor %}
+
+{% endif %}
+{% endif %}
+{% if briefing.topics %}
+## Em 60 segundos
+
+{% for topic in briefing.topics %}
+{{ loop.index }}. **{{ topic.title }}** — {{ topic.bluf or topic.pillar_label }} *({{ topic.pillar_label }} · {{ topic.region_label }} · ~{{ topic | topic_read_minutes }} min{% if topic.status == 'evolving' %} · Evolução{% endif %})*{{ "\n" }}
+{% endfor %}
+
+{% elif briefing.executive_summary %}
+## Resumo da edição
+
+{% for item in briefing.executive_summary %}
+- {{ item }}
+{% endfor %}
+
+{% endif %}
+{% if briefing.topics %}
+## Em foco
+
+{% for topic in briefing.topics %}
+### {{ topic.title }}
+
+**Pilar:** {{ topic.pillar_label }} | **Região:** {{ topic.region_label }}{% if topic.status == 'evolving' %} | **Status:** Evolução{% endif %} | *~{{ topic | topic_read_minutes }} min*
+
+#### O que aconteceu
+
+{% for fact in topic.facts %}
+- {{ fact }}
+{% endfor %}
+
+{% if topic.why_it_matters %}
+#### Por que mexe o ponteiro
+
+{{ topic.why_it_matters }}
+
+{% endif %}
+{% if topic.perspectives %}
+#### Forças em tensão
+
+{% for perspective in topic.perspectives %}
+- **{{ perspective.viewpoint }}:** {{ perspective.argument }}
+{% endfor %}
+
+{% endif %}
+{% if topic.executive_implications %}
+#### Implicações práticas
+
+{% for implication in topic.executive_implications %}
+- {{ implication }}
+{% endfor %}
+
+{% endif %}
+{% if topic.what_to_watch %}
+**O que observar a seguir:** {{ topic.what_to_watch }}
+
+{% endif %}
+{% if topic.sources %}
+#### Fontes
+
+{% for src in topic.sources %}
+{% set href = src.url | safe_url %}
+{% if href %}
+- [{{ src.source_name }} — {{ src.title }}]({{ href }})
+{% else %}
+- {{ src.source_name }} — {{ src.title }}
+{% endif %}
+{% endfor %}
+{% if topic.confidence_note %}
+*({{ topic.confidence_note }})*
+{% endif %}
+
+{% endif %}
+{% endfor %}
+{% endif %}
+{% if briefing.radar %}
+## Radar rápido
+
+{% for note in briefing.radar %}
+{% set href = note.url | safe_url %}
+{% if href %}
+- **[{{ note.pillar_label }}] {{ note.title }}:** {{ note.summary }} ([{{ note.source_name }}]({{ href }}))
+{% else %}
+- **[{{ note.pillar_label }}] {{ note.title }}:** {{ note.summary }} ({{ note.source_name }})
+{% endif %}
+{% endfor %}
+
+{% endif %}
+---
+
+**{{ pub.symbol }} {{ pub.name }}** — {{ pub.colophon }}

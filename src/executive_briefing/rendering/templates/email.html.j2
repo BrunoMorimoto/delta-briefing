@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>{{ pub.symbol }} {{ pub.name }} — {{ briefing.edition_date | fmt_date_editorial_pt }}</title>
+  <style type="text/css">
+    @media only screen and (max-width: 600px) {
+      .email-wrap { padding: 10px 6px !important; }
+      .section-pad { padding-left: 18px !important; padding-right: 18px !important; }
+      .card-pad { padding: 16px !important; }
+      .lead-title { font-size: 22px !important; line-height: 1.25 !important; }
+      .stack-col {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-bottom: 10px !important;
+      }
+      .edition-right {
+        display: block !important;
+        text-align: left !important;
+        padding-top: 8px !important;
+      }
+      .hide-mobile { display: none !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      body, .dm-bg { background-color: #0b1120 !important; color: #e2e8f0 !important; }
+      .dm-surface { background-color: #0f172a !important; border-color: #1e293b !important; }
+      .dm-muted { background-color: #131c31 !important; border-color: #1e293b !important; }
+      .dm-card { background-color: #111827 !important; border-color: #334155 !important; }
+      .dm-border { border-color: #1e293b !important; }
+      .dm-text { color: #f1f5f9 !important; }
+      .dm-body { color: #cbd5e1 !important; }
+      .dm-subtle { color: #94a3b8 !important; }
+      .dm-link { color: #93c5fd !important; }
+    }
+  </style>
+</head>
+<body class="dm-bg" style="margin:0;padding:0;background-color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1e293b;line-height:1.65;-webkit-font-smoothing:antialiased;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">{% if briefing.topics %}{{ briefing.topics[:3] | map(attribute='title') | join(' · ') }}{% else %}{{ briefing.headline }}{% endif %}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+  <table id="top" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-wrap dm-bg" style="background-color:#f8fafc;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="680" cellspacing="0" cellpadding="0" border="0" class="dm-surface" style="max-width:680px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+
+          <tr>
+            <td class="section-pad dm-surface dm-border" style="padding:26px 34px 22px 34px;background-color:#ffffff;border-bottom:1px solid #e2e8f0;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td align="center" valign="middle" width="32" height="32" style="width:32px;height:32px;background-color:#0f172a;border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:17px;font-weight:700;color:#f8fafc;line-height:32px;">
+                          {{ pub.symbol }}
+                        </td>
+                        <td valign="middle" class="dm-text" style="padding-left:10px;font-size:20px;font-weight:800;letter-spacing:3.2px;color:#0f172a;line-height:1;">
+                          {{ pub.name }}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right" valign="middle" class="edition-right dm-subtle" style="font-size:11.5px;color:#64748b;line-height:1.4;">
+                    <span style="display:inline-block;background-color:#f1f5f9;color:#334155;font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:3px 8px;border-radius:99px;">
+                      {% if briefing.edition_type == 'weekly' %}{{ pub.weekly_label }}{% else %}{{ pub.daily_label }}{% endif %}{% if briefing.edition_number %} &middot; Nº {{ briefing.edition_number }}{% endif %}
+                    </span>
+                    <div class="dm-subtle" style="margin-top:4px;font-size:11.5px;color:#64748b;">
+                      {{ briefing.edition_date | fmt_date_editorial_pt }} &middot; ~{{ briefing.estimated_read_minutes }} min
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <p class="dm-subtle" style="margin:12px 0 18px 0;font-size:13px;color:#64748b;line-height:1.45;">
+                {{ pub.tagline }}
+              </p>
+
+              <div class="dm-border" style="border-top:1px solid #f1f5f9;padding-top:18px;">
+                <h1 class="lead-title dm-text" style="margin:0 0 8px 0;font-size:26px;line-height:1.22;font-weight:800;letter-spacing:-0.5px;color:#0f172a;">
+                  {{ briefing.headline }}
+                </h1>
+                <p class="dm-subtle" style="margin:0;font-size:12.5px;color:#64748b;">
+                  {{ briefing.sources_consulted }} fontes independentes &middot; {{ briefing.topics | length }} temas em foco
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          {% if briefing.indicators %}
+          {% set pulse_indicators = briefing.indicators | selectattr('display_tier', 'equalto', 'pulse') | list %}
+          {% set anchor_indicators = briefing.indicators | selectattr('display_tier', 'equalto', 'anchor') | list %}
+          <tr>
+            <td class="section-pad dm-muted dm-border" style="padding:20px 34px 18px 34px;background-color:#f8fafc;border-bottom:1px solid #e2e8f0;">
+              <p class="dm-subtle" style="margin:0 0 11px 0;font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#64748b;">
+                Pulso diário &middot; Brasil &amp; Global
+              </p>
+              {% for row in (pulse_indicators if pulse_indicators else briefing.indicators) | batch(3) %}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:8px;">
+                <tr>
+                  {% for ind in row %}
+                  <td valign="top" class="stack-col" style="padding:0 {% if not loop.last %}8px{% else %}0{% endif %} 0 0;width:33.33%;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="dm-card" style="background-color:#ffffff;border:1px solid #e2e8f0;border-radius:8px;">
+                      <tr>
+                        <td style="padding:10px 12px;">
+                          <div class="dm-subtle" style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;">
+                            {{ ind.name }}
+                          </div>
+                          <div class="dm-text" style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;color:#0f172a;margin-top:4px;letter-spacing:-0.3px;">
+                            {{ ind.value | fmt_indicator(ind.unit) }}
+                          </div>
+                          <div style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:11px;margin-top:3px;color:#64748b;">
+                            {% if ind.delta %}
+                              <span style="color:{{ ind.delta | delta_color(ind.delta_polarity) }};font-weight:700;">{{ ind.delta | fmt_delta_pt }}</span>
+                            {% endif %}
+                            <span style="font-family:inherit;color:#94a3b8;"> &middot; {{ ind.reference_date[:5] }}</span>
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  {% endfor %}
+                  {% if row | length < 3 %}
+                  {% for _ in range(3 - (row | length)) %}
+                  <td class="hide-mobile" style="width:33.33%;"></td>
+                  {% endfor %}
+                  {% endif %}
+                </tr>
+              </table>
+              {% endfor %}
+
+              {% if anchor_indicators and pulse_indicators %}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="dm-card" style="margin-top:4px;background-color:#eff3f8;border-radius:8px;">
+                <tr>
+                  <td class="dm-body" style="padding:9px 14px;font-size:12px;color:#334155;line-height:1.5;">
+                    <span class="dm-subtle" style="font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#64748b;margin-right:8px;">Âncora macro</span>
+                    {% for anc in anchor_indicators %}
+                      <span style="white-space:nowrap;"><strong>{{ anc.name }}</strong> <span class="dm-text" style="font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:#0f172a;">{{ anc.value | fmt_indicator(anc.unit) }}</span></span>{% if not loop.last %}<span style="color:#94a3b8;"> &nbsp;&middot;&nbsp; </span>{% endif %}
+                    {% endfor %}
+                  </td>
+                </tr>
+              </table>
+              {% endif %}
+            </td>
+          </tr>
+          {% endif %}
+
+          {% if briefing.topics %}
+          <tr>
+            <td class="section-pad dm-surface dm-border" style="padding:26px 34px 20px 34px;background-color:#ffffff;border-bottom:1px solid #e2e8f0;">
+              <h2 class="dm-subtle" style="margin:0 0 14px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;">
+                Em 60 segundos
+              </h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                {% for topic in briefing.topics %}
+                {% set theme = topic.pillar | pillar_theme %}
+                <tr>
+                  <td valign="top" class="dm-border" style="padding:10px 0;{% if not loop.last %}border-bottom:1px solid #f1f5f9;{% endif %}">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td valign="top" width="32" style="width:32px;padding-top:2px;">
+                          <div style="width:22px;height:22px;background-color:{{ theme.bg }};color:{{ theme.text }};border-radius:6px;text-align:center;line-height:22px;font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;">
+                            {{ loop.index }}
+                          </div>
+                        </td>
+                        <td valign="top" class="dm-body" style="font-size:14.5px;line-height:1.5;color:#334155;">
+                          <a href="#topic-{{ loop.index }}" class="dm-text" style="color:#0f172a;text-decoration:none;font-weight:700;">{{ topic.title }}</a>
+                          {% if topic.bluf %}
+                          <div class="dm-body" style="margin-top:2px;font-size:13.5px;color:#475569;line-height:1.5;">
+                            {{ topic.bluf }}
+                          </div>
+                          {% endif %}
+                          <div class="dm-subtle" style="margin-top:4px;font-size:11.5px;color:#64748b;">
+                            <span style="color:{{ theme.text }};font-weight:600;">{{ topic.pillar_label }}</span> &middot; {{ topic.region_label }} &middot; ~{{ topic | topic_read_minutes }} min{% if topic.status == 'evolving' %} &middot; <span style="color:#92400e;font-weight:600;">Evolução</span>{% endif %}
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% elif briefing.executive_summary %}
+          <tr>
+            <td class="section-pad dm-surface dm-border" style="padding:24px 34px 18px 34px;border-bottom:1px solid #e2e8f0;">
+              <h2 class="dm-subtle" style="margin:0 0 12px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;">
+                Resumo da edição
+              </h2>
+              <ul class="dm-body" style="margin:0;padding-left:18px;color:#334155;font-size:15px;line-height:1.65;">
+                {% for item in briefing.executive_summary %}
+                <li style="margin-bottom:6px;">{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </td>
+          </tr>
+          {% endif %}
+
+          {% if briefing.topics %}
+          <tr>
+            <td class="section-pad dm-surface" style="padding:28px 34px 8px 34px;">
+              <h2 class="dm-subtle" style="margin:0 0 18px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;">
+                Em foco
+              </h2>
+
+              {% for topic in briefing.topics %}
+              {% set theme = topic.pillar | pillar_theme %}
+              <table id="topic-{{ loop.index }}" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="dm-card" style="margin-bottom:24px;border:1px solid #e2e8f0;border-top:3px solid {{ theme.accent }};border-radius:10px;background-color:#ffffff;">
+                <tr>
+                  <td class="card-pad" style="padding:20px 24px 18px 24px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:10px;">
+                      <tr>
+                        <td align="left" valign="middle" style="line-height:1.8;">
+                          <span style="display:inline-block;background-color:{{ theme.bg }};color:{{ theme.text }};font-size:10px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-right:6px;">
+                            {{ topic.pillar_label }}
+                          </span>
+                          <span class="dm-subtle" style="font-size:11.5px;color:#64748b;font-weight:600;margin-right:6px;">
+                            {{ topic.region_label }}
+                          </span>
+                          {% if topic.status == 'evolving' %}
+                          <span style="display:inline-block;background-color:#fef3c7;color:#92400e;font-size:10px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;padding:2px 7px;border-radius:99px;">
+                            Evolução
+                          </span>
+                          {% endif %}
+                        </td>
+                        <td align="right" valign="middle" class="hide-mobile" style="white-space:nowrap;font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#94a3b8;">
+                          {{ loop.index }}/{{ briefing.topics | length }} &middot; ~{{ topic | topic_read_minutes }} min
+                        </td>
+                      </tr>
+                    </table>
+
+                    <h3 class="dm-text" style="margin:0 0 14px 0;font-size:20px;line-height:1.28;font-weight:800;letter-spacing:-0.3px;color:#0f172a;">
+                      {{ topic.title }}
+                    </h3>
+
+                    <p class="dm-subtle" style="margin:0 0 7px 0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:#64748b;">
+                      O que aconteceu
+                    </p>
+                    <ul class="dm-body" style="margin:0 0 18px 0;padding-left:20px;font-size:15px;line-height:1.65;color:#1e293b;">
+                      {% for fact in topic.facts %}
+                      <li style="margin-bottom:7px;">{{ fact }}</li>
+                      {% endfor %}
+                    </ul>
+
+                    {% if topic.why_it_matters %}
+                    <p style="margin:0 0 6px 0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:{{ theme.accent }};">
+                      Por que mexe o ponteiro
+                    </p>
+                    <p class="dm-body" style="margin:0 0 18px 0;font-size:15px;line-height:1.65;color:#1e293b;">
+                      {{ topic.why_it_matters }}
+                    </p>
+                    {% endif %}
+
+                    {% if topic.perspectives %}
+                    <p class="dm-subtle" style="margin:0 0 8px 0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:#64748b;">
+                      Forças em tensão
+                    </p>
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:18px;">
+                      <tr>
+                        {% for perspective in topic.perspectives[:2] %}
+                        <td valign="top" class="stack-col" style="width:50%;padding:0 {% if loop.first and (topic.perspectives | length) > 1 %}7px{% else %}0{% endif %} 0 {% if not loop.first %}7px{% else %}0{% endif %};">
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="dm-muted" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-top:2px solid {% if loop.first %}{{ theme.accent }}{% else %}#64748b{% endif %};border-radius:8px;">
+                            <tr>
+                              <td class="dm-body" style="padding:12px 14px;font-size:13.5px;line-height:1.55;color:#334155;">
+                                <div class="dm-text" style="font-weight:700;color:#0f172a;margin-bottom:4px;">{{ perspective.viewpoint }}</div>
+                                <div>{{ perspective.argument }}</div>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                        {% endfor %}
+                      </tr>
+                    </table>
+                    {% if topic.perspectives | length > 2 %}
+                    <ul class="dm-body" style="margin:0 0 18px 0;padding-left:20px;font-size:14px;line-height:1.6;color:#334155;">
+                      {% for perspective in topic.perspectives[2:] %}
+                      <li style="margin-bottom:6px;">
+                        <strong>{{ perspective.viewpoint }}:</strong> {{ perspective.argument }}
+                      </li>
+                      {% endfor %}
+                    </ul>
+                    {% endif %}
+                    {% endif %}
+
+                    {% if topic.executive_implications %}
+                    <p class="dm-subtle" style="margin:0 0 7px 0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:#64748b;">
+                      Implicações práticas
+                    </p>
+                    <ul class="dm-body" style="margin:0 0 18px 0;padding-left:20px;font-size:15px;line-height:1.65;color:#334155;">
+                      {% for implication in topic.executive_implications %}
+                      <li style="margin-bottom:7px;">{{ implication }}</li>
+                      {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if topic.what_to_watch %}
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:16px;background-color:{{ theme.bg }};border-radius:8px;">
+                      <tr>
+                        <td style="padding:10px 14px;font-size:13.5px;line-height:1.55;color:{{ theme.text }};">
+                          <strong>O que observar a seguir:</strong> {{ topic.what_to_watch }}
+                        </td>
+                      </tr>
+                    </table>
+                    {% endif %}
+
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="dm-border" style="border-top:1px solid #f1f5f9;padding-top:11px;">
+                      <tr>
+                        <td valign="top" class="dm-subtle" style="font-size:12px;line-height:1.5;color:#64748b;">
+                          {% if topic.sources %}
+                          <strong>Fontes:</strong>
+                          {% for src in topic.sources %}
+                            {% set href = src.url | safe_url %}
+                            {% if href %}
+                              <a href="{{ href }}" class="dm-link" style="color:#1e40af;text-decoration:none;font-weight:600;">{{ src.source_name }}</a>{% if not loop.last %}, {% endif %}
+                            {% else %}
+                              <span>{{ src.source_name }}</span>{% if not loop.last %}, {% endif %}
+                            {% endif %}
+                          {% endfor %}
+                          {% endif %}
+                          {% if topic.confidence_note %}
+                          <span style="display:inline-block;margin-left:6px;background-color:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;">Fonte única</span>
+                          <span class="dm-subtle" style="font-size:11px;color:#94a3b8;">&middot; aguardar confirmação independente</span>
+                          {% endif %}
+                        </td>
+                        <td align="right" valign="top" style="white-space:nowrap;padding-left:10px;font-size:11.5px;">
+                          <a href="#top" class="dm-subtle" style="color:#64748b;text-decoration:none;font-weight:600;">&uarr; Topo</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              {% endfor %}
+            </td>
+          </tr>
+          {% endif %}
+
+          {% if briefing.radar %}
+          <tr>
+            <td class="section-pad dm-muted dm-border" style="padding:18px 34px 26px 34px;border-top:1px solid #e2e8f0;background-color:#f8fafc;">
+              <h2 class="dm-subtle" style="margin:4px 0 14px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;">
+                Radar rápido
+              </h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                {% for note in briefing.radar %}
+                {% set href = note.url | safe_url %}
+                {% set rtheme = note.pillar | pillar_theme %}
+                <tr>
+                  <td class="dm-body dm-border" style="padding:10px 0;{% if not loop.last %}border-bottom:1px solid #e2e8f0;{% endif %}font-size:14px;line-height:1.6;color:#334155;">
+                    <span style="display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:{{ rtheme.text }};background-color:{{ rtheme.bg }};padding:2px 7px;border-radius:99px;margin-right:6px;">
+                      {{ note.pillar_label }}
+                    </span>
+                    <strong class="dm-text" style="color:#0f172a;">{{ note.title }}</strong> &mdash; {{ note.summary }}
+                    {% if href %}
+                      <a href="{{ href }}" class="dm-link" style="color:#1e40af;text-decoration:none;font-size:12.5px;font-weight:600;">[{{ note.source_name }}]</a>
+                    {% else %}
+                      <span class="dm-subtle" style="color:#64748b;font-size:12.5px;">[{{ note.source_name }}]</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% endif %}
+
+          <tr>
+            <td class="section-pad dm-surface dm-border" style="background-color:#ffffff;padding:20px 34px 24px 34px;border-top:1px solid #e2e8f0;font-size:11.5px;color:#64748b;line-height:1.6;">
+              <p class="dm-subtle" style="margin:0 0 4px 0;">
+                <strong class="dm-text" style="color:#0f172a;letter-spacing:1.2px;">{{ pub.symbol }} {{ pub.name }}</strong> &middot; {{ pub.colophon }}
+              </p>
+              <p class="dm-subtle" style="margin:0;color:#94a3b8;">
+                {{ briefing.edition_date | fmt_date_editorial_pt }}{% if briefing.edition_number %} &middot; Edição nº {{ briefing.edition_number }}{% endif %}. Links originais preservados para verificação direta.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

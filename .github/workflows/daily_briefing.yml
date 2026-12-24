@@ -2,7 +2,7 @@ name: Daily Executive Briefing
 
 on:
   # Triggered punctually by Cloudflare Worker `delta-briefing-scheduler`
-  # at 55 8 * * 1-5 UTC (05:55 America/Sao_Paulo, Mon-Fri).
+  # at 55 8 * * MON-FRI UTC (05:55 America/Sao_Paulo, Mon-Fri).
   workflow_dispatch:
     inputs:
       llm_provider:

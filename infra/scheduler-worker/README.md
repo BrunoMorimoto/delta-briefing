@@ -3,7 +3,8 @@
 Dispara o workflow `daily_briefing.yml` no GitHub Actions via `workflow_dispatch` com pontualidade de segundos, evitando a fila e os atrasos do `schedule` nativo do GitHub.
 
 ## Horário configurado
-- **Cron (UTC):** `55 8 * * 1-5` (`08:55 UTC` = **`05:55 America/Sao_Paulo`**, segunda a sexta)
+- **Cron (UTC):** `55 8 * * MON-FRI` (`08:55 UTC` = **`05:55 America/Sao_Paulo`**, segunda a sexta)
+  - *Obs.: use sempre `MON-FRI` no Cloudflare, pois lá `1-5` significa domingo a quinta (`1=SUN`).*
 - Como o pipeline leva ~1 a 4 minutos, o e-mail chega pontualmente por volta das **05:59–06:00 BRT**.
 
 ## Segurança e Secret necessário

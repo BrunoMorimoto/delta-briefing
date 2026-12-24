@@ -13,6 +13,55 @@ logger = logging.getLogger(__name__)
 _DEFAULT_SINGLE_SOURCE_NOTE = "Baseado em fonte única; aguardar confirmação independente."
 _WORDS_PER_MINUTE = 190
 _NUMBER_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*%?")
+_WORD_TOKEN_RE = re.compile(r"[a-zà-ÿ]+")
+_EN_FUNCTION_WORDS = frozenset(
+    {
+        "the",
+        "and",
+        "that",
+        "with",
+        "from",
+        "this",
+        "were",
+        "have",
+        "will",
+        "would",
+        "their",
+        "which",
+        "about",
+        "after",
+        "into",
+        "amid",
+        "said",
+        "says",
+        "over",
+        "been",
+    }
+)
+_PT_FUNCTION_WORDS = frozenset(
+    {
+        "que",
+        "para",
+        "com",
+        "uma",
+        "dos",
+        "das",
+        "nos",
+        "nas",
+        "por",
+        "mais",
+        "como",
+        "sobre",
+        "entre",
+        "após",
+        "pelo",
+        "pela",
+        "foi",
+        "são",
+        "ser",
+        "tem",
+    }
+)
 _BOILERPLATE_PHRASES = (
     "exige monitoramento constante",
     "tende a influenciar prioridades",
@@ -33,6 +82,16 @@ def extract_key_numbers(text: str) -> set[str]:
         if len(digits_only) >= 2 or "%" in cleaned:
             found.add(cleaned.replace(".", ""))
     return found
+
+
+def _looks_predominantly_english(text: str) -> bool:
+    """Return True when text contains markedly more English than Portuguese function words."""
+    words = _WORD_TOKEN_RE.findall(text.lower())
+    if not words:
+        return False
+    en_hits = sum(1 for word in words if word in _EN_FUNCTION_WORDS)
+    pt_hits = sum(1 for word in words if word in _PT_FUNCTION_WORDS)
+    return en_hits >= 4 and en_hits > pt_hits * 2
 
 
 def _topic_text(topic: BriefingTopic) -> str:
@@ -98,6 +157,11 @@ def audit_briefing(
                 logger.warning(msg)
                 warnings.append(msg)
 
+        if _looks_predominantly_english(_topic_text(topic)):
+            msg = f"Non-Portuguese (English) content detected in topic '{topic.title}'"
+            logger.warning(msg)
+            warnings.append(msg)
+
         audited_topics.append(
             topic.model_copy(
                 update={
@@ -110,6 +174,10 @@ def audit_briefing(
     audited_radar = []
     for note in briefing.radar:
         if not allowed_urls or normalize_url(note.url) in allowed_urls:
+            if _looks_predominantly_english(f"{note.title} {note.summary}"):
+                msg = f"Non-Portuguese (English) content detected in radar '{note.title}'"
+                logger.warning(msg)
+                warnings.append(msg)
             audited_radar.append(note)
         else:
             msg = f"Removed unverified URL from radar '{note.title}': {note.url}"

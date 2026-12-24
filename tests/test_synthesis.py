@@ -426,6 +426,37 @@ def test_audit_briefing_strips_hallucinated_urls_and_flags_boilerplate() -> None
     assert any("Boilerplate" in w for w in audited.quality_warnings)
 
 
+def test_audit_briefing_detects_english_leak_without_false_positives() -> None:
+    briefing = DailyBriefing(
+        edition_date=date(2026, 12, 24),
+        headline="Teste de idioma",
+        topics=[
+            BriefingTopic(
+                pillar=Pillar.MACRO_MARKETS,
+                title="Federal Reserve holds benchmark rate steady",
+                bluf="The central bank said that inflation progress with rates will remain slow.",
+                facts=["Officials from the committee were cautious after the latest data."],
+            ),
+            BriefingTopic(
+                pillar=Pillar.TECH_AI,
+                title="Federal Reserve e Financial Times apontam efeito dos data centers nos EUA",
+                bluf=(
+                    "O relatório do Financial Times mostra que investimentos em data centers "
+                    "pressionam o rendimento do Treasury e exigem planejamento para o setor."
+                ),
+                facts=[
+                    "Analistas do Federal Reserve avaliaram o impacto sobre a energia nos EUA "
+                    "entre 2026 e 2027, com expansão de contratos para grandes empresas."
+                ],
+            ),
+        ],
+    )
+    audited = audit_briefing(briefing, allowed_articles=[])
+    lang_warnings = [w for w in audited.quality_warnings if "Non-Portuguese" in w]
+    assert len(lang_warnings) == 1
+    assert "Federal Reserve holds benchmark rate steady" in lang_warnings[0]
+
+
 def test_synthesizer_legacy_errors_on_missing_prompt_and_bad_schema(tmp_path: Path) -> None:
     clusters = cluster_articles(build_demo_articles())
     missing_synth = BriefingSynthesizer(

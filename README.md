@@ -6,7 +6,23 @@
 
 Sistema diário de inteligência editorial (Brasil & Global) com arquitetura **V3.5** de **6 estágios** (**Map-Reduce + Orchestrator-Workers + Editor de Clareza + Auto-correção Cirúrgica + Auditoria Determinística**), mesa de indicadores ao vivo, memória de continuidade de 7 dias e saída responsiva para e-mail (Desktop & Mobile + Dark Mode) e arquivo Markdown/JSON.
 
+> **Exemplo de edição real:** [archive/2026-12-24.md](archive/2026-12-24.md) · **Telemetria de fontes:** [archive/source_metrics.json](archive/source_metrics.json)
+
 ## Arquitetura V3.5 (6 estágios)
+
+```mermaid
+flowchart LR
+    cron["Cloudflare Cron (05:55 BRT, seg-sex)"] --> gha["GitHub Actions (workflow_dispatch)"]
+    gha --> collect["1. Coleta Paralela (25 RSS + BCB/FRED/Yahoo)"]
+    collect --> triage["2. Triagem Map-Reduce (PT+EN, Tiers 1-3, 7d)"]
+    triage --> enrich["3. Enriquecimento (full_text seletivo)"]
+    enrich --> workers["4. Workers Paralelos (temas + radar + failover)"]
+    workers --> editor["5. Editor de Clareza (rollback numérico)"]
+    editor --> correct["6A. Auto-correção (temporal / lastro / idioma)"]
+    correct --> audit["6B. Auditoria Final (URLs, selos, métricas)"]
+    audit --> email["Resend / SMTP (HTML Desktop e Mobile)"]
+    audit --> arch["Archive (Markdown + JSON)"]
+```
 
 1. **Coleta Paralela + Governança em 3 Tiers + Mesa de Abertura (9 indicadores ao vivo):**
    - **25 fontes diárias** em [config/sources.yaml](config/sources.yaml) (`T1=5, T2=15, T3=5`, além de 3 semanais preparadas para a Fase 2):
@@ -26,12 +42,34 @@ Sistema diário de inteligência editorial (Brasil & Global) com arquitetura **V
    - **6A — Auto-correção Cirúrgica ([prompts/topic_corrector.md](prompts/topic_corrector.md)):** dispara uma passada focalizada por tópico apenas quando o auditor detecta **contradição temporal** (prazos/extensões futuras com data anterior à edição), **números sem lastro nas fontes/indicadores** ou **vazamento de inglês**, revalidando deterministicamente e sincronizando o resumo executivo quando há correção ou rollback.
    - **6B — Auditoria Final:** valida URLs contra a allowlist da rodada (com restauração automática de fontes verificadas se o modelo falhar), diferencia **`Fonte oficial`** (Tier 1 institucional) de **`Fonte única`** (demais temas com `< 2` fontes), limpa o selo em temas corroborados por 2+ fontes, sinaliza clichês genéricos, estima tempo de leitura e alinha a telemetria em `archive/source_metrics.json`.
 
+## Estrutura do projeto
+
+```text
+.
+├── config/                    # Fontes RSS (25 diárias + 3 semanais), indicadores e perfil editorial
+├── prompts/                   # Prompts de Map-Reduce, redatores, radar, clareza e auto-correção
+├── src/executive_briefing/
+│   ├── collectors/            # RSS paralelo, extração full_text e BCB SGS / FRED / Yahoo
+│   ├── processing/            # Deduplicação, normalização de URL e triagem Map-Reduce
+│   ├── synthesis/             # Provedores LLM (circuit breaker), workers, refiner e auditor
+│   ├── rendering/             # Templates Jinja2 (HTML Desktop/Mobile, Markdown e texto puro)
+│   └── delivery/              # Envio Resend/SMTP e arquivamento + telemetria
+├── infra/scheduler-worker/    # IaC do Cloudflare Worker (cron pontual 05:55 BRT)
+├── archive/                   # Edições geradas (.md/.json) e source_metrics.json
+└── tests/                     # 56 testes automatizados (pytest)
+```
+
 ## Configuração
 
 Requer Python 3.12+ e [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
+
+# macOS / Linux
+cp .env.example .env
+
+# Windows (PowerShell)
 Copy-Item .env.example .env
 ```
 

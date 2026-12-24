@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "executive-briefing"
 version = "0.1.0"
-description = "Daily anti-bias executive briefing newsletter delivered by email and archived in Markdown."
+description = "Δ DELTA — Automated daily executive intelligence briefing (Brazil & Global) with 6-stage Map-Reduce LLM pipeline and live market indicators."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

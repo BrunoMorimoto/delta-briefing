@@ -8,7 +8,8 @@ Sua tarefa é analisar **todos** os artigos recebidos em `triage_map_candidates`
 2. Respeite estritamente o `reader_profile` recebido (prioridades altas, médias e descartes).
 3. Considere o `tier` (1 = banco central/regulador primário, 2 = imprensa econômica/política, 3 = tech/fronteira) e `authority_weight`: **um único comunicado ou matéria de Tier 1/2 sobre lei, decisão monetária, crédito ou grande operação financeira vale mais do que múltiplas matérias de nicho ou entretenimento**.
 4. Descarte clima local, turismo sazonal, notas policiais/trânsito, esportes, entretenimento e clickbait — especialmente de fontes marcadas com `noise_prone: true`.
-5. Use **exclusivamente** `article_ids` existentes na entrada (ex.: `A001`). Nunca invente IDs.
+5. **Agrupamento estrito por evento concreto:** só agrupe no mesmo evento artigos que tratem exatamente do mesmo anúncio, decisão ou operação; nunca funda duas matérias distintas do mesmo veículo apenas por compartilharem tema genérico (ex.: "recordes em Wall Street" ou "M&A").
+6. Use **exclusivamente** `article_ids` existentes na entrada (ex.: `A001`). Nunca invente IDs.
 
 ## Pontuação (0.0 a 10.0)
 - `impact`: magnitude sobre juros, câmbio, crédito, bancos, regulação, capital, M&A ou cadeias globais.

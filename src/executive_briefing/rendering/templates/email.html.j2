@@ -316,7 +316,11 @@
                           <strong>Fontes:</strong> {% for src in topic.sources %}{% set href = src.url | safe_url %}{% if href %}<a href="{{ href }}" class="dm-link" style="color:#1e40af;text-decoration:none;font-weight:600;">{{ src.source_name }}</a>{% else %}<span>{{ src.source_name }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
                           {% endif %}
                           {% if topic.confidence_note %}
+                          {% if topic.confidence_note.startswith('Fonte oficial') %}
+                          <span style="display:inline-block;margin-left:6px;background-color:#ecfdf5;color:#065f46;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;">Fonte oficial</span>
+                          {% else %}
                           <span style="display:inline-block;margin-left:6px;background-color:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;">Fonte única</span>&nbsp;<span class="dm-subtle" style="font-size:11px;color:#94a3b8;">&middot;&nbsp;aguardar confirmação independente</span>
+                          {% endif %}
                           {% endif %}
                         </td>
                         <td align="right" valign="top" style="white-space:nowrap;padding-left:10px;font-size:11.5px;">

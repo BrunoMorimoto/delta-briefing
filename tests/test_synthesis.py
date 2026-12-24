@@ -16,6 +16,7 @@ from executive_briefing.models import (
     EditorialScore,
     Pillar,
     RadarNote,
+    RawArticle,
     SourceCitation,
     TriagedEvent,
 )
@@ -565,3 +566,106 @@ def test_synthesizer_legacy_errors_on_missing_prompt_and_bad_schema(tmp_path: Pa
             clusters=clusters,
             indicators=[],
         )
+
+
+def test_audit_briefing_confidence_note_official_vs_single_vs_corroborated() -> None:
+    inst_article = RawArticle(
+        source_id="bcb-noticias",
+        source_name="Banco Central do Brasil",
+        pillar=Pillar.MACRO_MARKETS,
+        region="BR",
+        source_type="institutional",
+        title="Nota técnica sobre liquidez",
+        url="https://www.bcb.gov.br/detalhenoticia/1",
+        summary="Banco Central publica regra de liquidez.",
+    )
+    wire_article = RawArticle(
+        source_id="bbc-business",
+        source_name="BBC Business",
+        pillar=Pillar.BUSINESS_MANAGEMENT,
+        region="GLOBAL",
+        source_type="wire",
+        title="Imperial Brands bid update",
+        url="https://www.bbc.co.uk/news/articles/1",
+        summary="Consortium submits offer.",
+    )
+    second_article = RawArticle(
+        source_id="guardian-business",
+        source_name="The Guardian Business",
+        pillar=Pillar.BUSINESS_MANAGEMENT,
+        region="GLOBAL",
+        source_type="financial",
+        title="Imperial Brands board considers offer",
+        url="https://www.theguardian.com/business/1",
+        summary="Board weighs proposal.",
+    )
+    briefing = DailyBriefing(
+        edition_date=date(2026, 12, 24),
+        headline="Resumo do dia",
+        executive_summary=["Item 1"],
+        topics=[
+            BriefingTopic(
+                pillar=Pillar.MACRO_MARKETS,
+                region="BR",
+                status="new",
+                relevance_score=8.5,
+                title="BC publica nota técnica de liquidez",
+                bluf="Banco Central divulgou nova regra de liquidez.",
+                facts=["Regra publicada pelo Banco Central."],
+                sources=[
+                    SourceCitation(
+                        source_name="Banco Central do Brasil",
+                        title="Nota técnica sobre liquidez",
+                        url="https://www.bcb.gov.br/detalhenoticia/1",
+                    )
+                ],
+                confidence_note="Baseado em fonte única; aguardar confirmação independente.",
+            ),
+            BriefingTopic(
+                pillar=Pillar.BUSINESS_MANAGEMENT,
+                region="GLOBAL",
+                status="new",
+                relevance_score=8.0,
+                title="Oferta pela Imperial Brands",
+                bluf="Consórcio apresentou proposta pela fabricante britânica.",
+                facts=["Consórcio formalizou proposta de compra."],
+                sources=[
+                    SourceCitation(
+                        source_name="BBC Business",
+                        title="Imperial Brands bid update",
+                        url="https://www.bbc.co.uk/news/articles/1",
+                    )
+                ],
+                confidence_note=None,
+            ),
+            BriefingTopic(
+                pillar=Pillar.BUSINESS_MANAGEMENT,
+                region="GLOBAL",
+                status="new",
+                relevance_score=8.4,
+                title="Conselho avalia proposta pela Imperial Brands",
+                bluf="Duas fontes confirmam que conselho avalia oferta.",
+                facts=["Conselho avalia os termos da oferta."],
+                sources=[
+                    SourceCitation(
+                        source_name="BBC Business",
+                        title="Imperial Brands bid update",
+                        url="https://www.bbc.co.uk/news/articles/1",
+                    ),
+                    SourceCitation(
+                        source_name="The Guardian Business",
+                        title="Imperial Brands board considers offer",
+                        url="https://www.theguardian.com/business/1",
+                    ),
+                ],
+                confidence_note="Baseado em fonte única; aguardar confirmação independente.",
+            ),
+        ],
+    )
+    audited = audit_briefing(briefing, [inst_article, wire_article, second_article])
+    assert audited.topics[0].confidence_note == "Fonte oficial primária."
+    assert (
+        audited.topics[1].confidence_note
+        == "Baseado em fonte única; aguardar confirmação independente."
+    )
+    assert audited.topics[2].confidence_note is None

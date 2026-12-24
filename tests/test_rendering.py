@@ -264,3 +264,33 @@ def test_render_plain_text_and_subject() -> None:
     assert "javascript:alert(1)" not in plain
     subject = renderer.build_subject(briefing)
     assert subject.startswith("Δ Delta | 22/12 — ")
+
+
+def test_render_html_distinguishes_official_primary_and_single_source_badges() -> None:
+    briefing = _sample_briefing()
+    official_topic = briefing.topics[0].model_copy(
+        update={
+            "title": "Comunicado oficial do Banco Central",
+            "confidence_note": "Fonte oficial primária.",
+        }
+    )
+    single_topic = briefing.topics[1].model_copy(
+        update={
+            "title": "Exclusivo de mercado",
+            "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+        }
+    )
+    renderer = BriefingRenderer()
+    html_official_only = renderer.render_html(
+        briefing.model_copy(update={"topics": [official_topic]})
+    )
+    assert "Fonte oficial" in html_official_only
+    assert "aguardar confirmação independente" not in html_official_only
+    assert "Fonte única" not in html_official_only
+
+    html_both = renderer.render_html(
+        briefing.model_copy(update={"topics": [official_topic, single_topic]})
+    )
+    assert "Fonte oficial" in html_both
+    assert "Fonte única" in html_both
+    assert "aguardar confirmação independente" in html_both

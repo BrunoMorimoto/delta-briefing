@@ -21,7 +21,7 @@ Seu papel é estruturar fatos verificáveis com profundidade real, explicar o **
 6. **Zero alucinação:** nunca invente números, datas ou URLs. Copie `source_name`, `title` e `url` **exatamente** da entrada.
 7. **Coerência temporal obrigatória:** `edition_date` é a data de **hoje**. Se uma fonte citar um prazo futuro, prorrogação ou vigência **sem o ano** (ex.: *"through July 10"* em dezembro), infira corretamente o próximo ano (`> edition_date`). **Nunca** escreva uma data de prorrogação/prazo futuro no passado.
 8. **Regra estrita para fonte fechada/paywall (só RSS):** se **nenhum** artigo do tema tiver `content_source == "full_text"`, limite `facts` a 2 ou 3 bullets estritamente ancorados no resumo do RSS — **nunca** complete números, porcentagens ou detalhes não presentes no texto recebido.
-9. **Confiança:** se `source_count < 2`, preencha `confidence_note: "Baseado em fonte única; aguardar confirmação independente."`. Se `>= 2`, use `null`.
+9. **Confiança:** se `source_count < 2` e **todos** os artigos do tema tiverem `source_type == "institutional"`, preencha `confidence_note: "Fonte oficial primária."`. Para demais casos com `source_count < 2`, use `confidence_note: "Baseado em fonte única; aguardar confirmação independente."`. Se `>= 2`, use `null`.
 
 ## Formato de saída (JSON estrito — objeto `BriefingTopic`)
 

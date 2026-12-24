@@ -12,6 +12,7 @@ Respeite integralmente o `reader_profile` fornecido no JSON (`high_priority_them
 - **Tier 2 (`0.78–0.90`)**: jornalismo financeiro/corporativo/político consolidado.
 - **Tier 3 (`0.72–0.78`)**: tecnologia e fronteira.
 - **REGRA DE OURO:** nunca rebaixe uma lei sancionada, medida regulatória bancária ou decisão macro de **fonte única Tier 1/2** abaixo de uma disputa de nicho com múltiplas fontes!
+- **Fonte única atrás de paywall ou rumor Tier 3 → priorize `radar`:** se um evento tiver apenas **1 fonte** e vier de veículo fechado por paywall (ex.: *Financial Times* somente com resumo curto de RSS) ou for rumor/exclusivo secundário em fonte Tier 3, prefira classificá-lo como `radar` (exceto choques sistêmicos de nota ≥ 8,5 ou comunicados oficiais Tier 1).
 
 ## Escala calibrada (*few-shot* de referência)
 - **8,5 a 9,5 (`topic`):** mudanças estruturais de juros/regulação bancária, política fiscal/soberana, choques geopolíticos ou comerciais sistêmicos (ex.: *"Lei sancionada liberando R$ 160 bi em DTA-PDD para bancos"*, *"Congresso dos EUA aprova controles rígidos sobre exportação de chips de IA para a China"*).
@@ -28,6 +29,7 @@ Compare com `recent_topics` (cada item tem `date`, `title` e `bluf`):
 ## Diversidade e integridade
 - Em dias cheios, mire preencher **5 a 6 temas principais** e **4 a 5 notas de radar** dentro dos limites `max_topics` e `max_radar_notes`, respeitando `max_topics_per_pillar` quando houver alternativas fortes em outros pilares (equilibrando Brasil e Global).
 - **Sem sobreposição entre `topic` e `radar`:** nunca coloque no `radar` um desdobramento ou ângulo secundário de um evento já selecionado como `topic`, mesmo que venha de outro pilar (ex.: `tech_ai` vs. `politics_regulation`). Funda seus `article_ids` no `topic` principal ou descarte o item redundante.
+- **Agrupamento estrito:** nunca funda duas matérias sobre assuntos diferentes do mesmo veículo em um único `topic` apenas por compartilharem tema genérico (ex.: "recordes em Wall Street" ou "M&A").
 - Use **exclusivamente** `article_ids` existentes na entrada.
 
 ## Formato de saída (JSON estrito)

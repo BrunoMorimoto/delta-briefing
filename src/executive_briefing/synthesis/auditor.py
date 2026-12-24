@@ -13,6 +13,7 @@ from executive_briefing.processing.clustering import normalize_url
 logger = logging.getLogger(__name__)
 
 _DEFAULT_SINGLE_SOURCE_NOTE = "Baseado em fonte única; aguardar confirmação independente."
+_OFFICIAL_PRIMARY_SOURCE_NOTE = "Fonte oficial primária."
 _WORDS_PER_MINUTE = 190
 _NUMBER_TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*%?")
 _WORD_TOKEN_RE = re.compile(r"[a-zà-ÿ]+")
@@ -382,9 +383,17 @@ def audit_briefing(
                 warnings.append(msg)
 
         distinct_sources = {c.source_name.strip().lower() for c in valid_sources if c.source_name}
+        is_institutional_only = bool(matched_articles) and all(
+            a.source_type == "institutional" for a in matched_articles
+        )
         confidence_note = topic.confidence_note
-        if len(distinct_sources) < 2 and not confidence_note:
-            confidence_note = _DEFAULT_SINGLE_SOURCE_NOTE
+        if len(distinct_sources) < 2:
+            if is_institutional_only:
+                confidence_note = _OFFICIAL_PRIMARY_SOURCE_NOTE
+            elif not confidence_note:
+                confidence_note = _DEFAULT_SINGLE_SOURCE_NOTE
+        elif confidence_note in {_DEFAULT_SINGLE_SOURCE_NOTE, _OFFICIAL_PRIMARY_SOURCE_NOTE}:
+            confidence_note = None
 
         narrative_blob = " ".join(
             [topic.bluf, topic.why_it_matters, *topic.executive_implications]

@@ -189,6 +189,32 @@ sources:
     noise_prone: false
     enabled: true
 
+  - id: cnbc-top
+    name: CNBC Top News
+    url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
+    pillar: business_management
+    region: GLOBAL
+    source_type: financial
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
+  - id: npr-business
+    name: NPR Business
+    url: https://feeds.npr.org/1006/rss.xml
+    pillar: business_management
+    region: GLOBAL
+    source_type: wire
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.85
+    noise_prone: false
+    enabled: true
+
   # --- Pillar 3: Politics, regulation & geopolitics (daily) ---
   - id: poder360
     name: Poder360

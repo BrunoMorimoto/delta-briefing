@@ -29,9 +29,15 @@ def test_load_real_sources_yaml() -> None:
     assert tiers == {1, 2, 3}
     source_ids = {source.id for source in config.sources if source.enabled}
     assert "wsj-markets" not in source_ids
-    assert {"cvm-legislacao", "valor-investe", "exame-invest", "wired-ai", "hn-best"}.issubset(
-        source_ids
-    )
+    assert {
+        "cvm-legislacao",
+        "valor-investe",
+        "exame-invest",
+        "wired-ai",
+        "hn-best",
+        "cnbc-top",
+        "npr-business",
+    }.issubset(source_ids)
 
 
 def test_load_real_reader_profile_and_missing_default(tmp_path: Path) -> None:

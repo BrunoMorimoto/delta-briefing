@@ -1,0 +1,614 @@
+{
+  "edition_type": "daily",
+  "edition_number": 2,
+  "edition_date": "2026-12-25",
+  "headline": "Nvidia lança modelos de IA e EUA vedam chips à China; no Brasil, BC reduz PIB de 2027 para 0,7%",
+  "executive_summary": [
+    "A Nvidia anunciou entrada direta no desenvolvimento de modelos de IA de fronteira, enquanto os EUA confirmaram novas sanções à exportação de chips para a China.",
+    "O Banco Central reduziu a projeção de expansão do PIB brasileiro em 2027 para 0,7%, sinalizando arrocho de crédito e compressão de margens corporativas.",
+    "O presidente Lula prometeu novos programas sociais sem indicar compensações fiscais, mantendo elevado o prêmio de risco na curva de juros.",
+    "O Santander Espanha lançou oferta para permutar ações dos minoritários da subsidiária brasileira por recibos de ativos da matriz."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 166987.0,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "+0.63%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7378.44,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "+0.82%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6779,
+      "unit": "BRL",
+      "reference_date": "24/12/2026",
+      "delta": "+0.0211",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.02,
+      "unit": "% a.a.",
+      "reference_date": "22/12/2026",
+      "delta": "estável",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 93.05,
+      "unit": "USD",
+      "reference_date": "22/12/2026",
+      "delta": "+1.13%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 15.68,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "-1.67",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "25/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "22/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "tech_ai",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.9,
+      "title": "Nvidia expande atuação e passa a desenvolver modelos próprios de IA de fronteira",
+      "bluf": "A Nvidia anunciou sua entrada direta no desenvolvimento de modelos de IA de fronteira em cinco verticais, combinando arquitetura aberta com parcerias industriais.",
+      "facts": [
+        "O CEO Jensen Huang confirmou que a Nvidia atuará como desenvolvedora de modelos de IA de fronteira (sistemas no estado da arte) em cinco frentes: Nemotron (linguagem), Cosmos (IA física), Groot (robótica), Alpamayo (condução autônoma) e BioNeMo (biologia).",
+        "Em 17 de dezembro de 2026, a empresa disponibilizou em parceria com a Mistral o modelo open-weight (código de pesos abertos) Mistral 5 Flash, pré-treinado em conjunto sobre a base Nemotron-4 com 422 bilhões de parâmetros.",
+        "A companhia aderiu ao Frontier Model Forum e reestruturou sua governança de segurança com a criação de uma diretoria de compliance reportando ao conselho de administração e a contratação de especialistas egressos da comunidade de inteligência dos EUA."
+      ],
+      "why_it_matters": "Ao avançar da infraestrutura de hardware para a oferta de software e modelos abertos, a Nvidia fortalece seu ecossistema contra o risco de substituição por chips proprietários de Big Techs. A estratégia baseia-se em fornecer a base para que corporações realizem o pós-treinamento (etapa de ajuste fino de um modelo genérico para tarefas específicas), garantindo demanda contínua por poder computacional.",
+      "perspectives": [
+        {
+          "viewpoint": "Democratização corporativa da IA",
+          "argument": "A oferta de modelos abertos de alta capacidade permite que grandes empresas desenvolvam inteligência proprietária sem depender exclusivamente de licenças de provedores de modelos fechados."
+        },
+        {
+          "viewpoint": "Sobreposição na cadeia de valor",
+          "argument": "O ingresso na camada de modelos de fronteira coloca a Nvidia em competição direta com seus maiores clientes de infraestrutura, elevando o atrito estratégico no setor."
+        }
+      ],
+      "executive_implications": [
+        "Líderes de tecnologia ganham a opção de construir modelos customizados sobre bases abertas da Nvidia, reduzindo a dependência de fornecedores únicos de software.",
+        "Empresas de cibersegurança tendem a adaptar arquiteturas defensivas para operar com múltiplos modelos abertos atuando em enxame, reduzindo custos de implementação."
+      ],
+      "what_to_watch": "Adoção corporativa das versões Flash e Nano do Mistral 5 e novos anúncios de integração com parceiros no primeiro trimestre de 2027.",
+      "sources": [
+        {
+          "source_name": "Hacker News Best",
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "politics_regulation",
+      "region": "GLOBAL",
+      "status": "evolving",
+      "relevance_score": 8.4,
+      "title": "Trump confirma que sancionará restrições à exportação de chips avançados para a China",
+      "bluf": "O presidente dos EUA, Donald Trump, anunciou que sancionará a legislação aprovada pelo Congresso que proíbe a exportação de semicondutores de ponta e equipamentos de fabricação para a China.",
+      "facts": [
+        "O Congresso dos EUA aprovou em 21 de dezembro de 2026 um pacote legislativo para restringir o envio de chips avançados e equipamentos de fabricação de semicondutores para a China.",
+        "Donald Trump declarou em 24 de dezembro de 2026 que assinará o texto para proteger os chips de ponta norte-americanos, apesar de reconhecer que a medida pode gerar atritos comerciais com Pequim.",
+        "O avanço do projeto ocorreu após o CEO da Nvidia, Jensen Huang, depor ao Congresso sobre suspeitas de contrabando de chips da arquitetura Blackwell envolvendo uma executiva investigada por espionagem.",
+        "O Ministério dos Negócios Estrangeiros da China afirmou em 24 de dezembro de 2026 que adotará contramedidas firmes caso o projeto seja promulgado, acusando os EUA de desestabilizar as cadeias globais de suprimentos."
+      ],
+      "why_it_matters": "A sanção presidencial consolida o bloqueio de hardware essencial para o processamento de inteligência artificial por empresas chinesas. A medida acelera a cisão tecnológica entre as duas maiores economias globais, forçando multinacionais a reestruturar cadeias de suprimento para mitigar riscos regulatórios e sanções cruzadas.",
+      "perspectives": [
+        {
+          "viewpoint": "Governo e Congresso dos EUA",
+          "argument": "Defendem que a restrição a semicondutores de alta performance é necessária para proteger a segurança nacional e evitar o desvio de tecnologia avançada para aplicação militar."
+        },
+        {
+          "viewpoint": "Diplomacia comercial chinesa",
+          "argument": "Sustenta que as barreiras violam regras de livre comércio, prejudicam a cooperação tecnológica global e ameaçam a estabilidade do setor de semicondutores."
+        }
+      ],
+      "executive_implications": [
+        "Empresas globais de tecnologia e infraestrutura digital tendem a enfrentar exigências de conformidade mais rígidas para garantir o rastreamento da cadeia de custódia de componentes eletrônicos.",
+        "Possíveis retaliações chinesas podem afetar o fornecimento internacional de insumos críticos e minerais estratégicos utilizados na manufatura pesada e de hardware."
+      ],
+      "what_to_watch": "A promulgação formal da lei por Donald Trump e a publicação da lista de contramedidas comerciais pela China.",
+      "sources": [
+        {
+          "source_name": "Poder360",
+          "title": "Trump diz que sancionará projeto que restringe exportação de chips",
+          "url": "https://www.poder360.com.br/poder-internacional/trump-diz-que-sancionara-projeto-que-restringe-exportacao-de-chips/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.4,
+      "title": "Empresas enfrentam projeção de PIB de 0,7% em 2027 e pressão sobre margens de lucro",
+      "bluf": "O Banco Central reduziu a projeção de crescimento do PIB brasileiro para 0,7% em 2027, sinalizando um ambiente de consumo desacelerado e restrição de margens corporativas.",
+      "facts": [
+        "O Banco Central cortou a estimativa de expansão do PIB em 2027 de 1,4% para 0,7% e elevou a projeção de inflação para 5,1%.",
+        "Pesquisa do Bank of America indicou que 93% dos gestores de fundos da América Latina preveem revisões para baixo no lucro de empresas expostas ao mercado interno, ante 67% em novembro.",
+        "A interrupção dos cortes na taxa Selic acelerou o repasse dos juros e a alta do spread bancário (diferença entre o custo de captação das instituições e a taxa cobrada aos clientes), encarecendo o crédito.",
+        "O elevado endividamento das famílias e a desaceleração da economia reduzem a capacidade do setor produtivo de repassar reajustes operacionais aos preços finais."
+      ],
+      "why_it_matters": "A combinação de crédito mais caro com retração na demanda das famílias compromete a geração de caixa e o refinanciamento de dívidas corporativas. Sem espaço para repassar custos operacionais ao consumidor final, as empresas enfrentam forte compressão de margens, o que tende a paralisar decisões de capex (investimentos em capital e expansão) e novas contratações.",
+      "perspectives": [
+        {
+          "viewpoint": "Compressão de margens por repasse inviável",
+          "argument": "Analistas apontam que as companhias ficarão pressionadas entre custos operacionais crescentes e um consumidor sem capacidade de absorver novos reajustes de preços."
+        },
+        {
+          "viewpoint": "Deterioração das estimativas de mercado",
+          "argument": "Gestores de fundos ajustaram rapidamente a visão sobre o desempenho corporativo doméstico, prevendo cortes generalizados nas projeções de lucros para 2027."
+        }
+      ],
+      "executive_implications": [
+        "Empresas com elevado nível de endividamento de curto prazo podem precisar reestruturar passivos antecipadamente para conter o impacto dos juros altos sobre a liquidez.",
+        "Decisões de investimento em ampliação de capacidade produtiva tendem a ser postergadas em favor da preservação de caixa e do ganho de eficiência operacional."
+      ],
+      "what_to_watch": "A divulgação das próximas atas do Comitê de Política Monetária (Copom) do Banco Central e os dados de concessão de crédito corporativo no início de 2027.",
+      "sources": [
+        {
+          "source_name": "InfoMoney",
+          "title": "Empresas entram em 2027 com menos demanda, crédito caro e pressão sobre custos",
+          "url": "https://www.infomoney.com.br/business/empresas-entram-em-2027-com-menos-demanda-credito-caro-e-pressao-sobre-custos/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "politics_regulation",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 7.9,
+      "title": "Lula sinaliza expansão de despesas sociais para 2027 sem detalhar ajuste fiscal",
+      "bluf": "Em pronunciamento de Natal veiculado em 24 de dezembro, o presidente Luiz Inácio Lula da Silva prometeu transporte público gratuito aos fins de semana e a criação do Pé-de-Meia Universitário em 2027, sem indicar fontes de custeio ou metas de controle da dívida pública.",
+      "facts": [
+        "O presidente Luiz Inácio Lula da Silva utilizou a cadeia nacional de rádio e televisão no dia 24 de dezembro de 2026 para fazer um balanço do terceiro mandato e apresentar diretrizes para 2027.",
+        "Entre os novos compromissos, Lula anunciou o envio ao Congresso da proposta de tarifa zero no transporte público (incluindo metrô) aos fins de semana e o lançamento do Pé-de-Meia Universitário para estudantes de baixa renda.",
+        "O chefe do Executivo destacou como conquistas de 2026 a transição da jornada de trabalho 6x1 para a escala 5x2, a proibição das apostas on-line (bets) e a taxa de desemprego de 5,1% apurada pelo IBGE no trimestre encerrado em outubro.",
+        "O discurso reafirmou a isenção do Imposto de Renda para salários de até R$ 5.000 e a eliminação de tributos sobre a cesta básica prevista para 2027, omitindo plano de consolidação das contas públicas."
+      ],
+      "why_it_matters": "A sinalização de novas despesas e subsídios sem compensação direta por receitas permanentes amplia a percepção de risco fiscal do mercado. Essa dinâmica eleva os juros futuros e encarece o custo de rolagem da dívida pública, dificultando a convergência da inflação às metas do Banco Central.",
+      "perspectives": [
+        {
+          "viewpoint": "Executivo federal e apoiadores",
+          "argument": "Os programas fortalecem a renda disponível, ampliam a permanência de estudantes de baixa renda na educação superior e fomentam o consumo local nos fins de semana."
+        },
+        {
+          "viewpoint": "Analistas fiscais e setor privado",
+          "argument": "O incremento de gastos sem contrapartida clara de corte de despesas compromete a credibilidade das metas orçamentárias de 2027 e eleva a incerteza regulatória."
+        }
+      ],
+      "executive_implications": [
+        "Pode acelerar a exigência de contrapartidas de receita ou imposição de travas orçamentárias pelo Congresso Nacional antes da aprovação de subsídios ao transporte.",
+        "Tende a manter o prêmio de risco embutido na curva de juros em patamar elevado, encarecendo as captações de crédito corporativo para novos investimentos."
+      ],
+      "what_to_watch": "A tramitação no Congresso Nacional do projeto sobre a tarifa zero no transporte público e os detalhes de custeio na Lei Orçamentária Anual de 2027.",
+      "sources": [
+        {
+          "source_name": "Poder360",
+          "title": "Lula usa fala de Natal para reafirmar promessa de mais gastos sociais",
+          "url": "https://www.poder360.com.br/poder-governo/no-natal-lula-celebra-fim-da-6-x-1-das-bets-e-promete-tarifa-zero-em-2027/"
+        },
+        {
+          "source_name": "Poder360",
+          "title": "Leia e assista à íntegra do pronunciamento de Natal de Lula",
+          "url": "https://www.poder360.com.br/poder-governo/leia-e-assista-a-integra-do-pronunciamento-de-natal-de-lula/"
+        },
+        {
+          "source_name": "Agência Brasil Política",
+          "title": "Em pronunciamento, Lula celebra fim da escala 6x1 e das bets",
+          "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/em-pronunciamento-lula-celebra-fim-da-escala-6x1-e-fim-das-bets"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 7.9,
+      "title": "Santander Espanha lança oferta de permuta de ações do Santander Brasil por BDRs da matriz",
+      "bluf": "O Banco Santander Espanha publicou o edital para a permuta voluntária de ações dos minoritários do Santander Brasil por BDRs da matriz, com leilão marcado para 28 de janeiro de 2027.",
+      "facts": [
+        "A oferta voluntária é destinada aos acionistas minoritários, que detêm cerca de 10% do capital do Santander Brasil, enquanto a matriz espanhola detém aproximadamente 90% da instituição.",
+        "A relação de troca foi estabelecida em 0,2124 BDR por ação ordinária (SANB3) e 0,2122 BDR por ação preferencial (SANB4), representando um prêmio de aproximadamente 20,8% em relação à cotação das units (certificados de depósito de ações que agrupam papéis ordinários e preferenciais) de 30 de julho de 2026.",
+        "O leilão da operação será realizado na B3 em 28 de janeiro de 2027, sem exigência de adesão mínima para a validação da oferta.",
+        "O laudo de avaliação elaborado pelo UBS BB estimou o valor das units do Santander Brasil entre R$ 24,14 e R$ 26,55."
+      ],
+      "why_it_matters": "A operação permite ao controlador espanhol consolidar a estrutura acionária do banco no Brasil e oferece aos minoritários a substituição do risco puramente doméstico por ativos com exposição cambial e geográfica global. Caso haja alta adesão, a liquidez das ações do Santander Brasil na B3 será reduzida, afetando sua relevância nos índices acionários locais.",
+      "perspectives": [
+        {
+          "viewpoint": "Diversificação geográfica e cambial",
+          "argument": "A aceitação dos BDRs (Brazilian Depositary Receipts, certificados de ações emitidas no exterior negociados no Brasil) permite ao investidor atrelar proventos e capital ao desempenho do grupo em múltiplos países e à variação cambial."
+        },
+        {
+          "viewpoint": "Flutuação de mercado e liquidez remanescente",
+          "argument": "Como a relação de troca é fixa mas os preços e o câmbio oscilam até janeiro de 2027, o prêmio financeiro real pode variar, enquanto quem permanecer no papel local enfrentará um mercado secundário mais ilíquido."
+        }
+      ],
+      "executive_implications": [
+        "Gestores e investidores com posições em SANB11 precisam recalibrar o tradeoff entre proventos em reais da operação local e a volatilidade cambial inerente aos BDRs da matriz.",
+        "A potencial diminuição do free float (parcela de ações em circulação no mercado) do Santander Brasil pode demandar ajustes em fundos indexados que replicam a carteira teórica do Ibovespa."
+      ],
+      "what_to_watch": "Realização do leilão de permuta de ações na B3 em 28 de janeiro de 2027.",
+      "sources": [
+        {
+          "source_name": "Valor Investe",
+          "title": "Tem papéis do Santander (SANB11)? Entenda a oferta de troca de papéis",
+          "url": "https://valorinveste.globo.com/mercados/renda-variavel/empresas/noticia/2026/12/24/tem-papeis-do-santander-sanb11-entenda-a-oferta-de-troca-de-papeis.ghtml"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "tech_ai",
+      "title": "Justiça holandesa suspende vendas de óculos inteligentes da Meta",
+      "summary": "A Justiça dos Países Baixos ordenou a interrupção imediata das vendas dos óculos inteligentes da Meta no país por riscos à privacidade, decisão da qual a empresa recorrerá.",
+      "source_name": "BBC Business",
+      "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "pillar": "business_management",
+      "title": "Petrobras investe R$ 1,2 bilhão em parque eólico na Bahia",
+      "summary": "A Petrobras firmou parceria com a EDF para investir R$ 1,2 bilhão em um parque eólico na Bahia focado no abastecimento da Transpetro a partir de 2029, marcando seu retorno ao setor.",
+      "source_name": "Exame Invest",
+      "url": "https://exame.com/invest/mercados/petrobras-volta-a-energia-eolica-com-parque-de-r-12-bilhao-em-parceria-com-edf/"
+    },
+    {
+      "pillar": "business_management",
+      "title": "Alerta cibernético eleva busca por papel-moeda no Canadá",
+      "summary": "A demanda por dinheiro em espécie disparou no Canadá após autoridades governamentais recomendarem o uso preventivo de cédulas devido a riscos de ataques cibernéticos ao sistema bancário.",
+      "source_name": "BBC Business",
+      "url": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Falha de segurança crítica é identificada no utilitário anacron",
+      "summary": "Uma vulnerabilidade do tipo backdoor (acesso secreto não autorizado) foi detectada no código do anacron, utilitário de código aberto voltado ao agendamento de tarefas em sistemas operacionais.",
+      "source_name": "Hacker News Best",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "OpenAI limita criação musical no assistente de código Codex",
+      "summary": "A OpenAI atualizou o assistente de programação Codex para proibir a composição e geração de músicas originais via código ou formato MIDI.",
+      "source_name": "Hacker News Best",
+      "url": "https://github.com/openai/codex/issues/70477"
+    }
+  ],
+  "sources_consulted": 20,
+  "articles_analyzed": 107,
+  "estimated_read_minutes": 11,
+  "quality_warnings": [
+    "Topic worker failed for 'SK Hynix cria fundo de US$ 10 bilhões focado em expansão em semicondutores e IA para 2027': LLM returned invalid JSON: Expecting ',' delimiter: line 24 column 3 (char 2257) (finishReason=STOP)"
+  ],
+  "source_stats": [
+    {
+      "source_id": "fed-monetary",
+      "source_name": "Federal Reserve Monetary Policy",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-press",
+      "source_name": "Bank for International Settlements",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ecb-press",
+      "source_name": "European Central Bank",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bcb-noticias",
+      "source_name": "Banco Central do Brasil",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cvm-legislacao",
+      "source_name": "CVM Legislação",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "financial-times",
+      "source_name": "Financial Times",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 8,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "valor-investe",
+      "source_name": "Valor Investe",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-finance",
+      "source_name": "CNBC Finance",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "infomoney",
+      "source_name": "InfoMoney",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-economia",
+      "source_name": "Agência Brasil Economia",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "brazil-journal",
+      "source_name": "Brazil Journal",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "neofeed",
+      "source_name": "NeoFeed",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "exame-invest",
+      "source_name": "Exame Invest",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 7,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-business",
+      "source_name": "BBC Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 5,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-top",
+      "source_name": "CNBC Top News",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 18,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "npr-business",
+      "source_name": "NPR Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "poder360",
+      "source_name": "Poder360",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 3,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-politica",
+      "source_name": "Agência Brasil Política",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-world",
+      "source_name": "BBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 19,
+      "selected_topic_count": 0,
+      "selected_radar_count": 2,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-world",
+      "source_name": "CNBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 11,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "mit-tech-review",
+      "source_name": "MIT Technology Review",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ars-technica",
+      "source_name": "Ars Technica",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "wired-ai",
+      "source_name": "Wired AI",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "hn-best",
+      "source_name": "Hacker News Best",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 12,
+      "selected_topic_count": 1,
+      "selected_radar_count": 2,
+      "error_message": null
+    }
+  ]
+}

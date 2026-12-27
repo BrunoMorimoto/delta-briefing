@@ -8,6 +8,10 @@ Sistema automatizado de inteligência editorial (Brasil & Global) em duas cadên
 
 > **Exemplo de edição diária real:** [archive/2026-12-24.md](archive/2026-12-24.md) · **Telemetria de fontes:** [archive/source_metrics.json](archive/source_metrics.json)
 
+## Preview da Edição Diária
+
+![Preview da edição diária do Δ DELTA](docs/assets/daily-briefing-preview.png)
+
 ## Arquitetura (Diária + Semanal)
 
 ```mermaid

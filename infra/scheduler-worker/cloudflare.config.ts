@@ -11,6 +11,8 @@ export default defineConfig({
       GITHUB_OWNER: "BrunoMorimoto",
       GITHUB_REPO: "delta-briefing",
       GITHUB_WORKFLOW_FILE: "daily_briefing.yml",
+      GITHUB_WEEKLY_WORKFLOW_FILE: "weekly_briefing.yml",
+      WEEKLY_CRON: "55 10 * * SUN",
       GITHUB_REF: "main",
     },
     observability: {
@@ -28,8 +30,10 @@ export default defineConfig({
       },
     },
     triggers: [
-      // 08:55 UTC = 05:55 America/Sao_Paulo (daily, Mon-Sun) -> email arrives ~05:59-06:00 BRT
-      triggers.scheduled({ schedule: "55 8 * * *" }),
+      // 08:55 UTC = 05:55 America/Sao_Paulo (Mon-Sat) -> daily edition arrives ~05:59-06:00 BRT
+      triggers.scheduled({ schedule: "55 8 * * MON-SAT" }),
+      // 10:55 UTC = 07:55 America/Sao_Paulo (Sun) -> weekly edition arrives ~08:00 BRT
+      triggers.scheduled({ schedule: "55 10 * * SUN" }),
     ],
   },
 });

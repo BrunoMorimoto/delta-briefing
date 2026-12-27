@@ -277,17 +277,35 @@ class RadarNote(BaseModel):
         return PILLAR_LABELS_PT[self.pillar]
 
 
+class AgendaItem(BaseModel):
+    """Concrete upcoming trigger or milestone for the weekly edition agenda."""
+
+    window: str = Field(min_length=1)
+    event: str = Field(min_length=1)
+    why_it_matters: str = ""
+    pillar: Pillar = Pillar.MACRO_MARKETS
+
+    @property
+    def pillar_label(self) -> str:
+        """Localized Portuguese label for the agenda pillar."""
+        return PILLAR_LABELS_PT[self.pillar]
+
+
 class DailyBriefing(BaseModel):
     """Complete structured edition of the daily or weekly executive briefing."""
 
     edition_type: Literal["daily", "weekly"] = "daily"
     edition_number: int | None = None
     edition_date: date
+    week_start: date | None = None
+    week_end: date | None = None
     headline: str
     executive_summary: list[str] = Field(default_factory=list)
     indicators: list[MarketIndicator] = Field(default_factory=list)
     topics: list[BriefingTopic] = Field(default_factory=list)
     radar: list[RadarNote] = Field(default_factory=list)
+    next_week_agenda: list[AgendaItem] = Field(default_factory=list)
+    daily_editions_synthesized: int = 0
     sources_consulted: int = 0
     articles_analyzed: int = 0
     estimated_read_minutes: int = 5

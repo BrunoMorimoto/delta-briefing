@@ -27,16 +27,45 @@ def test_load_real_sources_yaml() -> None:
     assert cadences == {"daily", "weekly"}
     tiers = {source.tier for source in config.sources if source.enabled}
     assert tiers == {1, 2, 3}
+    daily_sources = [s for s in config.sources if s.enabled and s.cadence == "daily"]
+    weekly_sources = [s for s in config.sources if s.enabled and s.cadence == "weekly"]
+    assert len(daily_sources) == 29
+    assert len(weekly_sources) == 8
+    assert sum(1 for s in daily_sources if s.tier == 1) == 7
+    assert sum(1 for s in daily_sources if s.tier == 2) == 17
+    assert sum(1 for s in daily_sources if s.tier == 3) == 5
+    assert sum(1 for s in weekly_sources if s.tier == 1) == 4
+    assert sum(1 for s in weekly_sources if s.tier == 2) == 1
+    assert sum(1 for s in weekly_sources if s.tier == 3) == 3
     source_ids = {source.id for source in config.sources if source.enabled}
-    assert "wsj-markets" not in source_ids
+    for removed in (
+        "wsj-markets",
+        "cnbc-top",
+        "npr-business",
+        "economist-finance",
+        "economist-international",
+    ):
+        assert removed not in source_ids
     assert {
         "cvm-legislacao",
+        "boe-news",
+        "camara-noticias",
+        "jota",
+        "pipeline-valor",
+        "fintechs-brasil",
+        "oilprice",
         "valor-investe",
         "exame-invest",
         "wired-ai",
         "hn-best",
-        "cnbc-top",
-        "npr-business",
+        "bis-fsi",
+        "bis-speeches",
+        "bis-research",
+        "nyfed-liberty",
+        "foreign-policy",
+        "stratechery",
+        "one-useful-thing",
+        "interconnects",
     }.issubset(source_ids)
 
 

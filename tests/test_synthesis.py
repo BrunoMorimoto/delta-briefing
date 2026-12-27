@@ -11,6 +11,7 @@ import pytest
 
 from executive_briefing.demo import build_demo_articles, build_demo_indicators
 from executive_briefing.models import (
+    AgendaItem,
     BriefingTopic,
     DailyBriefing,
     EditorialScore,
@@ -669,3 +670,69 @@ def test_audit_briefing_confidence_note_official_vs_single_vs_corroborated() -> 
         == "Baseado em fonte única; aguardar confirmação independente."
     )
     assert audited.topics[2].confidence_note is None
+
+
+def test_audit_and_synthesize_weekly_with_agenda_checks() -> None:
+    daily = DailyBriefing(
+        edition_date=date(2026, 12, 24),
+        headline="EUA e China prorrogam trégua",
+        topics=[
+            BriefingTopic(
+                pillar=Pillar.POLITICS_REGULATION,
+                region="GLOBAL",
+                status="new",
+                relevance_score=8.9,
+                title="Trégua EUA-China até 2027",
+                bluf="Países prorrogaram trégua até 10 de julho de 2027.",
+                facts=["Extensão anunciada até 10 de julho de 2027."],
+                what_to_watch="Decisão sobre projeto de chips de IA.",
+                sources=[
+                    SourceCitation(
+                        source_name="BBC Business",
+                        title="US and China extend truce",
+                        url="https://www.bbc.co.uk/news/truce",
+                    )
+                ],
+            )
+        ],
+    )
+    weekly_art = RawArticle(
+        source_id="bis-fsi",
+        source_name="BIS Financial Stability Institute",
+        pillar=Pillar.BUSINESS_MANAGEMENT,
+        region="GLOBAL",
+        source_type="institutional",
+        title="Stablecoin 101 across regulators",
+        url="https://www.bis.org/fsi/stablecoin-101",
+        summary="Comparativo regulatório de stablecoins.",
+    )
+    synth = BriefingSynthesizer(provider=MockLLMProvider())
+    briefing, _grounding = synth.synthesize_weekly(
+        edition_date=date(2026, 12, 27),
+        week_start=date(2026, 12, 21),
+        week_end=date(2026, 12, 27),
+        daily_briefings=[daily],
+        weekly_articles=[weekly_art],
+        indicators=build_demo_indicators(),
+        total_sources_consulted=2,
+        total_articles_analyzed=10,
+    )
+    assert briefing.edition_type == "weekly"
+    assert briefing.daily_editions_synthesized == 1
+    assert briefing.topics and briefing.radar and briefing.next_week_agenda
+
+    bad_agenda_briefing = briefing.model_copy(
+        update={
+            "next_week_agenda": [
+                AgendaItem(
+                    window="Até 10 de julho de 2026",
+                    event="Prorrogação do acordo comercial até 10 de julho de 2026",
+                    why_it_matters="The central bank said that this will affect markets.",
+                    pillar=Pillar.POLITICS_REGULATION,
+                )
+            ]
+        }
+    )
+    audited = audit_briefing(bad_agenda_briefing, [weekly_art])
+    assert any("Temporal contradiction:" in w and "agenda" in w for w in audited.quality_warnings)
+    assert any("Non-Portuguese" in w and "agenda" in w for w in audited.quality_warnings)

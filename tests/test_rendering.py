@@ -8,6 +8,7 @@ import yaml
 
 from executive_briefing.demo import build_demo_indicators
 from executive_briefing.models import (
+    AgendaItem,
     BriefingTopic,
     DailyBriefing,
     Perspective,
@@ -21,6 +22,7 @@ from executive_briefing.rendering.renderer import (
     format_date_editorial_pt,
     format_delta_pt,
     format_indicator_value,
+    format_week_range_pt,
     get_delta_color,
     get_pillar_theme,
     sanitize_url,
@@ -294,3 +296,60 @@ def test_render_html_distinguishes_official_primary_and_single_source_badges() -
     assert "Fonte oficial" in html_both
     assert "Fonte única" in html_both
     assert "aguardar confirmação independente" in html_both
+
+
+def test_render_weekly_edition_html_markdown_plain_and_subject() -> None:
+    assert (
+        format_week_range_pt(date(2026, 12, 21), date(2026, 12, 27))
+        == "21 a 27 de dezembro de 2026"
+    )
+    assert (
+        format_week_range_pt(date(2026, 12, 28), date(2027, 1, 3))
+        == "28 dez 2026 a 3 jan 2027"
+    )
+    weekly = _sample_briefing().model_copy(
+        update={
+            "edition_type": "weekly",
+            "edition_number": 1,
+            "edition_date": date(2026, 12, 27),
+            "week_start": date(2026, 12, 21),
+            "week_end": date(2026, 12, 27),
+            "headline": "Juros altos e corrida de IA dominam o fechamento do ano",
+            "next_week_agenda": [
+                AgendaItem(
+                    window="Até 10/01/2027",
+                    event="Decisão sobre controle de exportação de chips",
+                    why_it_matters="Define risco de retaliação sobre minerais críticos.",
+                    pillar=Pillar.POLITICS_REGULATION,
+                ),
+                AgendaItem(
+                    window="Janeiro de 2027",
+                    event="Publicação do balanço auditado",
+                    why_it_matters="Esclarece provisões contábeis.",
+                    pillar=Pillar.MACRO_MARKETS,
+                ),
+            ],
+        }
+    )
+    renderer = BriefingRenderer()
+    html = renderer.render_html(weekly)
+    assert "Edição Semanal" in html
+    assert "21 a 27 de dezembro de 2026" in html
+    assert "Balanço da semana" in html
+    assert "Grandes teses da semana" in html
+    assert "Agenda da próxima semana" in html
+    assert "Até 10/01/2027" in html
+    assert "Leituras e sinais da semana" in html
+
+    md = renderer.render_markdown(weekly)
+    assert "week_start: '2026-12-21'" in md or "week_start: 2026-12-21" in md
+    assert "## Grandes teses da semana" in md
+    assert "## Agenda da próxima semana" in md
+    assert "minerais críticos.\n\n- **[Janeiro de 2027]" in md
+
+    plain = renderer.render_plain_text(weekly)
+    assert "BALANÇO DA SEMANA · VARIAÇÃO SEMANAL" in plain
+    assert "AGENDA DA PRÓXIMA SEMANA" in plain
+
+    subject = renderer.build_subject(weekly)
+    assert subject.startswith("Δ Delta Semanal | 21–27/12 — ")

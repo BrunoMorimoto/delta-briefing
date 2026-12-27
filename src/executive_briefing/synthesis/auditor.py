@@ -350,6 +350,9 @@ def _estimate_read_minutes(briefing: DailyBriefing) -> int:
     for note in briefing.radar:
         chunks.append(note.title)
         chunks.append(note.summary)
+    for item in briefing.next_week_agenda:
+        chunks.append(item.event)
+        chunks.append(item.why_it_matters)
     word_count = sum(len(chunk.split()) for chunk in chunks if chunk)
     return max(1, round(word_count / _WORDS_PER_MINUTE))
 
@@ -448,6 +451,17 @@ def audit_briefing(
             audited_radar.append(note)
         else:
             msg = f"Removed unverified URL from radar '{note.title}': {note.url}"
+            logger.warning(msg)
+            warnings.append(msg)
+
+    for item in briefing.next_week_agenda:
+        agenda_text = f"{item.window} {item.event} {item.why_it_matters}"
+        if _looks_predominantly_english(agenda_text):
+            msg = f"Non-Portuguese (English) content detected in agenda '{item.event}'"
+            logger.warning(msg)
+            warnings.append(msg)
+        for temp_issue in detect_temporal_contradictions(agenda_text, briefing.edition_date):
+            msg = f"{temp_issue} (agenda '{item.event}')"
             logger.warning(msg)
             warnings.append(msg)
 

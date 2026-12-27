@@ -77,6 +77,26 @@ def format_date_editorial_pt(value: date) -> str:
     return f"{weekday}, {value.day} de {month} de {value.year}"
 
 
+def format_week_range_pt(week_start: date | None, week_end: date | None) -> str:
+    """Format a week interval as '21 a 27 de dezembro de 2026'."""
+    if not week_start or not week_end:
+        return ""
+    end_month = _MONTHS_PT[week_end.month - 1]
+    if week_start.year == week_end.year and week_start.month == week_end.month:
+        return f"{week_start.day} a {week_end.day} de {end_month} de {week_end.year}"
+    start_month = _MONTHS_PT[week_start.month - 1][:3]
+    end_month_short = end_month[:3]
+    if week_start.year == week_end.year:
+        return (
+            f"{week_start.day} {start_month} a {week_end.day} {end_month_short} "
+            f"de {week_end.year}"
+        )
+    return (
+        f"{week_start.day} {start_month} {week_start.year} a "
+        f"{week_end.day} {end_month_short} {week_end.year}"
+    )
+
+
 def format_indicator_value(value: float, unit: str) -> str:
     """Format a numeric indicator deterministically using Brazilian decimal rules."""
     normalized_unit = unit.strip()
@@ -179,6 +199,10 @@ def render_frontmatter(briefing: DailyBriefing) -> str:
     }
     if briefing.edition_number is not None:
         metadata["edition_number"] = briefing.edition_number
+    if briefing.week_start is not None:
+        metadata["week_start"] = briefing.week_start.isoformat()
+    if briefing.week_end is not None:
+        metadata["week_end"] = briefing.week_end.isoformat()
     dumped = yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False).strip()
     return f"---\n{dumped}\n---"
 
@@ -209,6 +233,7 @@ class BriefingRenderer:
             env.filters["safe_url"] = sanitize_url
             env.filters["fmt_date_pt"] = format_date_pt
             env.filters["fmt_date_editorial_pt"] = format_date_editorial_pt
+            env.filters["fmt_week_range_pt"] = format_week_range_pt
             env.filters["fmt_indicator"] = format_indicator_value
             env.filters["fmt_delta_pt"] = format_delta_pt
             env.filters["delta_color"] = get_delta_color
@@ -233,19 +258,20 @@ class BriefingRenderer:
 
     def render_plain_text(self, briefing: DailyBriefing) -> str:
         """Render a clean plain-text fallback suitable for multipart emails."""
+        is_weekly = briefing.edition_type == "weekly"
         edition_label = (
-            self._publication.daily_label
-            if briefing.edition_type == "daily"
-            else self._publication.weekly_label
+            self._publication.weekly_label if is_weekly else self._publication.daily_label
         )
         number_part = f" · Edição nº {briefing.edition_number}" if briefing.edition_number else ""
+        date_display = (
+            format_week_range_pt(briefing.week_start, briefing.week_end)
+            if is_weekly and briefing.week_start and briefing.week_end
+            else format_date_editorial_pt(briefing.edition_date)
+        )
         lines: list[str] = [
             f"{self._publication.symbol} {self._publication.name} — {edition_label}{number_part}",
             self._publication.tagline,
-            (
-                f"{format_date_editorial_pt(briefing.edition_date)} · "
-                f"~{briefing.estimated_read_minutes} min de leitura"
-            ),
+            f"{date_display} · ~{briefing.estimated_read_minutes} min de leitura",
             "=" * 64,
             briefing.headline,
             f"{briefing.sources_consulted} fontes independentes · {len(briefing.topics)} temas",
@@ -255,7 +281,11 @@ class BriefingRenderer:
         if briefing.indicators:
             pulse = [ind for ind in briefing.indicators if ind.display_tier == "pulse"]
             anchors = [ind for ind in briefing.indicators if ind.display_tier == "anchor"]
-            lines.append("MESA DE ABERTURA · PULSO DIÁRIO")
+            lines.append(
+                "BALANÇO DA SEMANA · VARIAÇÃO SEMANAL"
+                if is_weekly
+                else "MESA DE ABERTURA · PULSO DIÁRIO"
+            )
             lines.append("-" * 64)
             for ind in pulse or briefing.indicators:
                 formatted_delta = format_delta_pt(ind.delta)
@@ -292,7 +322,7 @@ class BriefingRenderer:
             lines.append("")
 
         if briefing.topics:
-            lines.append("EM FOCO")
+            lines.append("GRANDES TESES DA SEMANA" if is_weekly else "EM FOCO")
             lines.append("-" * 64)
             for idx, topic in enumerate(briefing.topics, start=1):
                 meta_parts = [topic.pillar_label, topic.region_label]
@@ -328,8 +358,16 @@ class BriefingRenderer:
                         lines.append(f"   ({topic.confidence_note})")
                 lines.append("")
 
+        if briefing.next_week_agenda:
+            lines.append("AGENDA DA PRÓXIMA SEMANA")
+            lines.append("-" * 64)
+            for item in briefing.next_week_agenda:
+                detail = f" — {item.why_it_matters}" if item.why_it_matters else ""
+                lines.append(f"- [{item.window}] {item.event}{detail}")
+            lines.append("")
+
         if briefing.radar:
-            lines.append("RADAR RÁPIDO")
+            lines.append("LEITURAS E SINAIS DA SEMANA" if is_weekly else "RADAR RÁPIDO")
             lines.append("-" * 64)
             for note in briefing.radar:
                 safe_href = sanitize_url(note.url)
@@ -351,6 +389,23 @@ class BriefingRenderer:
         headline = briefing.headline.strip()
         if len(headline) > _MAX_SUBJECT_HEADLINE_LEN:
             headline = headline[: _MAX_SUBJECT_HEADLINE_LEN - 1].rstrip() + "…"
+        if briefing.edition_type == "weekly":
+            if briefing.week_start and briefing.week_end:
+                if briefing.week_start.month == briefing.week_end.month:
+                    week_short = (
+                        f"{briefing.week_start.day:02d}–{briefing.week_end.strftime('%d/%m')}"
+                    )
+                else:
+                    week_short = (
+                        f"{briefing.week_start.strftime('%d/%m')}–"
+                        f"{briefing.week_end.strftime('%d/%m')}"
+                    )
+            else:
+                week_short = briefing.edition_date.strftime("%d/%m")
+            return (
+                f"{self._publication.symbol} {self._publication.name.title()} Semanal | "
+                f"{week_short} — {headline}"
+            )
         short_date = briefing.edition_date.strftime("%d/%m")
         return (
             f"{self._publication.symbol} {self._publication.name.title()} | "

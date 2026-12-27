@@ -118,7 +118,7 @@ class TriageEngine:
         map_prompt_path: Path = DEFAULT_TRIAGE_MAP_PROMPT_PATH,
         source_configs: list[SourceConfig] | None = None,
         reader_profile: ReaderProfileConfig | None = None,
-        max_candidates: int = 180,
+        max_candidates: int = 220,
         map_threshold: int = 25,
         max_pillar_events: int = 7,
     ) -> None:

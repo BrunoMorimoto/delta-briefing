@@ -330,3 +330,81 @@ def test_article_enricher_skips_existing_full_text_and_handles_paywall() -> None
     assert result[0].content_source == "full_text"
     assert result[1].content_source == "full_text"
     assert result[2].content_source == "rss"
+
+
+def test_market_data_collector_weekly_deltas_across_providers() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "sgs.1" in url:
+            return httpx.Response(
+                200,
+                json=[
+                    {"data": "18/12/2026", "valor": "5.5000"},
+                    {"data": "21/12/2026", "valor": "5.6000"},
+                    {"data": "22/12/2026", "valor": "5.6500"},
+                    {"data": "23/12/2026", "valor": "5.6600"},
+                    {"data": "24/12/2026", "valor": "5.6779"},
+                ],
+            )
+        if "id=SP500" in url:
+            return httpx.Response(
+                200,
+                text=(
+                    "observation_date,SP500\n"
+                    "2026-12-18,7000.0\n"
+                    "2026-12-22,7300.0\n"
+                    "2026-12-23,7350.0\n"
+                ),
+            )
+        if "range=1mo" in url:
+            return httpx.Response(
+                200,
+                json={
+                    "chart": {
+                        "result": [
+                            {
+                                "timestamp": [1797552000, 1797897600, 1797984000],
+                                "indicators": {"quote": [{"close": [100.0, 108.0, 110.0]}]},
+                            }
+                        ]
+                    }
+                },
+            )
+        return httpx.Response(404)
+
+    configs = [
+        IndicatorConfig(
+            id="usd-brl-ptax",
+            name="USD/BRL",
+            provider="bcb_sgs",
+            series_id=1,
+            unit="BRL",
+            delta_mode="abs",
+        ),
+        IndicatorConfig(
+            id="sp500",
+            name="S&P 500",
+            provider="fred",
+            series_id="SP500",
+            unit="pts",
+            delta_mode="pct",
+        ),
+        IndicatorConfig(
+            id="ibovespa",
+            name="Ibovespa",
+            provider="yahoo",
+            series_id="^BVSP",
+            unit="pts",
+            delta_mode="pct",
+        ),
+    ]
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        weekly = MarketDataCollector(client=client).collect(
+            configs,
+            reference_date=date(2026, 12, 27),
+            weekly=True,
+        )
+    by_id = {ind.id: ind for ind in weekly}
+    assert by_id["usd-brl-ptax"].delta == "+0.1779"
+    assert by_id["sp500"].delta == "+5.00%"
+    assert by_id["ibovespa"].delta == "+10.00%"

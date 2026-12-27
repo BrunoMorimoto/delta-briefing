@@ -24,7 +24,7 @@ BCB_SGS_URL_TEMPLATE = (
 )
 FRED_CSV_URL_TEMPLATE = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
 YAHOO_CHART_URL_TEMPLATE = (
-    "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=10d&interval=1d"
+    "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1mo&interval=1d"
 )
 _DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; ExecutiveBriefing/0.4)"
 
@@ -71,6 +71,23 @@ def _format_delta(
     return f"{sign}{diff:.2f}"
 
 
+def _pick_comparison_value(
+    dated_rows: list[tuple[date, float]],
+    *,
+    weekly: bool,
+) -> float | None:
+    """Select the prior value for daily (previous observation) or weekly (~5 days ago) deltas."""
+    if len(dated_rows) < 2:
+        return None
+    if not weekly:
+        return dated_rows[-2][1]
+    target_date = dated_rows[-1][0] - timedelta(days=5)
+    prior_candidates = [val for obs_date, val in dated_rows[:-1] if obs_date <= target_date]
+    if prior_candidates:
+        return prior_candidates[-1]
+    return dated_rows[0][1]
+
+
 class MarketDataCollector:
     """Fetches quantitative macro and market indicators directly from official APIs."""
 
@@ -97,6 +114,7 @@ class MarketDataCollector:
         configs: list[IndicatorConfig],
         *,
         reference_date: date | None = None,
+        weekly: bool = False,
     ) -> list[MarketIndicator]:
         """Collect all enabled indicators, isolating per-series errors."""
         enabled = [config for config in configs if config.enabled]
@@ -109,7 +127,13 @@ class MarketDataCollector:
         if self._client is not None:
             indicators: list[MarketIndicator] = []
             for config in enabled:
-                indicator = self._fetch_indicator(self._client, config, today=today, tz=tz)
+                indicator = self._fetch_indicator(
+                    self._client,
+                    config,
+                    today=today,
+                    tz=tz,
+                    weekly=weekly,
+                )
                 if indicator is not None:
                     indicators.append(indicator)
             return indicators
@@ -127,7 +151,13 @@ class MarketDataCollector:
             with ThreadPoolExecutor(max_workers=worker_count) as executor:
                 results = list(
                     executor.map(
-                        lambda cfg: self._fetch_indicator(client, cfg, today=today, tz=tz),
+                        lambda cfg: self._fetch_indicator(
+                            client,
+                            cfg,
+                            today=today,
+                            tz=tz,
+                            weekly=weekly,
+                        ),
                         enabled,
                     )
                 )
@@ -140,12 +170,13 @@ class MarketDataCollector:
         *,
         today: date,
         tz: Any,
+        weekly: bool = False,
     ) -> MarketIndicator | None:
         if config.provider == "fred":
-            return self._fetch_fred_series(client, config)
+            return self._fetch_fred_series(client, config, weekly=weekly)
         if config.provider == "yahoo":
-            return self._fetch_yahoo_series(client, config, tz=tz)
-        return self._fetch_bcb_series(client, config, today=today)
+            return self._fetch_yahoo_series(client, config, tz=tz, weekly=weekly)
+        return self._fetch_bcb_series(client, config, today=today, weekly=weekly)
 
     def _fetch_bcb_series(
         self,
@@ -153,6 +184,7 @@ class MarketDataCollector:
         config: IndicatorConfig,
         *,
         today: date,
+        weekly: bool = False,
     ) -> MarketIndicator | None:
         """Fetch recent observations for a single BCB SGS series bounded by today."""
         start_date = (today - timedelta(days=180)).strftime("%d/%m/%Y")
@@ -235,10 +267,15 @@ class MarketDataCollector:
         eligible = [row for row in parsed_rows if row[0].date() <= today]
         rows = eligible if eligible else parsed_rows
         _, reference_date, latest_value = rows[-1]
-        delta: str | None = None
-        if len(rows) >= 2:
-            previous_value = rows[-2][2]
-            delta = _format_delta(latest_value, previous_value, config.unit, config.delta_mode)
+        previous_value = _pick_comparison_value(
+            [(obs_dt.date(), val) for obs_dt, _ds, val in rows],
+            weekly=weekly,
+        )
+        delta: str | None = (
+            _format_delta(latest_value, previous_value, config.unit, config.delta_mode)
+            if previous_value is not None
+            else None
+        )
 
         return MarketIndicator(
             id=config.id,
@@ -256,6 +293,8 @@ class MarketDataCollector:
         self,
         client: httpx.Client,
         config: IndicatorConfig,
+        *,
+        weekly: bool = False,
     ) -> MarketIndicator | None:
         """Fetch the latest two valid observations from a FRED CSV graph endpoint."""
         url = FRED_CSV_URL_TEMPLATE.format(series_id=config.series_id)
@@ -295,10 +334,18 @@ class MarketDataCollector:
             return None
 
         latest_iso_date, latest_value = valid_rows[-1]
-        delta: str | None = None
-        if len(valid_rows) >= 2:
-            previous_value = valid_rows[-2][1]
-            delta = _format_delta(latest_value, previous_value, config.unit, config.delta_mode)
+        dated_fred: list[tuple[date, float]] = []
+        for raw_d, val in valid_rows:
+            try:
+                dated_fred.append((date.fromisoformat(raw_d), val))
+            except ValueError:
+                continue
+        previous_value = _pick_comparison_value(dated_fred, weekly=weekly)
+        delta: str | None = (
+            _format_delta(latest_value, previous_value, config.unit, config.delta_mode)
+            if previous_value is not None
+            else None
+        )
 
         return MarketIndicator(
             id=config.id,
@@ -318,6 +365,7 @@ class MarketDataCollector:
         config: IndicatorConfig,
         *,
         tz: Any = UTC,
+        weekly: bool = False,
     ) -> MarketIndicator | None:
         """Fetch recent daily closes from Yahoo Finance chart JSON endpoint."""
         encoded = quote(str(config.series_id), safe="")
@@ -354,10 +402,15 @@ class MarketDataCollector:
 
         latest_ts, latest_value = valid_pairs[-1]
         reference_date = datetime.fromtimestamp(latest_ts, tz=tz).strftime("%d/%m/%Y")
-        delta: str | None = None
-        if len(valid_pairs) >= 2:
-            previous_value = valid_pairs[-2][1]
-            delta = _format_delta(latest_value, previous_value, config.unit, config.delta_mode)
+        dated_yahoo = [
+            (datetime.fromtimestamp(ts, tz=tz).date(), val) for ts, val in valid_pairs
+        ]
+        previous_value = _pick_comparison_value(dated_yahoo, weekly=weekly)
+        delta: str | None = (
+            _format_delta(latest_value, previous_value, config.unit, config.delta_mode)
+            if previous_value is not None
+            else None
+        )
 
         return MarketIndicator(
             id=config.id,

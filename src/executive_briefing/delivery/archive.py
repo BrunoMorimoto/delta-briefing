@@ -15,6 +15,12 @@ from executive_briefing.models import DailyBriefing, SourceRunStat
 logger = logging.getLogger(__name__)
 
 
+def iso_week_slug(edition_date: date) -> str:
+    """Return the ISO week identifier formatted as YYYY-Www (e.g., 2026-W52)."""
+    iso = edition_date.isocalendar()
+    return f"{iso.year}-W{iso.week:02d}"
+
+
 class MarkdownArchiver:
     """Persists rendered Markdown briefings, structured JSON editions, and source telemetry."""
 
@@ -39,6 +45,69 @@ class MarkdownArchiver:
             logger.info("Archived structured briefing JSON to %s", json_path)
 
         return target_path
+
+    def save_weekly(
+        self,
+        edition_date: date,
+        markdown_content: str,
+        briefing: DailyBriefing | None = None,
+    ) -> Path:
+        """Write archive/weekly/YYYY-Www.md (and .json if provided) idempotently."""
+        weekly_dir = self._archive_dir / "weekly"
+        weekly_dir.mkdir(parents=True, exist_ok=True)
+        slug = iso_week_slug(edition_date)
+        target_path = weekly_dir / f"{slug}.md"
+        target_path.write_text(markdown_content, encoding="utf-8")
+        logger.info("Archived weekly briefing edition to %s", target_path)
+
+        if briefing is not None:
+            json_path = weekly_dir / f"{slug}.json"
+            json_path.write_text(briefing.model_dump_json(indent=2), encoding="utf-8")
+            logger.info("Archived structured weekly briefing JSON to %s", json_path)
+
+        return target_path
+
+    def load_daily_briefings_for_week(
+        self,
+        edition_date: date,
+        days: int = 7,
+    ) -> list[DailyBriefing]:
+        """Load daily JSON editions in [edition_date - days, edition_date], oldest first."""
+        if days <= 0 or not self._archive_dir.exists():
+            return []
+
+        earliest = edition_date - timedelta(days=days)
+        loaded: list[tuple[date, DailyBriefing]] = []
+
+        for json_path in sorted(self._archive_dir.glob("*.json")):
+            try:
+                file_date = date.fromisoformat(json_path.stem)
+            except ValueError:
+                continue
+            if not (earliest <= file_date <= edition_date):
+                continue
+            try:
+                briefing = DailyBriefing.model_validate_json(json_path.read_text(encoding="utf-8"))
+                if briefing.edition_type == "daily":
+                    loaded.append((file_date, briefing))
+            except (OSError, ValidationError, ValueError) as exc:
+                logger.warning("Skipping invalid archived briefing JSON %s: %s", json_path, exc)
+
+        loaded.sort(key=lambda item: item[0])
+        return [briefing for _file_date, briefing in loaded]
+
+    def compute_weekly_edition_number(self, edition_date: date) -> int:
+        """Return an idempotent sequential number based on archived weekly ISO week slugs."""
+        weekly_dir = self._archive_dir / "weekly"
+        if not weekly_dir.exists():
+            return 1
+        current_slug = iso_week_slug(edition_date)
+        prior_slugs = {
+            json_path.stem
+            for json_path in weekly_dir.glob("*.json")
+            if json_path.stem < current_slug
+        }
+        return len(prior_slugs) + 1
 
     def load_recent_briefings(
         self,

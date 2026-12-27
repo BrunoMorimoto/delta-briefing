@@ -12,10 +12,12 @@ from typing import Any
 from pydantic import BaseModel, Field, ValidationError
 
 from executive_briefing.models import (
+    AgendaItem,
     ArticleCluster,
     BriefingTopic,
     DailyBriefing,
     MarketIndicator,
+    Pillar,
     RadarNote,
     RawArticle,
     SourceCitation,
@@ -31,10 +33,19 @@ DEFAULT_PROMPT_PATH = Path("prompts/anti_bias_briefing.md")
 DEFAULT_TOPIC_PROMPT_PATH = Path("prompts/topic_worker.md")
 DEFAULT_RADAR_PROMPT_PATH = Path("prompts/radar_worker.md")
 DEFAULT_CORRECTOR_PROMPT_PATH = Path("prompts/topic_corrector.md")
+DEFAULT_WEEKLY_PROMPT_PATH = Path("prompts/weekly_synthesis.md")
 
 
 class _RadarPayload(BaseModel):
     radar: list[RadarNote] = Field(default_factory=list)
+
+
+class _WeeklySynthesisPayload(BaseModel):
+    headline: str = Field(min_length=1)
+    executive_summary: list[str] = Field(default_factory=list)
+    topics: list[BriefingTopic] = Field(default_factory=list)
+    radar: list[RadarNote] = Field(default_factory=list)
+    next_week_agenda: list[AgendaItem] = Field(default_factory=list)
 
 
 def _serialize_article_for_synthesis(
@@ -66,6 +77,7 @@ class BriefingSynthesizer:
         topic_prompt_path: Path = DEFAULT_TOPIC_PROMPT_PATH,
         radar_prompt_path: Path = DEFAULT_RADAR_PROMPT_PATH,
         corrector_prompt_path: Path = DEFAULT_CORRECTOR_PROMPT_PATH,
+        weekly_prompt_path: Path = DEFAULT_WEEKLY_PROMPT_PATH,
         max_clusters: int = 20,
         max_workers: int = 2,
     ) -> None:
@@ -74,6 +86,7 @@ class BriefingSynthesizer:
         self._topic_prompt_path = topic_prompt_path
         self._radar_prompt_path = radar_prompt_path
         self._corrector_prompt_path = corrector_prompt_path
+        self._weekly_prompt_path = weekly_prompt_path
         self._max_clusters = max_clusters
         self._max_workers = max_workers
 
@@ -302,6 +315,129 @@ class BriefingSynthesizer:
             quality_warnings=worker_warnings,
         )
         return audit_briefing(draft, allowed_articles)
+
+    def synthesize_weekly(
+        self,
+        *,
+        edition_date: date,
+        week_start: date,
+        week_end: date,
+        daily_briefings: list[DailyBriefing],
+        weekly_articles: list[RawArticle],
+        indicators: list[MarketIndicator],
+        total_sources_consulted: int,
+        total_articles_analyzed: int,
+    ) -> tuple[DailyBriefing, list[RawArticle]]:
+        """Synthesize the weekly edition from daily archives plus slow-cycle articles."""
+        if not self._weekly_prompt_path.exists():
+            raise SynthesisError(f"Weekly prompt file not found: {self._weekly_prompt_path}")
+
+        system_prompt = self._weekly_prompt_path.read_text(encoding="utf-8")
+        daily_payload: list[dict[str, Any]] = []
+        grounding_articles: list[RawArticle] = list(weekly_articles)
+        for daily in daily_briefings:
+            topics_data: list[dict[str, Any]] = []
+            for topic in daily.topics:
+                topics_data.append(
+                    {
+                        "date": daily.edition_date.isoformat(),
+                        "pillar": topic.pillar.value,
+                        "region": topic.region,
+                        "title": topic.title,
+                        "bluf": topic.bluf,
+                        "facts": topic.facts,
+                        "what_to_watch": topic.what_to_watch,
+                        "sources": [src.model_dump() for src in topic.sources],
+                    }
+                )
+                fact_blob = " ".join([topic.bluf, *topic.facts, topic.what_to_watch])
+                source_type = (
+                    "institutional"
+                    if (topic.confidence_note or "").startswith("Fonte oficial")
+                    else "financial"
+                )
+                region_literal: Any = topic.region if topic.region in {"BR", "GLOBAL"} else "GLOBAL"
+                for citation in topic.sources:
+                    if not citation.url:
+                        continue
+                    grounding_articles.append(
+                        RawArticle(
+                            source_id=citation.source_name.strip().lower().replace(" ", "-"),
+                            source_name=citation.source_name,
+                            pillar=topic.pillar,
+                            region=region_literal,
+                            source_type=source_type,
+                            title=citation.title,
+                            url=citation.url,
+                            summary=fact_blob[:600],
+                            content=fact_blob[:3000],
+                            content_source="full_text",
+                        )
+                    )
+            for note in daily.radar:
+                if not note.url:
+                    continue
+                grounding_articles.append(
+                    RawArticle(
+                        source_id=note.source_name.strip().lower().replace(" ", "-"),
+                        source_name=note.source_name,
+                        pillar=(
+                            note.pillar
+                            if isinstance(note.pillar, Pillar)
+                            else Pillar.MACRO_MARKETS
+                        ),
+                        region="GLOBAL",
+                        source_type="financial",
+                        title=note.title,
+                        url=note.url,
+                        summary=note.summary,
+                    )
+                )
+            daily_payload.append(
+                {
+                    "edition_date": daily.edition_date.isoformat(),
+                    "headline": daily.headline,
+                    "topics": topics_data,
+                    "radar": [note.model_dump() for note in daily.radar],
+                }
+            )
+
+        payload: dict[str, Any] = {
+            "edition_date": edition_date.isoformat(),
+            "week_start": week_start.isoformat(),
+            "week_end": week_end.isoformat(),
+            "indicators": [ind.model_dump() for ind in indicators],
+            "daily_editions": daily_payload,
+            "weekly_articles": [
+                _serialize_article_for_synthesis(article, include_content=True)
+                for article in weekly_articles
+            ],
+        }
+        try:
+            raw = self._provider.generate_json(
+                system_prompt,
+                json.dumps(payload, ensure_ascii=False, indent=2),
+            )
+            parsed = _WeeklySynthesisPayload.model_validate(raw)
+        except (SynthesisError, ValidationError, RuntimeError) as exc:
+            raise SynthesisError(f"Weekly synthesis failed: {exc}") from exc
+
+        draft = DailyBriefing(
+            edition_type="weekly",
+            edition_date=edition_date,
+            week_start=week_start,
+            week_end=week_end,
+            headline=parsed.headline,
+            executive_summary=parsed.executive_summary,
+            indicators=indicators,
+            topics=parsed.topics,
+            radar=parsed.radar,
+            next_week_agenda=parsed.next_week_agenda,
+            daily_editions_synthesized=len(daily_briefings),
+            sources_consulted=total_sources_consulted,
+            articles_analyzed=total_articles_analyzed,
+        )
+        return audit_briefing(draft, grounding_articles), grounding_articles
 
     def synthesize(
         self,

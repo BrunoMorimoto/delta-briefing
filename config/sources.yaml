@@ -45,6 +45,19 @@ sources:
     noise_prone: false
     enabled: true
 
+  - id: boe-news
+    name: Bank of England
+    url: https://www.bankofengland.co.uk/rss/news
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: institutional
+    language: en
+    cadence: daily
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
   - id: bcb-noticias
     name: Banco Central do Brasil
     url: https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias
@@ -136,6 +149,19 @@ sources:
     noise_prone: true
     enabled: true
 
+  - id: oilprice
+    name: OilPrice
+    url: https://oilprice.com/rss/main
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: financial
+    language: en
+    cadence: daily
+    tier: 2
+    authority_weight: 0.80
+    noise_prone: false
+    enabled: true
+
   # --- Pillar 2: Business, banking, M&A & strategy (daily) ---
   - id: brazil-journal
     name: Brazil Journal
@@ -189,26 +215,26 @@ sources:
     noise_prone: false
     enabled: true
 
-  - id: cnbc-top
-    name: CNBC Top News
-    url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
+  - id: pipeline-valor
+    name: Pipeline Valor
+    url: https://pipelinevalor.globo.com/rss/pipelinevalor/
     pillar: business_management
-    region: GLOBAL
+    region: BR
     source_type: financial
-    language: en
+    language: pt
     cadence: daily
     tier: 2
-    authority_weight: 0.85
+    authority_weight: 0.90
     noise_prone: false
     enabled: true
 
-  - id: npr-business
-    name: NPR Business
-    url: https://feeds.npr.org/1006/rss.xml
+  - id: fintechs-brasil
+    name: Finsiders Brasil
+    url: https://finsidersbrasil.com.br/feed/
     pillar: business_management
-    region: GLOBAL
-    source_type: wire
-    language: en
+    region: BR
+    source_type: financial
+    language: pt
     cadence: daily
     tier: 2
     authority_weight: 0.85
@@ -226,6 +252,32 @@ sources:
     cadence: daily
     tier: 2
     authority_weight: 0.85
+    noise_prone: true
+    enabled: true
+
+  - id: camara-noticias
+    name: Câmara dos Deputados Economia
+    url: https://www.camara.leg.br/noticias/rss/dinamico/ECONOMIA
+    pillar: politics_regulation
+    region: BR
+    source_type: institutional
+    language: pt
+    cadence: daily
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: jota
+    name: JOTA
+    url: https://www.jota.info/feed
+    pillar: politics_regulation
+    region: BR
+    source_type: financial
+    language: pt
+    cadence: daily
+    tier: 2
+    authority_weight: 0.90
     noise_prone: false
     enabled: true
 
@@ -292,7 +344,7 @@ sources:
     cadence: daily
     tier: 3
     authority_weight: 0.72
-    noise_prone: false
+    noise_prone: true
     enabled: true
 
   - id: techcrunch
@@ -331,26 +383,65 @@ sources:
     cadence: daily
     tier: 3
     authority_weight: 0.72
-    noise_prone: false
+    noise_prone: true
     enabled: true
 
   # --- Slow-cycle analytical sources (weekly edition, Phase 2) ---
-  - id: economist-finance
-    name: The Economist Finance & Economics
-    url: https://www.economist.com/finance-and-economics/rss.xml
+  - id: bis-fsi
+    name: BIS Financial Stability Institute
+    url: https://www.bis.org/doclist/bis_fsi_publs.rss
     pillar: business_management
     region: GLOBAL
-    source_type: financial
+    source_type: institutional
     language: en
     cadence: weekly
-    tier: 2
-    authority_weight: 0.85
+    tier: 1
+    authority_weight: 1.0
     noise_prone: false
     enabled: true
 
-  - id: economist-international
-    name: The Economist International
-    url: https://www.economist.com/international/rss.xml
+  - id: bis-speeches
+    name: BIS Central Bank Speeches
+    url: https://www.bis.org/doclist/cbspeeches.rss
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: institutional
+    language: en
+    cadence: weekly
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: bis-research
+    name: BIS Working Papers
+    url: https://www.bis.org/doclist/wppubls.rss
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: institutional
+    language: en
+    cadence: weekly
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: nyfed-liberty
+    name: NY Fed Liberty Street Economics
+    url: https://libertystreeteconomics.newyorkfed.org/feed/
+    pillar: macro_markets
+    region: GLOBAL
+    source_type: institutional
+    language: en
+    cadence: weekly
+    tier: 1
+    authority_weight: 1.0
+    noise_prone: false
+    enabled: true
+
+  - id: foreign-policy
+    name: Foreign Policy
+    url: https://foreignpolicy.com/feed/
     pillar: politics_regulation
     region: GLOBAL
     source_type: financial
@@ -370,7 +461,33 @@ sources:
     language: en
     cadence: weekly
     tier: 3
-    authority_weight: 0.72
+    authority_weight: 0.80
+    noise_prone: false
+    enabled: true
+
+  - id: one-useful-thing
+    name: One Useful Thing
+    url: https://www.oneusefulthing.org/feed
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: weekly
+    tier: 3
+    authority_weight: 0.80
+    noise_prone: false
+    enabled: true
+
+  - id: interconnects
+    name: Interconnects
+    url: https://www.interconnects.ai/feed
+    pillar: tech_ai
+    region: GLOBAL
+    source_type: tech
+    language: en
+    cadence: weekly
+    tier: 3
+    authority_weight: 0.78
     noise_prone: false
     enabled: true
 

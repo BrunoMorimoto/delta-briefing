@@ -85,7 +85,7 @@
                       {% if briefing.edition_type == 'weekly' %}{{ pub.weekly_label }}{% else %}{{ pub.daily_label }}{% endif %}{% if briefing.edition_number %} &middot; Nº {{ briefing.edition_number }}{% endif %}
                     </span>
                     <div class="dm-subtle" style="margin-top:4px;font-size:11.5px;color:#64748b;">
-                      {{ briefing.edition_date | fmt_date_editorial_pt }} &middot; ~{{ briefing.estimated_read_minutes }} min
+                      {% if briefing.edition_type == 'weekly' and briefing.week_start and briefing.week_end %}{{ briefing.week_start | fmt_week_range_pt(briefing.week_end) }}{% else %}{{ briefing.edition_date | fmt_date_editorial_pt }}{% endif %} &middot; ~{{ briefing.estimated_read_minutes }} min
                     </div>
                   </td>
                 </tr>
@@ -112,7 +112,7 @@
           <tr>
             <td class="section-pad dm-muted dm-border" style="padding:20px 34px 18px 34px;background-color:#f8fafc;border-bottom:1px solid #e2e8f0;">
               <p class="dm-subtle" style="margin:0 0 11px 0;font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:#64748b;">
-                Pulso diário &middot; Brasil &amp; Global
+                {% if briefing.edition_type == 'weekly' %}Balanço da semana &middot; Variação semanal{% else %}Pulso diário &middot; Brasil &amp; Global{% endif %}
               </p>
               {% for row in (pulse_indicators if pulse_indicators else briefing.indicators) | batch(3) %}
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:8px;border-collapse:separate;border-spacing:0;">
@@ -211,7 +211,7 @@
           <tr>
             <td class="section-pad dm-surface" style="padding:28px 34px 8px 34px;">
               <h2 class="dm-subtle" style="margin:0 0 18px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;">
-                Em foco
+                {% if briefing.edition_type == 'weekly' %}Grandes teses da semana{% else %}Em foco{% endif %}
               </h2>
 
               {% for topic in briefing.topics %}
@@ -336,11 +336,31 @@
           </tr>
           {% endif %}
 
+          {% if briefing.next_week_agenda %}
+          <tr>
+            <td class="section-pad dm-surface dm-border" style="padding:20px 34px 24px 34px;border-top:1px solid #e2e8f0;background-color:#ffffff;">
+              <h2 class="dm-subtle" style="margin:0 0 12px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;">
+                Agenda da próxima semana
+              </h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                {% for item in briefing.next_week_agenda %}
+                {% set atheme = item.pillar | pillar_theme %}
+                <tr>
+                  <td valign="top" class="dm-body dm-border" style="padding:10px 0;{% if not loop.last %}border-bottom:1px solid #f1f5f9;{% endif %}font-size:14px;line-height:1.6;color:#334155;">
+                    <span style="display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:{{ atheme.text }};background-color:{{ atheme.bg }};padding:2px 7px;border-radius:99px;margin-right:6px;">{{ item.window }}</span>&nbsp;<strong class="dm-text" style="color:#0f172a;">{{ item.event }}</strong>{% if item.why_it_matters %} &mdash; {{ item.why_it_matters }}{% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% endif %}
+
           {% if briefing.radar %}
           <tr>
             <td class="section-pad dm-muted dm-border" style="padding:18px 34px 26px 34px;border-top:1px solid #e2e8f0;background-color:#f8fafc;">
               <h2 class="dm-subtle" style="margin:4px 0 14px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;">
-                Radar rápido
+                {% if briefing.edition_type == 'weekly' %}Leituras e sinais da semana{% else %}Radar rápido{% endif %}
               </h2>
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 {% for note in briefing.radar %}

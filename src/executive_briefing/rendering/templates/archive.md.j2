@@ -1,7 +1,7 @@
 {{ frontmatter }}
 
 **{{ pub.symbol }} {{ pub.name }}** · *{{ pub.tagline }}*
-{% if briefing.edition_type == 'weekly' %}{{ pub.weekly_label }}{% else %}{{ pub.daily_label }}{% endif %}{% if briefing.edition_number %} · Edição nº {{ briefing.edition_number }}{% endif %} · {{ briefing.edition_date | fmt_date_editorial_pt }} · ~{{ briefing.estimated_read_minutes }} min
+{% if briefing.edition_type == 'weekly' %}{{ pub.weekly_label }}{% else %}{{ pub.daily_label }}{% endif %}{% if briefing.edition_number %} · Edição nº {{ briefing.edition_number }}{% endif %} · {% if briefing.edition_type == 'weekly' and briefing.week_start and briefing.week_end %}{{ briefing.week_start | fmt_week_range_pt(briefing.week_end) }}{% else %}{{ briefing.edition_date | fmt_date_editorial_pt }}{% endif %} · ~{{ briefing.estimated_read_minutes }} min
 
 ---
 
@@ -12,7 +12,7 @@
 {% if briefing.indicators %}
 {% set pulse_indicators = briefing.indicators | selectattr('display_tier', 'equalto', 'pulse') | list %}
 {% set anchor_indicators = briefing.indicators | selectattr('display_tier', 'equalto', 'anchor') | list %}
-## Mesa de abertura · Pulso diário
+## {% if briefing.edition_type == 'weekly' %}Balanço da semana · Variação semanal{% else %}Mesa de abertura · Pulso diário{% endif %}
 
 | Indicador | Valor | Variação | Data Ref. | Fonte |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@
 
 {% endif %}
 {% if briefing.topics %}
-## Em foco
+## {% if briefing.edition_type == 'weekly' %}Grandes teses da semana{% else %}Em foco{% endif %}
 
 {% for topic in briefing.topics %}
 ### {{ topic.title }}
@@ -98,8 +98,16 @@
 {% endif %}
 {% endfor %}
 {% endif %}
+{% if briefing.next_week_agenda %}
+## Agenda da próxima semana
+
+{% for item in briefing.next_week_agenda %}
+- **[{{ item.window }}] {{ item.event }}**{% if item.why_it_matters %} — {{ item.why_it_matters }}{% endif %}{{ "\n" }}
+{% endfor %}
+
+{% endif %}
 {% if briefing.radar %}
-## Radar rápido
+## {% if briefing.edition_type == 'weekly' %}Leituras e sinais da semana{% else %}Radar rápido{% endif %}
 
 {% for note in briefing.radar %}
 {% set href = note.url | safe_url %}

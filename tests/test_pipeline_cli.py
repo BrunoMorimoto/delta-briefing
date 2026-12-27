@@ -86,12 +86,11 @@ def test_cli_validate_config_and_errors(tmp_path: Path) -> None:
 
 
 def test_daily_lookback_and_check_sources_empty_config(tmp_path: Path) -> None:
-    # Uniform rolling lookback across weekdays and weekends (7-day cadence).
-    assert resolve_effective_lookback_hours(24, date(2026, 12, 21)) == 24  # Monday
+    # Mon expands to 48h (covers Saturday afternoon + Sunday since Sunday is Weekly-only).
+    assert resolve_effective_lookback_hours(24, date(2026, 12, 21)) == 48  # Monday
     assert resolve_effective_lookback_hours(24, date(2026, 12, 22)) == 24  # Tuesday
     assert resolve_effective_lookback_hours(24, date(2026, 12, 26)) == 24  # Saturday
-    assert resolve_effective_lookback_hours(24, date(2026, 12, 27)) == 24  # Sunday
-    assert resolve_effective_lookback_hours(48, date(2026, 12, 21)) == 48  # Explicit override
+    assert resolve_effective_lookback_hours(72, date(2026, 12, 21)) == 72  # Explicit override
 
     empty_cfg = tmp_path / "empty_sources.yaml"
     empty_cfg.write_text("sources: []\nmarket_indicators: []\n", encoding="utf-8")
@@ -234,3 +233,45 @@ def test_pipeline_self_corrects_temporal_contradiction_before_delivery(tmp_path:
     assert "10 de julho de 2027" in result.briefing.topics[0].bluf
     assert "10 de julho de 2027" in result.briefing.executive_summary[0]
     assert not any("Temporal contradiction" in w for w in result.briefing.quality_warnings)
+
+
+def test_cli_weekly_offline_demo_and_archived_dailies(tmp_path: Path) -> None:
+    archive_dir = tmp_path / "archive"
+    preview_path = tmp_path / "weekly_preview.html"
+    # First seed a daily edition in the archive.
+    assert (
+        cli.main(
+            [
+                "run",
+                "--offline-demo",
+                "--archive-dir",
+                str(archive_dir),
+                "--preview-path",
+                str(tmp_path / "daily.html"),
+                "--date",
+                "2026-12-24",
+            ]
+        )
+        == 0
+    )
+    assert (
+        cli.main(
+            [
+                "weekly",
+                "--offline-demo",
+                "--archive-dir",
+                str(archive_dir),
+                "--preview-path",
+                str(preview_path),
+                "--date",
+                "2026-12-27",
+            ]
+        )
+        == 0
+    )
+    assert (archive_dir / "weekly" / "2026-W52.md").exists()
+    assert (archive_dir / "weekly" / "2026-W52.json").exists()
+    assert preview_path.exists()
+    html = preview_path.read_text(encoding="utf-8")
+    assert "Edição Semanal" in html
+    assert "Grandes teses da semana" in html

@@ -299,6 +299,8 @@ class MockLLMProvider:
             return self._mock_radar(payload["radar_events"])
         if "clarity_draft" in payload:
             return self._mock_clarity_edit(payload["clarity_draft"])
+        if "daily_editions" in payload or "weekly_articles" in payload:
+            return self._mock_weekly_synthesis(payload)
         return self._mock_synthesis(payload)
 
     def _mock_triage_list(
@@ -504,6 +506,114 @@ class MockLLMProvider:
                 }
                 for r in draft.get("radar", [])
             ],
+        }
+
+    def _mock_weekly_synthesis(self, payload: dict[str, Any]) -> dict[str, Any]:
+        daily_editions: list[dict[str, Any]] = payload.get("daily_editions", [])
+        weekly_articles: list[dict[str, Any]] = payload.get("weekly_articles", [])
+        topics: list[dict[str, Any]] = []
+
+        for edition in daily_editions:
+            for item in edition.get("topics", [])[:2]:
+                if len(topics) >= 3:
+                    break
+                topics.append(
+                    {
+                        "pillar": item.get("pillar", "macro_markets"),
+                        "region": item.get("region", "GLOBAL"),
+                        "status": "new",
+                        "relevance_score": 8.6,
+                        "title": item.get("title", "Tese estrutural da semana"),
+                        "bluf": item.get("bluf") or item.get("title", ""),
+                        "facts": item.get("facts") or ["Fato consolidado da semana."],
+                        "why_it_matters": (
+                            "Consolida tendências estruturais de crédito, juros e regulação "
+                            "com reflexo nos próximos trimestres."
+                        ),
+                        "perspectives": [
+                            {
+                                "viewpoint": "Visão construtiva",
+                                "argument": "Destaca ganhos de previsibilidade e eficiência.",
+                            },
+                            {
+                                "viewpoint": "Visão cautelosa",
+                                "argument": "Aponta riscos de execução e pressão sobre margens.",
+                            },
+                        ],
+                        "executive_implications": [
+                            "Pode influenciar alocação de capital e precificação de risco."
+                        ],
+                        "what_to_watch": (
+                            item.get("what_to_watch")
+                            or "Próximos comunicados oficiais citados na semana."
+                        ),
+                        "sources": item.get("sources", []),
+                        "confidence_note": None,
+                    }
+                )
+
+        if not topics and weekly_articles:
+            art = weekly_articles[0]
+            topics.append(
+                {
+                    "pillar": "macro_markets",
+                    "region": art.get("region", "GLOBAL"),
+                    "status": "new",
+                    "relevance_score": 8.4,
+                    "title": art.get("title", "Análise estrutural da semana"),
+                    "bluf": (art.get("summary") or art.get("title", ""))[:180],
+                    "facts": [(art.get("summary") or art.get("title", ""))[:220]],
+                    "why_it_matters": (
+                        "Sinalização relevante para decisões estratégicas de médio prazo."
+                    ),
+                    "perspectives": [],
+                    "executive_implications": [],
+                    "what_to_watch": "Publicações institucionais da próxima semana.",
+                    "sources": [
+                        {
+                            "source_name": art.get("source_name", "Fonte"),
+                            "title": art.get("title", "Artigo"),
+                            "url": art.get("url", ""),
+                        }
+                    ],
+                    "confidence_note": None,
+                }
+            )
+
+        radar: list[dict[str, Any]] = []
+        for art in weekly_articles[:3]:
+            radar.append(
+                {
+                    "pillar": "tech_ai" if art.get("source_type") == "tech" else "macro_markets",
+                    "title": art.get("title", "Leitura da semana"),
+                    "summary": (art.get("summary") or art.get("title", ""))[:200],
+                    "source_name": art.get("source_name", "Fonte"),
+                    "url": art.get("url", ""),
+                }
+            )
+
+        agenda: list[dict[str, Any]] = []
+        for topic in topics[:2]:
+            if topic.get("what_to_watch"):
+                agenda.append(
+                    {
+                        "window": "Próxima semana",
+                        "event": topic["title"][:90],
+                        "why_it_matters": topic["what_to_watch"],
+                        "pillar": topic["pillar"],
+                    }
+                )
+
+        return {
+            "headline": (
+                f"Balanço da semana: {len(topics)} tese(s) estruturais e "
+                f"{len(radar)} leitura(s) de ciclo lento"
+            ),
+            "executive_summary": [t["bluf"] or t["title"] for t in topics[:3]]
+            or ["Síntese semanal consolidada."],
+            "topics": topics,
+            "radar": radar,
+            "next_week_agenda": agenda,
         }
 
     def _mock_synthesis(self, payload: dict[str, Any]) -> dict[str, Any]:

@@ -1,0 +1,77 @@
+name: Weekly Executive Briefing
+
+on:
+  # Triggered punctually by Cloudflare Worker `delta-briefing-scheduler`
+  # at 55 10 * * SUN UTC (07:55 America/Sao_Paulo, Sundays -> ~08:00 BRT).
+  workflow_dispatch:
+    inputs:
+      llm_provider:
+        description: "Override LLM provider (gemini, openai, anthropic, mock)"
+        required: false
+        type: string
+      email_provider:
+        description: "Override email provider (resend, smtp, dry_run)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate-weekly-briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run weekly briefing pipeline
+        env:
+          LLM_PROVIDER: ${{ inputs.llm_provider || vars.LLM_PROVIDER || 'gemini' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gemini-3.5-flash-lite' }}
+          LLM_TRIAGE_MODEL: ${{ vars.LLM_TRIAGE_MODEL || 'gemini-3.5-flash' }}
+          LLM_SYNTHESIS_MODEL: ${{ vars.LLM_SYNTHESIS_MODEL || 'gemini-3.5-flash' }}
+          LLM_EDITOR_MODEL: ${{ vars.LLM_EDITOR_MODEL || 'gemini-3.5-flash' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EMAIL_PROVIDER: ${{ inputs.email_provider || vars.EMAIL_PROVIDER || 'resend' }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          BRIEFING_TIMEZONE: America/Sao_Paulo
+        run: uv run executive-briefing weekly
+
+      - name: Upload weekly briefing archive artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: executive-briefing-weekly-archive
+          path: |
+            archive/weekly/*.md
+            archive/weekly/*.json
+          if-no-files-found: ignore
+
+      - name: Commit archived weekly edition
+        run: |
+          if [ -n "$(git status --porcelain archive/weekly/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add archive/weekly/*.md archive/weekly/*.json
+            git commit -m "archive: add weekly executive briefing"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No new weekly archive files to commit."
+          fi

@@ -11,7 +11,7 @@ from typing import Any
 import httpx
 import pytest
 
-from executive_briefing.delivery.archive import MarkdownArchiver
+from executive_briefing.delivery.archive import MarkdownArchiver, iso_week_slug
 from executive_briefing.delivery.email import (
     DeliveryError,
     DryRunEmailSender,
@@ -94,6 +94,44 @@ def test_markdown_archiver_computes_edition_number_idempotently(tmp_path: Path) 
     )
     assert archiver.compute_edition_number(date(2026, 12, 22)) == 1
     assert archiver.compute_edition_number(date(2026, 12, 23)) == 2
+
+
+def test_markdown_archiver_weekly_save_numbering_and_daily_loader(tmp_path: Path) -> None:
+    archiver = MarkdownArchiver(archive_dir=tmp_path / "archive")
+    assert iso_week_slug(date(2026, 12, 27)) == "2026-W52"
+    assert archiver.compute_weekly_edition_number(date(2026, 12, 27)) == 1
+
+    # Save daily editions inside and outside the 7-day window.
+    archiver.save(
+        date(2026, 12, 15),
+        "# Old\n",
+        briefing=DailyBriefing(edition_date=date(2026, 12, 15), headline="Antiga"),
+    )
+    archiver.save(
+        date(2026, 12, 24),
+        "# Day 1\n",
+        briefing=DailyBriefing(edition_date=date(2026, 12, 24), headline="Quinta"),
+    )
+    archiver.save(
+        date(2026, 12, 25),
+        "# Day 2\n",
+        briefing=DailyBriefing(edition_date=date(2026, 12, 25), headline="Sexta"),
+    )
+    dailies = archiver.load_daily_briefings_for_week(date(2026, 12, 27), days=7)
+    assert [d.edition_date for d in dailies] == [date(2026, 12, 24), date(2026, 12, 25)]
+
+    weekly_briefing = DailyBriefing(
+        edition_type="weekly",
+        edition_date=date(2026, 12, 27),
+        week_start=date(2026, 12, 21),
+        week_end=date(2026, 12, 27),
+        headline="Balanço da semana",
+    )
+    md_path = archiver.save_weekly(date(2026, 12, 27), "# Weekly\n", briefing=weekly_briefing)
+    assert md_path == tmp_path / "archive" / "weekly" / "2026-W52.md"
+    assert (tmp_path / "archive" / "weekly" / "2026-W52.json").exists()
+    assert archiver.compute_weekly_edition_number(date(2026, 12, 27)) == 1
+    assert archiver.compute_weekly_edition_number(date(2027, 1, 3)) == 2
 
 
 def test_dry_run_email_sender(tmp_path: Path) -> None:

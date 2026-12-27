@@ -1,0 +1,422 @@
+{
+  "edition_type": "weekly",
+  "edition_number": 1,
+  "edition_date": "2026-12-27",
+  "week_start": "2026-12-21",
+  "week_end": "2026-12-27",
+  "headline": "EUA e China prorrogam trégua tarifária até julho de 2027 enquanto Brasil fixa salário mínimo em R$ 1.743 e revisa PIB",
+  "executive_summary": [
+    "EUA e China estenderam a trégua tarifária até 10 de julho de 2027, mas o avanço de restrições a semicondutores e ameaças de retaliação em terras-raras mantêm a pressão global.",
+    "O governo brasileiro fixou o salário mínimo em R$ 1.743 para 2027 e consolidou as regras do Propag para dívidas estaduais, enquanto o Banco Central revisou o PIB de 2027 para 0,7%.",
+    "O cenário corporativo internacional destaca a proposta de £ 30 bilhões pela Imperial Brands e recordes de recompras de ações em Wall Street impulsionadas pelo setor de hardware.",
+    "O Distrito Federal avançou na criação de estatal temporária para isolar R$ 24 bilhões em ativos e obrigações do BRB vinculados ao Banco Master."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 166987.0,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "+1.17%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7378.44,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "+1.06%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6779,
+      "unit": "BRL",
+      "reference_date": "24/12/2026",
+      "delta": "-0.0028",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.02,
+      "unit": "% a.a.",
+      "reference_date": "22/12/2026",
+      "delta": "+0.03 p.p.",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 93.05,
+      "unit": "USD",
+      "reference_date": "22/12/2026",
+      "delta": "+0.50%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 15.68,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "-1.71",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "27/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "22/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "politics_regulation",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 9.2,
+      "title": "EUA e China prorrogam trégua comercial até julho de 2027 sob sombra de veto a chips",
+      "bluf": "Estados Unidos e China estenderam sua trégua tarifária por seis meses, até 10 de julho de 2027, enquanto Donald Trump avalia sancionar projeto que restringe semicondutores.",
+      "facts": [
+        "O Secretário do Tesouro dos EUA, Scott Bessent, e o Representante de Comércio, Jamieson Greer, anunciaram a prorrogação da trégua tarifária até 10 de julho de 2027.",
+        "O Congresso dos EUA aprovou em 21 de dezembro de 2026 um pacote legislativo para restringir a exportação de chips avançados e equipamentos para empresas chinesas.",
+        "Donald Trump declarou em 24 de dezembro de 2026 que sancionará o texto para proteger os componentes de ponta norte-americanos, apesar de alertar sobre riscos de guerra comercial.",
+        "O porta-voz da diplomacia chinesa, Guo Jiakun, declarou em 24 de dezembro de 2026 que Pequim responderá com contramedidas firmes, incluindo a proibição da exportação de terras-raras."
+      ],
+      "why_it_matters": "A regulamentação de semicondutores e o controle de insumos críticos redesenham o comércio global e elevam os custos logísticos e operacionais para corporações tecnológicas nos próximos 30 a 90 dias.",
+      "perspectives": [
+        {
+          "viewpoint": "Defesa tecnológica nacional",
+          "argument": "A restrição ao envio de chips avançados protege a propriedade intelectual e a hegemonia estratégica dos EUA na fronteira da inteligência artificial."
+        },
+        {
+          "viewpoint": "Risco de desabastecimento industrial",
+          "argument": "O cerco tecnológico e a possível retenção de terras-raras pela China agravam o déficit de componentes e encarecem a cadeia de suprimentos global."
+        }
+      ],
+      "executive_implications": [
+        "Necessidade de revisão imediata de estoques preventivos de componentes eletrônicos e semicondutores por multinacionais.",
+        "Elevação da volatilidade cambial e de ativos de risco diante de escaladas retóricas entre Washington e Pequim."
+      ],
+      "what_to_watch": "A sanção formal do projeto de lei de semicondutores por Donald Trump e a publicação de contramedidas comerciais pelo governo chinês.",
+      "sources": [
+        {
+          "source_name": "BBC Business",
+          "title": "US and China agree to extend trade truce by six months",
+          "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "source_name": "Poder360",
+          "title": "China fala em resposta firme se lei dos EUA sobre chips entrar em vigor",
+          "url": "https://www.poder360.com.br/poder-china/china-fala-em-resposta-firme-se-lei-dos-eua-sobre-chips-entrar-em-vigor/"
+        },
+        {
+          "source_name": "CNBC World",
+          "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+          "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+        },
+        {
+          "source_name": "Ars Technica",
+          "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
+          "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": false
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.8,
+      "title": "Salário mínimo em R$ 1.743 para 2027 e revisão do PIB desafiam margens corporativas e contas públicas",
+      "bluf": "O governo federal fixou o salário mínimo em R$ 1.743 para 2027, enquanto o Banco Central reduziu a projeção do PIB para 0,7%, elevando a pressão sobre custos operacionais e margens empresariais.",
+      "facts": [
+        "O salário mínimo passará para R$ 1.743 em 1º de janeiro de 2027, alta de 7,53%, combinando INPC de 4,89% e ganho real de 2,5% do PIB de 2025, injetando R$ 97,9 bilhões na economia.",
+        "O Ministério da Fazenda consolidou as regras do Propag (programa de refinanciamento de dívidas estaduais) para abatimento de saldos devedores de estados.",
+        "O Banco Central reduziu a estimativa de expansão do PIB em 2027 de 1,4% para 0,7% e elevou a projeção de inflação para 5,1%.",
+        "Pesquisa do Bank of America indicou que 93% dos gestores latino-americanos preveem revisões para baixo no lucro de empresas expostas ao mercado interno."
+      ],
+      "why_it_matters": "A combinação de juros elevados, crédito restrito e menor ritmo de atividade econômica comprime a capacidade de repasse de preços e exige rigor na gestão de capital de giro das companhias.",
+      "perspectives": [
+        {
+          "viewpoint": "Estímulo ao consumo de massa",
+          "argument": "O reajuste real do salário mínimo sustenta a base da pirâmide de consumo e mitiga o impacto da desaceleração sobre o varejo essencial."
+        },
+        {
+          "viewpoint": "Aperto nas margens corporativas",
+          "argument": "A desaceleração do PIB para 0,7% aliada a encargos trabalhistas maiores e custos financeiros elevados pressiona a rentabilidade de empresas de capital aberto."
+        }
+      ],
+      "executive_implications": [
+        "Revisão de orçamentos e metas de despesa para o exercício de 2027 considerando inflação de 5,1% e crédito caro.",
+        "Monitoramento do endividamento de clientes corporativos e de varejo diante da rigidez da taxa Selic em 13,75% ao ano."
+      ],
+      "what_to_watch": "A publicação de relatórios do Tesouro sobre a adesão inicial dos estados ao Propag e as próximas atas do Copom.",
+      "sources": [
+        {
+          "source_name": "Valor Investe",
+          "title": "Salário mínimo sobe para R$ 1.743 em 2027; veja os impactos no bolso",
+          "url": "https://valorinveste.globo.com/mercados/brasil-e-politica/noticia/2026/12/24/salario-minimo-sobe-para-r-1743-em-2027-veja-os-impactos-no-bolso.ghtml"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "Fazenda consolida regras e detalha normas para Estados abaterem dívidas com União",
+          "url": "https://www.infomoney.com.br/economia/fazenda-consolida-regras-e-detalha-normas-para-estados-abaterem-dividas-com-uniao/"
+        },
+        {
+          "source_name": "Agência Brasil Economia",
+          "title": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "Empresas entram em 2027 com menos demanda, crédito caro e pressão sobre custos",
+          "url": "https://www.infomoney.com.br/business/empresas-entram-em-2027-com-menos-demanda-credito-caro-e-pressao-sobre-custos/"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": false
+    },
+    {
+      "pillar": "politics_regulation",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.5,
+      "title": "Distrito Federal articula estatal temporária para isolar R$ 24 bilhões em ativos e obrigações do BRB",
+      "bluf": "O Governo do Distrito Federal avançou na criação de uma empresa pública para segregar R$ 24 bilhões em passivos e ativos estressados do BRB vinculados ao Banco Master.",
+      "facts": [
+        "A Câmara Legislativa do Distrito Federal aprovou em primeiro turno, por 17 votos a 7 em 23 de dezembro de 2026, o projeto de criação da estatal.",
+        "A governadora Celina Leão confirmou em 24 de dezembro que a estrutura será formalizada por decreto até o final de dezembro de 2026.",
+        "A operação transfere cerca de R$ 24 bilhões em depósitos judiciais e precatórios (títulos de dívidas do poder público reconhecidas pela Justiça) para a nova entidade, prevendo linha de crédito de até R$ 3 bilhões.",
+        "O presidente do BRB, Nelson Souza, informou que as demonstrações financeiras de 2025, atrasadas para cumprimento de exigências de provisionamento (reserva contábil obrigatória para cobrir potenciais perdas) do BC, serão divulgadas até janeiro de 2027."
+      ],
+      "why_it_matters": "A limpeza do balanço do BRB por meio de engenharia societária estatal visa mitigar riscos sistêmicos locais e destravar exigências regulatórias cruciais junto ao Banco Central.",
+      "perspectives": [
+        {
+          "viewpoint": "Estabilização prudencial",
+          "argument": "A remoção de ativos problemáticos restaura a solvência técnica e a conformidade regulatória da instituição financeira distrital."
+        },
+        {
+          "viewpoint": "Risco contingente para o Tesouro local",
+          "argument": "A assunção de obrigações de grande vulto por veículo estatal temporário impõe ônus potencial de longo prazo ao orçamento público do Distrito Federal."
+        }
+      ],
+      "executive_implications": [
+        "Acompanhamento rigoroso da publicação do balanço auditado de 2025 do BRB e da composição dos ativos transferidos.",
+        "Avaliação de contrapartes regionais expostas a operações estruturadas com entes públicos distritais."
+      ],
+      "what_to_watch": "A votação em segundo turno na Câmara Legislativa do DF, a edição do decreto da estatal e a publicação do balanço do BRB em janeiro de 2027.",
+      "sources": [
+        {
+          "source_name": "Agência Brasil Política",
+          "title": "Câmara do DF aprova em 1º turno estatal para socorrer BRB",
+          "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/camara-do-df-aprova-em-1o-turno-estatal-para-socorrer-brb"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "Celina Leão: empresa para socorrer BRB será criada por decreto até fim de dezembro",
+          "url": "https://www.infomoney.com.br/mercados/celina-leao-empresa-para-socorrer-brb-sera-criada-por-decreto-ate-fim-de-dezembro/"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "Presidente do BRB diz que balanço atrasado de 2025 será divulgado até fim de janeiro",
+          "url": "https://www.infomoney.com.br/mercados/presidente-do-brb-diz-que-balanco-atrasado-de-2025-sera-divulgado-ate-fim-de-janeiro/"
+        },
+        {
+          "source_name": "Poder360",
+          "title": "Celina diz ter pedido a Mendonça audiência sobre ativos do BRB",
+          "url": "https://www.poder360.com.br/poder-economia/celina-diz-ter-pedido-a-mendonca-audiencia-sobre-ativos-do-brb/"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": false
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "macro_markets",
+      "title": "Análise setorial de stablecoins sob múltiplos regimes regulatórios",
+      "summary": "Estudo do BIS detalha como o enquadramento regulatório de stablecoins (criptomoedas com valor atrelado a um ativo de referência) determina qual balanço absorve a emissão de tokens atrelados ao dólar.",
+      "source_name": "BIS Financial Stability Institute",
+      "url": "https://www.bis.org/publications/paper-179-stablecoin-101-a-sectoral-analysis-across-regulatory-regimes"
+    },
+    {
+      "pillar": "macro_markets",
+      "title": "Custo de tarifas alfandegárias recai sobre importadores norte-americanos",
+      "summary": "Análise do NY Fed aponta que importadores e consumidores dos EUA arcaram com cerca de 90% do custo das tarifas aplicadas em 2025-2026.",
+      "source_name": "NY Fed Liberty Street Economics",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/who-pays-who-gains-our-top-five-posts-of-2026/"
+    },
+    {
+      "pillar": "politics_regulation",
+      "title": "Transformação da geopolítica energética após choque de 2026",
+      "summary": "Artigo do Foreign Policy examina como o conflito no Oriente Médio e o fechamento do Estreito de Hormuz consolidaram a transição energética como pauta de segurança nacional.",
+      "source_name": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/25/us-iran-war-energy-oil-hormuz-top-reads/"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Nvidia expande atuação para desenvolvimento de modelos de inteligência artificial de fronteira",
+      "summary": "A companhia anunciou incursão direta em modelos proprietários em cinco verticais, combinando arquitetura aberta e parcerias industriais.",
+      "source_name": "Hacker News Best",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    }
+  ],
+  "next_week_agenda": [
+    {
+      "window": "Até 31 de dezembro de 2026",
+      "event": "Publicação do decreto de criação da estatal do Distrito Federal para isolar ativos e passivos do BRB",
+      "why_it_matters": "Define a estrutura jurídica e o montante de ativos segregados para recomposição do balanço do banco distrital.",
+      "pillar": "politics_regulation"
+    },
+    {
+      "window": "Até 15 de janeiro de 2027",
+      "event": "Prazo para decisão do conselho e acionistas da Imperial Brands sobre proposta de aquisição de £ 30 bilhões",
+      "why_it_matters": "Sinaliza consolidação no setor de tabaco e o fechamento de capital com saída do FTSE 100.",
+      "pillar": "business_management"
+    },
+    {
+      "window": "28 de janeiro de 2027",
+      "event": "Leilão de permuta de ações do Santander Brasil por BDRs da matriz espanhola na B3",
+      "why_it_matters": "Consolida a reorganização societária dos minoritários remanescentes na instituição financeira.",
+      "pillar": "macro_markets"
+    },
+    {
+      "window": "Janeiro de 2027",
+      "event": "Divulgação das demonstrações financeiras auditadas de 2025 do BRB",
+      "why_it_matters": "Esclarece o patamar de provisionamentos e a real situação patrimonial exigida pelo Banco Central.",
+      "pillar": "politics_regulation"
+    }
+  ],
+  "daily_editions_synthesized": 2,
+  "sources_consulted": 16,
+  "articles_analyzed": 232,
+  "estimated_read_minutes": 7,
+  "quality_warnings": [],
+  "source_stats": [
+    {
+      "source_id": "bis-fsi",
+      "source_name": "BIS Financial Stability Institute",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-speeches",
+      "source_name": "BIS Central Bank Speeches",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-research",
+      "source_name": "BIS Working Papers",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "nyfed-liberty",
+      "source_name": "NY Fed Liberty Street Economics",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "foreign-policy",
+      "source_name": "Foreign Policy",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 25,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "stratechery",
+      "source_name": "Stratechery",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "one-useful-thing",
+      "source_name": "One Useful Thing",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "interconnects",
+      "source_name": "Interconnects",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    }
+  ]
+}

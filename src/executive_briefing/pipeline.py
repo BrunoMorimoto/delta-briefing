@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from collections import Counter
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -30,6 +30,7 @@ from executive_briefing.processing.triage import (
     DEFAULT_TRIAGE_PROMPT_PATH,
     TriagedBundle,
     TriageEngine,
+    balance_candidates_round_robin,
 )
 from executive_briefing.rendering.renderer import BriefingRenderer
 from executive_briefing.synthesis.auditor import audit_briefing, collect_topic_critical_issues
@@ -38,6 +39,7 @@ from executive_briefing.synthesis.engine import (
     DEFAULT_PROMPT_PATH,
     DEFAULT_RADAR_PROMPT_PATH,
     DEFAULT_TOPIC_PROMPT_PATH,
+    DEFAULT_WEEKLY_PROMPT_PATH,
     BriefingSynthesizer,
 )
 from executive_briefing.synthesis.providers import ModelCircuitBreaker, create_llm_provider
@@ -63,8 +65,9 @@ def resolve_edition_date(timezone_name: str, now_utc: datetime | None = None) ->
 
 
 def resolve_effective_lookback_hours(base_hours: int, edition_date: date) -> int:
-    """Return the rolling lookback window (uniform across the 7-day daily cadence)."""
-    del edition_date
+    """Expand Monday lookback to 48h because Sunday carries only the weekly edition."""
+    if edition_date.weekday() == 0 and base_hours < 48:
+        return 48
     return base_hours
 
 
@@ -97,6 +100,7 @@ class BriefingPipeline:
         topic_prompt_path: Path = DEFAULT_TOPIC_PROMPT_PATH,
         radar_prompt_path: Path = DEFAULT_RADAR_PROMPT_PATH,
         corrector_prompt_path: Path = DEFAULT_CORRECTOR_PROMPT_PATH,
+        weekly_prompt_path: Path = DEFAULT_WEEKLY_PROMPT_PATH,
         triage_prompt_path: Path = DEFAULT_TRIAGE_PROMPT_PATH,
         triage_map_prompt_path: Path = DEFAULT_TRIAGE_MAP_PROMPT_PATH,
         clarity_prompt_path: Path = DEFAULT_CLARITY_PROMPT_PATH,
@@ -145,6 +149,7 @@ class BriefingPipeline:
             topic_prompt_path=topic_prompt_path,
             radar_prompt_path=radar_prompt_path,
             corrector_prompt_path=corrector_prompt_path,
+            weekly_prompt_path=weekly_prompt_path,
         )
         self._refiner = refiner or EditorialRefiner(
             provider=create_llm_provider(
@@ -537,6 +542,262 @@ class BriefingPipeline:
             discarded_count=triage_outcome.discarded_count,
             previously_covered_filtered=previously_covered_filtered,
             used_map_reduce=triage_outcome.used_map_reduce,
+        )
+
+    def run_weekly(
+        self,
+        *,
+        edition_date: date | None = None,
+        daily_briefings: list[DailyBriefing] | None = None,
+        weekly_articles: list[RawArticle] | None = None,
+        indicators: list[MarketIndicator] | None = None,
+    ) -> PipelineResult:
+        """Execute the Phase 2 weekly edition pipeline (daily archive + slow-cycle sources)."""
+        target_date = edition_date or resolve_edition_date(self._settings.briefing_timezone)
+        week_end = target_date
+        week_start = target_date - timedelta(days=6)
+
+        selected_dailies = (
+            daily_briefings
+            if daily_briefings is not None
+            else self._archiver.load_daily_briefings_for_week(target_date, days=7)
+        )
+
+        weekly_sources = [s for s in self._sources_config.sources if s.cadence == "weekly"]
+        source_lookup = {s.id: s for s in self._sources_config.sources}
+        source_stats: list[SourceRunStat] = []
+        if weekly_articles is not None:
+            raw_weekly = weekly_articles
+            counts = Counter(a.source_id for a in raw_weekly)
+            for sid, count in counts.items():
+                cfg = source_lookup.get(sid)
+                source_stats.append(
+                    SourceRunStat(
+                        source_id=sid,
+                        source_name=cfg.name if cfg else sid,
+                        tier=cfg.tier if cfg else 2,
+                        status="ok",
+                        fetched_count=count,
+                    )
+                )
+        else:
+            raw_weekly, source_stats = self._rss_collector.collect_with_stats(
+                weekly_sources,
+                lookback_hours=168,
+            )
+
+        # Cap each weekly source so prolific feeds don't crowd the synthesis context.
+        per_source_counts: Counter[str] = Counter()
+        capped_weekly: list[RawArticle] = []
+        for article in raw_weekly:
+            if per_source_counts[article.source_id] < 3:
+                capped_weekly.append(article)
+                per_source_counts[article.source_id] += 1
+
+        balanced_weekly = balance_candidates_round_robin(
+            capped_weekly,
+            max_candidates=12,
+            source_lookup=source_lookup,
+        )
+        enriched_count = 0
+        if self._settings.enable_article_enrichment and balanced_weekly:
+            balanced_weekly = self._enricher.enrich(balanced_weekly)
+            enriched_count = sum(1 for a in balanced_weekly if a.content_source == "full_text")
+        else:
+            enriched_count = sum(1 for a in balanced_weekly if a.content_source == "full_text")
+
+        weekly_indicators = (
+            indicators
+            if indicators is not None
+            else self._market_collector.collect(
+                self._sources_config.market_indicators,
+                reference_date=target_date,
+                weekly=True,
+            )
+        )
+
+        if not selected_dailies and not balanced_weekly:
+            empty_briefing = DailyBriefing(
+                edition_type="weekly",
+                edition_date=target_date,
+                week_start=week_start,
+                week_end=week_end,
+                headline="Sem edições diárias ou artigos semanais suficientes nesta semana",
+                executive_summary=[
+                    "Nenhuma edição diária arquivada ou artigo de ciclo lento foi encontrado "
+                    "na janela de 7 dias."
+                ],
+                indicators=weekly_indicators,
+                topics=[],
+                radar=[],
+                next_week_agenda=[],
+                daily_editions_synthesized=0,
+                sources_consulted=0,
+                articles_analyzed=0,
+                estimated_read_minutes=1,
+                source_stats=source_stats,
+            )
+            return self._finalize_weekly(
+                target_date=target_date,
+                briefing=empty_briefing,
+                raw_article_count=0,
+                enriched_count=0,
+            )
+
+        daily_source_names = {
+            src.source_name.strip().lower()
+            for daily in selected_dailies
+            for topic in daily.topics
+            for src in topic.sources
+            if src.source_name
+        }
+        weekly_source_names = {a.source_name.strip().lower() for a in balanced_weekly}
+        total_sources_consulted = len(daily_source_names | weekly_source_names)
+        total_articles_analyzed = (
+            sum(d.articles_analyzed for d in selected_dailies) + len(balanced_weekly)
+        )
+
+        draft_briefing, grounding_articles = self._synthesizer.synthesize_weekly(
+            edition_date=target_date,
+            week_start=week_start,
+            week_end=week_end,
+            daily_briefings=selected_dailies,
+            weekly_articles=balanced_weekly,
+            indicators=weekly_indicators,
+            total_sources_consulted=total_sources_consulted,
+            total_articles_analyzed=total_articles_analyzed,
+        )
+
+        edit_warnings: list[str] = []
+        if self._settings.enable_clarity_editor:
+            refined_briefing, edit_warnings = self._refiner.refine(draft_briefing)
+        else:
+            refined_briefing = draft_briefing
+
+        allowed_by_url: dict[str, list[RawArticle]] = {}
+        for article in grounding_articles:
+            if article.url:
+                allowed_by_url.setdefault(normalize_url(article.url), []).append(article)
+
+        corrected_topics = list(refined_briefing.topics)
+        any_corrected = False
+        correction_warnings: list[str] = []
+        for idx, topic in enumerate(corrected_topics):
+            matched_sources: list[RawArticle] = []
+            for citation in topic.sources:
+                if citation.url:
+                    matched_sources.extend(allowed_by_url.get(normalize_url(citation.url), []))
+            issues = collect_topic_critical_issues(
+                topic,
+                target_date,
+                matched_sources,
+                refined_briefing.indicators,
+            )
+            if not issues:
+                continue
+            candidate = self._synthesizer.correct_topic(
+                edition_date=target_date,
+                topic=topic,
+                source_articles=matched_sources,
+                issues=issues,
+                indicators=refined_briefing.indicators,
+            )
+            if candidate is None:
+                continue
+            new_issues = collect_topic_critical_issues(
+                candidate,
+                target_date,
+                matched_sources,
+                refined_briefing.indicators,
+            )
+            if len(new_issues) < len(issues):
+                corrected_topics[idx] = candidate
+                any_corrected = True
+            else:
+                msg = (
+                    f"Self-correction did not reduce issues for weekly topic '{topic.title}' "
+                    f"({len(issues)} -> {len(new_issues)}); keeping draft."
+                )
+                logger.warning(msg)
+                correction_warnings.append(msg)
+
+        _reaudited_prefixes = (
+            "Temporal contradiction:",
+            "Ungrounded number(s)",
+            "Non-Portuguese (English)",
+            "Boilerplate phrasing",
+        )
+        persistent_draft_warnings = [
+            w for w in draft_briefing.quality_warnings if not w.startswith(_reaudited_prefixes)
+        ]
+        summary_sync_needed = any_corrected or any(
+            "reverted to grounded draft" in w for w in edit_warnings
+        )
+        final_summary = (
+            [t.bluf or t.title for t in corrected_topics[:4]]
+            if summary_sync_needed and corrected_topics
+            else refined_briefing.executive_summary
+        )
+
+        briefing = audit_briefing(
+            refined_briefing.model_copy(
+                update={
+                    "topics": corrected_topics,
+                    "executive_summary": final_summary,
+                    "quality_warnings": [
+                        *persistent_draft_warnings,
+                        *edit_warnings,
+                        *correction_warnings,
+                    ],
+                    "source_stats": source_stats,
+                }
+            ),
+            grounding_articles,
+        )
+        return self._finalize_weekly(
+            target_date=target_date,
+            briefing=briefing,
+            raw_article_count=len(balanced_weekly),
+            enriched_count=enriched_count,
+        )
+
+    def _finalize_weekly(
+        self,
+        *,
+        target_date: date,
+        briefing: DailyBriefing,
+        raw_article_count: int,
+        enriched_count: int,
+    ) -> PipelineResult:
+        if briefing.edition_number is None:
+            edition_number = self._archiver.compute_weekly_edition_number(target_date)
+            briefing = briefing.model_copy(update={"edition_number": edition_number})
+
+        html_body = self._renderer.render_html(briefing)
+        markdown_body = self._renderer.render_markdown(briefing)
+        text_body = self._renderer.render_plain_text(briefing)
+        subject = self._renderer.build_subject(briefing)
+
+        markdown_path = self._archiver.save_weekly(target_date, markdown_body, briefing=briefing)
+        delivery = self._email_sender.send(
+            subject=subject,
+            html_body=html_body,
+            text_body=text_body,
+            to_address=self._settings.email_to,
+            from_address=self._settings.email_from,
+        )
+        return PipelineResult(
+            briefing=briefing,
+            markdown_path=markdown_path,
+            html_preview_path=delivery.preview_path,
+            metrics_path=None,
+            delivery=delivery,
+            raw_article_count=raw_article_count,
+            cluster_count=len(briefing.topics) + len(briefing.radar),
+            enriched_article_count=enriched_count,
+            discarded_article_count=0,
+            previously_covered_filtered=0,
+            used_map_reduce=False,
         )
 
     def _finalize(

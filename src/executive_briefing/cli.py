@@ -26,6 +26,7 @@ from executive_briefing.synthesis.engine import (
     DEFAULT_PROMPT_PATH,
     DEFAULT_RADAR_PROMPT_PATH,
     DEFAULT_TOPIC_PROMPT_PATH,
+    DEFAULT_WEEKLY_PROMPT_PATH,
 )
 from executive_briefing.synthesis.refiner import DEFAULT_CLARITY_PROMPT_PATH
 
@@ -138,6 +139,95 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Logging verbosity level.",
     )
 
+    weekly_parser = subparsers.add_parser(
+        "weekly",
+        help="Execute the Phase 2 weekly briefing pipeline (daily archive + slow-cycle sources).",
+    )
+    weekly_parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("config/sources.yaml"),
+        help="Path to the YAML sources configuration file.",
+    )
+    weekly_parser.add_argument(
+        "--reader-profile",
+        type=Path,
+        default=DEFAULT_READER_PROFILE_PATH,
+        help="Path to the YAML editorial reader profile file.",
+    )
+    weekly_parser.add_argument(
+        "--weekly-prompt",
+        type=Path,
+        default=DEFAULT_WEEKLY_PROMPT_PATH,
+        help="Path to the weekly synthesis prompt Markdown file.",
+    )
+    weekly_parser.add_argument(
+        "--archive-dir",
+        type=Path,
+        default=Path("archive"),
+        help="Directory containing archived daily editions and weekly output.",
+    )
+    weekly_parser.add_argument(
+        "--preview-path",
+        type=Path,
+        default=Path("archive/latest_weekly_preview.html"),
+        help="Output path for the weekly HTML preview when running with dry_run.",
+    )
+    weekly_parser.add_argument(
+        "--provider",
+        choices=["gemini", "openai", "anthropic", "mock"],
+        default=None,
+        help="Override LLM_PROVIDER from environment.",
+    )
+    weekly_parser.add_argument(
+        "--synthesis-model",
+        default=None,
+        help="Override LLM_SYNTHESIS_MODEL from environment.",
+    )
+    weekly_parser.add_argument(
+        "--editor-model",
+        default=None,
+        help="Override LLM_EDITOR_MODEL from environment.",
+    )
+    weekly_parser.add_argument(
+        "--no-enrich",
+        action="store_true",
+        help="Disable full-text article enrichment for weekly articles.",
+    )
+    weekly_parser.add_argument(
+        "--no-clarity-edit",
+        action="store_true",
+        help="Disable Stage 5 Clarity & Layman-Readability Editor.",
+    )
+    weekly_parser.add_argument(
+        "--email-provider",
+        choices=["resend", "smtp", "dry_run"],
+        default=None,
+        help="Override EMAIL_PROVIDER from environment.",
+    )
+    weekly_parser.add_argument(
+        "--date",
+        type=date.fromisoformat,
+        default=None,
+        help="Override weekly edition date (YYYY-MM-DD).",
+    )
+    weekly_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Force dry_run email delivery (writes HTML preview instead of sending email).",
+    )
+    weekly_parser.add_argument(
+        "--offline-demo",
+        action="store_true",
+        help="Run fully offline using sample articles/indicators and mock LLM by default.",
+    )
+    weekly_parser.add_argument(
+        "--log-level",
+        choices=["DEBUG", "INFO", "WARNING", "ERROR"],
+        default="INFO",
+        help="Logging verbosity level.",
+    )
+
     validate_parser = subparsers.add_parser(
         "validate-config",
         help="Validate sources.yaml, reader_profile.yaml, and all prompt files.",
@@ -223,6 +313,7 @@ def _handle_validate_config(args: argparse.Namespace) -> int:
         ("topic_worker", DEFAULT_TOPIC_PROMPT_PATH),
         ("radar_worker", DEFAULT_RADAR_PROMPT_PATH),
         ("topic_corrector", DEFAULT_CORRECTOR_PROMPT_PATH),
+        ("weekly_synthesis", DEFAULT_WEEKLY_PROMPT_PATH),
         ("clarity_editor", DEFAULT_CLARITY_PROMPT_PATH),
     )
     for label, prompt_path in required_prompts:
@@ -372,6 +463,74 @@ def _handle_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _handle_weekly(args: argparse.Namespace) -> int:
+    base_settings = Settings()
+    updates: dict[str, object] = {}
+
+    if args.offline_demo:
+        updates["llm_provider"] = args.provider or "mock"
+        updates["email_provider"] = args.email_provider or "dry_run"
+        updates["enable_article_enrichment"] = False
+    else:
+        if args.provider is not None:
+            updates["llm_provider"] = args.provider
+        if args.email_provider is not None:
+            updates["email_provider"] = args.email_provider
+
+    if args.synthesis_model is not None:
+        updates["llm_synthesis_model"] = args.synthesis_model
+    if args.editor_model is not None:
+        updates["llm_editor_model"] = args.editor_model
+    if args.no_enrich:
+        updates["enable_article_enrichment"] = False
+    if args.no_clarity_edit:
+        updates["enable_clarity_editor"] = False
+    if args.dry_run:
+        updates["email_provider"] = "dry_run"
+
+    settings = base_settings.model_copy(update=updates) if updates else base_settings
+    sources_config = load_sources_config(args.config)
+    reader_profile = load_reader_profile(args.reader_profile)
+
+    pipeline = BriefingPipeline(
+        settings=settings,
+        sources_config=sources_config,
+        reader_profile=reader_profile,
+        weekly_prompt_path=args.weekly_prompt,
+        archive_dir=args.archive_dir,
+        preview_path=args.preview_path,
+    )
+
+    demo_articles = build_demo_articles() if args.offline_demo else None
+    demo_indicators = build_demo_indicators() if args.offline_demo else None
+
+    result = pipeline.run_weekly(
+        edition_date=args.date,
+        daily_briefings=[] if args.offline_demo else None,
+        weekly_articles=demo_articles,
+        indicators=demo_indicators,
+    )
+
+    logger.info(
+        "Completed weekly edition %s | dailies=%d | topics=%d | radar=%d | agenda=%d | "
+        "enriched=%d | read=%d min | warnings=%d | archive=%s | delivery=%s (delivered=%s)",
+        result.briefing.edition_date.isoformat(),
+        result.briefing.daily_editions_synthesized,
+        len(result.briefing.topics),
+        len(result.briefing.radar),
+        len(result.briefing.next_week_agenda),
+        result.enriched_article_count,
+        result.briefing.estimated_read_minutes,
+        len(result.briefing.quality_warnings),
+        result.markdown_path,
+        result.delivery.provider,
+        result.delivery.delivered,
+    )
+    if result.html_preview_path is not None:
+        logger.info("Weekly HTML preview available at %s", result.html_preview_path)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entry point returning a POSIX exit code."""
     parser = _build_parser()
@@ -385,6 +544,8 @@ def main(argv: list[str] | None = None) -> int:
             return _handle_check_sources(args)
         if args.command == "run":
             return _handle_run(args)
+        if args.command == "weekly":
+            return _handle_weekly(args)
         raise ValueError(f"Unknown command: {args.command}")
     except (FileNotFoundError, ValidationError, SynthesisError, DeliveryError, ValueError) as exc:
         logger.error("Execution failed: %s", exc)

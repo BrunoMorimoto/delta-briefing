@@ -42,7 +42,12 @@ export default {
   async scheduled(controller, env, ctx) {
     const owner = env.GITHUB_OWNER;
     const repo = env.GITHUB_REPO;
-    const workflowFile = env.GITHUB_WORKFLOW_FILE;
+    const weeklyCron = env.WEEKLY_CRON || "55 10 * * SUN";
+    const isWeekly = controller.cron === weeklyCron;
+    const edition = isWeekly ? "weekly" : "daily";
+    const workflowFile = isWeekly
+      ? env.GITHUB_WEEKLY_WORKFLOW_FILE || "weekly_briefing.yml"
+      : env.GITHUB_WORKFLOW_FILE || "daily_briefing.yml";
     const ref = env.GITHUB_REF || "main";
     const token = env.GITHUB_DISPATCH_TOKEN;
 
@@ -51,6 +56,7 @@ export default {
         JSON.stringify({
           event: "missing_secret",
           secret: "GITHUB_DISPATCH_TOKEN",
+          edition,
           cron: controller.cron,
         }),
       );
@@ -81,6 +87,7 @@ export default {
             event: "workflow_dispatch_failed",
             status: response.status,
             repo: `${owner}/${repo}`,
+            edition,
             workflow: workflowFile,
             cron: controller.cron,
             detail,
@@ -96,6 +103,7 @@ export default {
           event: "workflow_dispatched",
           status: response.status,
           repo: `${owner}/${repo}`,
+          edition,
           workflow: workflowFile,
           ref,
           cron: controller.cron,

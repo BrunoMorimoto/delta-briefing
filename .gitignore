@@ -22,6 +22,7 @@ htmlcov/
 
 # Generated local previews
 archive/latest_preview.html
+archive/latest_weekly_preview.html
 
 # IDE / OS
 .vscode/

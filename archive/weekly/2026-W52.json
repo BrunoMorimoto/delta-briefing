@@ -4,12 +4,12 @@
   "edition_date": "2026-12-27",
   "week_start": "2026-12-21",
   "week_end": "2026-12-27",
-  "headline": "EUA e China prorrogam trégua tarifária até julho de 2027 enquanto Brasil fixa salário mínimo em R$ 1.743 e revisa PIB",
+  "headline": "EUA e China estendem trégua comercial sob tensão em chips, enquanto BC corta projeção do PIB brasileiro para 0,7% em 2027",
   "executive_summary": [
-    "EUA e China estenderam a trégua tarifária até 10 de julho de 2027, mas o avanço de restrições a semicondutores e ameaças de retaliação em terras-raras mantêm a pressão global.",
-    "O governo brasileiro fixou o salário mínimo em R$ 1.743 para 2027 e consolidou as regras do Propag para dívidas estaduais, enquanto o Banco Central revisou o PIB de 2027 para 0,7%.",
-    "O cenário corporativo internacional destaca a proposta de £ 30 bilhões pela Imperial Brands e recordes de recompras de ações em Wall Street impulsionadas pelo setor de hardware.",
-    "O Distrito Federal avançou na criação de estatal temporária para isolar R$ 24 bilhões em ativos e obrigações do BRB vinculados ao Banco Master."
+    "Washington e Pequim renovaram a trégua tarifária até 10 de julho de 2027, mas o iminente veto dos EUA à exportação de chips de IA ameaça retaliar a cadeia global de terras-raras.",
+    "O Banco Central reduziu a estimativa de crescimento do PIB brasileiro em 2027 de 1,4% para 0,7% e elevou a inflação a 5,1%, comprimindo margens corporativas em meio a juros altos.",
+    "O Distrito Federal aprovou a criação de uma estatal para isolar R$ 24 bilhões em ativos estressados do BRB, enquanto o Santander Espanha formalizou proposta de permuta de ações do Santander Brasil.",
+    "A Nvidia migrou diretamente para o desenvolvimento de modelos de IA de fronteira, alinhando-se ao recorde de US$ 1,2 trilhão em recompras de ações em Wall Street."
   ],
   "indicators": [
     {
@@ -117,31 +117,32 @@
       "pillar": "politics_regulation",
       "region": "GLOBAL",
       "status": "new",
-      "relevance_score": 9.2,
-      "title": "EUA e China prorrogam trégua comercial até julho de 2027 sob sombra de veto a chips",
-      "bluf": "Estados Unidos e China estenderam sua trégua tarifária por seis meses, até 10 de julho de 2027, enquanto Donald Trump avalia sancionar projeto que restringe semicondutores.",
+      "relevance_score": 9.4,
+      "title": "Trégua tarifária sino-americana é prorrogada, mas veto a chips de IA eleva risco de guerra comercial",
+      "bluf": "EUA e China estenderam a trégua tarifária por seis meses, até 10 de julho de 2027, mas a sanção confirmada por Donald Trump a um projeto de lei contra chips de IA ameaça suspender o fornecimento chinês de terras-raras.",
       "facts": [
-        "O Secretário do Tesouro dos EUA, Scott Bessent, e o Representante de Comércio, Jamieson Greer, anunciaram a prorrogação da trégua tarifária até 10 de julho de 2027.",
-        "O Congresso dos EUA aprovou em 21 de dezembro de 2026 um pacote legislativo para restringir a exportação de chips avançados e equipamentos para empresas chinesas.",
-        "Donald Trump declarou em 24 de dezembro de 2026 que sancionará o texto para proteger os componentes de ponta norte-americanos, apesar de alertar sobre riscos de guerra comercial.",
-        "O porta-voz da diplomacia chinesa, Guo Jiakun, declarou em 24 de dezembro de 2026 que Pequim responderá com contramedidas firmes, incluindo a proibição da exportação de terras-raras."
+        "O Secretário do Tesouro dos EUA, Scott Bessent, e o Representante de Comércio, Jamieson Greer, anunciaram a prorrogação da trégua tarifária até 10 de julho de 2027, que expiraria em 10 de janeiro.",
+        "O Congresso dos EUA aprovou em 21 de dezembro de 2026 um pacote legislativo para vetar a exportação de chips avançados de IA e equipamentos de fabricação de semicondutores para empresas chinesas.",
+        "O presidente Donald Trump confirmou em 24 de dezembro de 2026 que sancionará a legislação após depoimentos no Congresso sobre suspeitas de contrabando de chips da arquitetura Blackwell.",
+        "O porta-voz da diplomacia chinesa, Guo Jiakun, declarou em 24 de dezembro que Pequim adotará contramedidas firmes, incluindo a proibição da exportação de terras-raras (elementos químicos essenciais para a indústria tecnológica, dos quais a China refina 90% da oferta global).",
+        "Estudo do Federal Reserve de Nova York publicado nesta semana indicou que importadores e consumidores dos EUA absorveram cerca de 90% dos custos das tarifas implementadas em 2025 e 2026, com repasse direto aos preços finais."
       ],
-      "why_it_matters": "A regulamentação de semicondutores e o controle de insumos críticos redesenham o comércio global e elevam os custos logísticos e operacionais para corporações tecnológicas nos próximos 30 a 90 dias.",
+      "why_it_matters": "A prorrogação da trégua tarifária evita um choque inflacionário imediato, mas o veto a chips de IA abre uma frente de retaliação em matérias-primas críticas nos próximos 30 a 90 dias. A eventual restrição às terras-raras ameaça interromper cadeias globais de suprimentos de hardware, veículos elétricos e equipamentos de defesa, elevando custos de produção das empresas de tecnologia.",
       "perspectives": [
         {
-          "viewpoint": "Defesa tecnológica nacional",
-          "argument": "A restrição ao envio de chips avançados protege a propriedade intelectual e a hegemonia estratégica dos EUA na fronteira da inteligência artificial."
+          "viewpoint": "Governo dos EUA e Congresso",
+          "argument": "Sustentam que a contenção da transferência de semicondutores avançados é vital para a segurança nacional e para evitar que a China alcance paridade militar e tecnológica em inteligência artificial."
         },
         {
-          "viewpoint": "Risco de desabastecimento industrial",
-          "argument": "O cerco tecnológico e a possível retenção de terras-raras pela China agravam o déficit de componentes e encarecem a cadeia de suprimentos global."
+          "viewpoint": "Diplomacia e Indústria da China",
+          "argument": "Acusam Washington de desestabilizar os mercados globais e defendem o uso do monopólio no refino de terras-raras como contramedida legítima de defesa comercial."
         }
       ],
       "executive_implications": [
-        "Necessidade de revisão imediata de estoques preventivos de componentes eletrônicos e semicondutores por multinacionais.",
-        "Elevação da volatilidade cambial e de ativos de risco diante de escaladas retóricas entre Washington e Pequim."
+        "Reavaliação de estoques estratégicos de insumos eletrônicos e mapeamento de fornecedores alternativos de terras-raras para evitar paralisações operacionais.",
+        "Necessidade de precificar volatilidade adicional nos custos de hardware e componentes de infraestrutura de dados para os orçamentos de TI de 2027."
       ],
-      "what_to_watch": "A sanção formal do projeto de lei de semicondutores por Donald Trump e a publicação de contramedidas comerciais pelo governo chinês.",
+      "what_to_watch": "A assinatura e promulgação formal da lei de controle de chips por Donald Trump e a publicação dos decretos de retaliação comercial pelo Ministério do Comércio da China.",
       "sources": [
         {
           "source_name": "BBC Business",
@@ -150,18 +151,18 @@
         },
         {
           "source_name": "Poder360",
-          "title": "China fala em resposta firme se lei dos EUA sobre chips entrar em vigor",
-          "url": "https://www.poder360.com.br/poder-china/china-fala-em-resposta-firme-se-lei-dos-eua-sobre-chips-entrar-em-vigor/"
-        },
-        {
-          "source_name": "CNBC World",
-          "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
-          "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+          "title": "Trump diz que sancionará projeto que restringe exportação de chips",
+          "url": "https://www.poder360.com.br/poder-internacional/trump-diz-que-sancionara-projeto-que-restringe-exportacao-de-chips/"
         },
         {
           "source_name": "Ars Technica",
           "title": "Chip crunch expected to worsen in 2027 as Trump warns of “large-scale trade war”",
           "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
+        },
+        {
+          "source_name": "NY Fed Liberty Street Economics",
+          "title": "Who Pays, Who Gains: Our Top Five Posts of 2026",
+          "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/who-pays-who-gains-our-top-five-posts-of-2026/"
         }
       ],
       "confidence_note": null,
@@ -171,51 +172,47 @@
       "pillar": "macro_markets",
       "region": "BR",
       "status": "new",
-      "relevance_score": 8.8,
-      "title": "Salário mínimo em R$ 1.743 para 2027 e revisão do PIB desafiam margens corporativas e contas públicas",
-      "bluf": "O governo federal fixou o salário mínimo em R$ 1.743 para 2027, enquanto o Banco Central reduziu a projeção do PIB para 0,7%, elevando a pressão sobre custos operacionais e margens empresariais.",
+      "relevance_score": 9.1,
+      "title": "Corte do PIB para 0,7% em 2027 e alta do salário mínimo comprimem margens operacionais corporativas no Brasil",
+      "bluf": "O Banco Central reduziu a projeção de crescimento do PIB de 2027 para 0,7% em ambiente de crédito caro, enquanto o reajuste do salário mínimo para R$ 1.743 amplia o gasto previdenciário e pressiona o quadro fiscal.",
       "facts": [
-        "O salário mínimo passará para R$ 1.743 em 1º de janeiro de 2027, alta de 7,53%, combinando INPC de 4,89% e ganho real de 2,5% do PIB de 2025, injetando R$ 97,9 bilhões na economia.",
-        "O Ministério da Fazenda consolidou as regras do Propag (programa de refinanciamento de dívidas estaduais) para abatimento de saldos devedores de estados.",
-        "O Banco Central reduziu a estimativa de expansão do PIB em 2027 de 1,4% para 0,7% e elevou a projeção de inflação para 5,1%.",
-        "Pesquisa do Bank of America indicou que 93% dos gestores latino-americanos preveem revisões para baixo no lucro de empresas expostas ao mercado interno."
+        "O Banco Central cortou a estimativa de expansão do PIB brasileiro em 2027 de 1,4% para 0,7% e elevou a projeção de inflação para 5,1%.",
+        "Pesquisa do Bank of America revelou que 93% dos gestores de fundos da América Latina preveem revisões para baixo no lucro de empresas voltadas ao mercado interno brasileiro.",
+        "O governo oficializou o salário mínimo de R$ 1.743 para 2027 (alta de 7,53%), injetando R$ 97,9 bilhões na economia e pressionando as contas públicas via reajuste de pisos previdenciários e do BPC (Benefício de Prestação Continuada, auxílio assistencial a idosos e pessoas com deficiência de baixa renda).",
+        "O Ministério da Fazenda consolidou por portaria as regras do Propag (Programa de Pleno Pagamento das Dívidas dos Estados, plano de refinanciamento de débitos estaduais), exigindo limitação de despesas primárias estaduais corrigidas pelo IPCA.",
+        "Em pronunciamento de Natal, o presidente Luiz Inácio Lula da Silva anunciou propostas de tarifa zero no transporte aos fins de semana e o Pé-de-Meia Universitário para 2027, sem detalhar fontes de compensação fiscal."
       ],
-      "why_it_matters": "A combinação de juros elevados, crédito restrito e menor ritmo de atividade econômica comprime a capacidade de repasse de preços e exige rigor na gestão de capital de giro das companhias.",
+      "why_it_matters": "A combinação de taxa Selic mantida em 13,75% a.a., elevação do spread bancário (diferença entre o custo de captação das instituições e a taxa cobrada dos clientes) e baixo crescimento econômico limita a capacidade das empresas de repassar custos trabalhistas e operacionais ao consumidor final, antecipando uma onda de compressão de margens e restrição na concessão de crédito corporativo nos primeiros 90 dias de 2027.",
       "perspectives": [
         {
-          "viewpoint": "Estímulo ao consumo de massa",
-          "argument": "O reajuste real do salário mínimo sustenta a base da pirâmide de consumo e mitiga o impacto da desaceleração sobre o varejo essencial."
+          "viewpoint": "Gestores de Mercado e Analistas",
+          "argument": "Alertam para a perda de tração da atividade econômica e o aumento do risco fiscal, recomendando postura defensiva e desalavancagem das companhias com alta exposição à demanda doméstica."
         },
         {
-          "viewpoint": "Aperto nas margens corporativas",
-          "argument": "A desaceleração do PIB para 0,7% aliada a encargos trabalhistas maiores e custos financeiros elevados pressiona a rentabilidade de empresas de capital aberto."
+          "viewpoint": "Governo Federal",
+          "argument": "Sustenta que a ampliação da renda mínima e as medidas assistenciais sustentam o consumo das famílias da base da pirâmide, mitigando o desaceleramento da atividade."
         }
       ],
       "executive_implications": [
-        "Revisão de orçamentos e metas de despesa para o exercício de 2027 considerando inflação de 5,1% e crédito caro.",
-        "Monitoramento do endividamento de clientes corporativos e de varejo diante da rigidez da taxa Selic em 13,75% ao ano."
+        "Revisão descendente nas premissas de receita das empresas expostas ao consumo varejista local e reforço de liquidez para fazer frente ao custo de capital elevado.",
+        "Monitoramento da exposição ao crédito de entes subnacionais participantes do Propag para avaliar o cumprimento do teto estadual de gastos."
       ],
-      "what_to_watch": "A publicação de relatórios do Tesouro sobre a adesão inicial dos estados ao Propag e as próximas atas do Copom.",
+      "what_to_watch": "Divulgação das atas do Comitê de Política Monetária (Copom) e relatórios do Tesouro Nacional detalhando a adesão inicial dos estados ao Propag no início de 2027.",
       "sources": [
+        {
+          "source_name": "InfoMoney",
+          "title": "Empresas entram em 2027 com menos demanda, crédito caro e pressão sobre custos",
+          "url": "https://www.infomoney.com.br/business/empresas-entram-em-2027-com-menos-demanda-credito-caro-e-pressao-sobre-custos/"
+        },
         {
           "source_name": "Valor Investe",
           "title": "Salário mínimo sobe para R$ 1.743 em 2027; veja os impactos no bolso",
           "url": "https://valorinveste.globo.com/mercados/brasil-e-politica/noticia/2026/12/24/salario-minimo-sobe-para-r-1743-em-2027-veja-os-impactos-no-bolso.ghtml"
         },
         {
-          "source_name": "InfoMoney",
-          "title": "Fazenda consolida regras e detalha normas para Estados abaterem dívidas com União",
-          "url": "https://www.infomoney.com.br/economia/fazenda-consolida-regras-e-detalha-normas-para-estados-abaterem-dividas-com-uniao/"
-        },
-        {
-          "source_name": "Agência Brasil Economia",
-          "title": "Decreto que fixa salário mínimo em R$ 1.743 é publicado",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/decreto-que-fixa-salario-minimo-em-r-1743-e-publicado"
-        },
-        {
-          "source_name": "InfoMoney",
-          "title": "Empresas entram em 2027 com menos demanda, crédito caro e pressão sobre custos",
-          "url": "https://www.infomoney.com.br/business/empresas-entram-em-2027-com-menos-demanda-credito-caro-e-pressao-sobre-custos/"
+          "source_name": "Poder360",
+          "title": "Lula usa fala de Natal para reafirmar promessa de mais gastos sociais",
+          "url": "https://www.poder360.com.br/poder-governo/no-natal-lula-celebra-fim-da-6-x-1-das-bets-e-promete-tarifa-zero-em-2027/"
         }
       ],
       "confidence_note": null,
@@ -225,31 +222,31 @@
       "pillar": "politics_regulation",
       "region": "BR",
       "status": "new",
-      "relevance_score": 8.5,
-      "title": "Distrito Federal articula estatal temporária para isolar R$ 24 bilhões em ativos e obrigações do BRB",
-      "bluf": "O Governo do Distrito Federal avançou na criação de uma empresa pública para segregar R$ 24 bilhões em passivos e ativos estressados do BRB vinculados ao Banco Master.",
+      "relevance_score": 8.9,
+      "title": "Setor financeiro acelera reorganização acionária e isolamento de R$ 24 bilhões em ativos estressados",
+      "bluf": "O Governo do Distrito Federal estrutura uma estatal temporária para segregar R$ 24 bilhões em passivos e ativos estressados do BRB ligados ao Banco Master, enquanto o Santander Espanha formaliza oferta de permuta por BDRs da matriz.",
       "facts": [
-        "A Câmara Legislativa do Distrito Federal aprovou em primeiro turno, por 17 votos a 7 em 23 de dezembro de 2026, o projeto de criação da estatal.",
-        "A governadora Celina Leão confirmou em 24 de dezembro que a estrutura será formalizada por decreto até o final de dezembro de 2026.",
-        "A operação transfere cerca de R$ 24 bilhões em depósitos judiciais e precatórios (títulos de dívidas do poder público reconhecidas pela Justiça) para a nova entidade, prevendo linha de crédito de até R$ 3 bilhões.",
-        "O presidente do BRB, Nelson Souza, informou que as demonstrações financeiras de 2025, atrasadas para cumprimento de exigências de provisionamento (reserva contábil obrigatória para cobrir potenciais perdas) do BC, serão divulgadas até janeiro de 2027."
+        "A Câmara Legislativa do Distrito Federal aprovou em primeiro turno (17 a 7) o projeto que autoriza a criação de uma empresa pública para gerir R$ 24 bilhões em depósitos judiciais e precatórios (títulos de dívidas do poder público reconhecidas pela Justiça) estressados do BRB.",
+        "A operação busca isolar R$ 2,5 bilhões em carteiras de crédito fraudulentas originadas no Banco Master, prevendo um Fundo de Reserva Extraordinário e linha de crédito de até R$ 3 bilhões.",
+        "O BRB adiou a publicação de suas demonstrações financeiras de 2025 para janeiro de 2027 a fim de cumprir exigências adicionais de provisionamento (reserva contábil obrigatória para cobrir potenciais perdas) impostas pelo Banco Central.",
+        "O Banco Santander Espanha publicou edital para a permuta voluntária de ações dos minoritários do Santander Brasil por BDRs (certificados de depósitos de ações estrangeiras) da matriz, com prêmio estimado de 20,8% sobre o valor das units (certificados de depósito de ações que agrupam papéis ordinários e preferenciais) de julho de 2026 e leilão marcado na B3 para 28 de janeiro de 2027."
       ],
-      "why_it_matters": "A limpeza do balanço do BRB por meio de engenharia societária estatal visa mitigar riscos sistêmicos locais e destravar exigências regulatórias cruciais junto ao Banco Central.",
+      "why_it_matters": "As duas operações ilustram estratégias opostas de gestão de risco bancário no Brasil: de um lado, a intervenção estatal direta para conter o alastramento de rombos contábeis em bancos públicos regionais; de outro, a reorganização de grandes conglomerados privados para simplificar estruturas acionárias e otimizar alocação de capital frente à volatilidade do mercado local.",
       "perspectives": [
         {
-          "viewpoint": "Estabilização prudencial",
-          "argument": "A remoção de ativos problemáticos restaura a solvência técnica e a conformidade regulatória da instituição financeira distrital."
+          "viewpoint": "Governo do DF e Diretoria do BRB",
+          "argument": "Afirmam que a criação da estatal isola o risco sistêmico do banco público e permite a recomposição dos índices de adequação de capital exigidos pelo Banco Central."
         },
         {
-          "viewpoint": "Risco contingente para o Tesouro local",
-          "argument": "A assunção de obrigações de grande vulto por veículo estatal temporário impõe ônus potencial de longo prazo ao orçamento público do Distrito Federal."
+          "viewpoint": "Controladores do Santander Espanha",
+          "argument": "Buscam oferecer liquidez global aos minoritários locais e unificar a base acionária da matriz sem a necessidade de fechamento compulsório de capital do Santander Brasil."
         }
       ],
       "executive_implications": [
-        "Acompanhamento rigoroso da publicação do balanço auditado de 2025 do BRB e da composição dos ativos transferidos.",
-        "Avaliação de contrapartes regionais expostas a operações estruturadas com entes públicos distritais."
+        "Avaliação do nível de exposição de tesourarias corporativas a papéis de bancos médios e estaduais sujeitos a estresse de provisionamento.",
+        "Análise por investidores institucionais da conveniência de aderir ao leilão de permuta de BDRs do Santander para trocar risco soberano brasileiro por ativos negociados em moeda forte."
       ],
-      "what_to_watch": "A votação em segundo turno na Câmara Legislativa do DF, a edição do decreto da estatal e a publicação do balanço do BRB em janeiro de 2027.",
+      "what_to_watch": "Votação em segundo turno na CLDF e edição do decreto da estatal do DF até 31 de dezembro de 2026, além do balanço auditado do BRB e leilão da permuta do Santander na B3 em 28 de janeiro de 2027.",
       "sources": [
         {
           "source_name": "Agência Brasil Política",
@@ -258,18 +255,62 @@
         },
         {
           "source_name": "InfoMoney",
-          "title": "Celina Leão: empresa para socorrer BRB será criada por decreto até fim de dezembro",
-          "url": "https://www.infomoney.com.br/mercados/celina-leao-empresa-para-socorrer-brb-sera-criada-por-decreto-ate-fim-de-dezembro/"
-        },
-        {
-          "source_name": "InfoMoney",
           "title": "Presidente do BRB diz que balanço atrasado de 2025 será divulgado até fim de janeiro",
           "url": "https://www.infomoney.com.br/mercados/presidente-do-brb-diz-que-balanco-atrasado-de-2025-sera-divulgado-ate-fim-de-janeiro/"
         },
         {
-          "source_name": "Poder360",
-          "title": "Celina diz ter pedido a Mendonça audiência sobre ativos do BRB",
-          "url": "https://www.poder360.com.br/poder-economia/celina-diz-ter-pedido-a-mendonca-audiencia-sobre-ativos-do-brb/"
+          "source_name": "Valor Investe",
+          "title": "Tem papéis do Santander (SANB11)? Entenda a oferta de troca de papéis",
+          "url": "https://valorinveste.globo.com/mercados/renda-variavel/empresas/noticia/2026/12/24/tem-papeis-do-santander-sanb11-entenda-a-oferta-de-troca-de-papeis.ghtml"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": false
+    },
+    {
+      "pillar": "tech_ai",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.7,
+      "title": "Big techs migram para desenvolvimento de modelos próprios e impulsionam recompras recordes em Wall Street",
+      "bluf": "A Nvidia anunciou a entrada direta no desenvolvimento de modelos de IA de fronteira, enquanto as recompras de ações em Wall Street atingiram o recorde de US$ 1,2 trilhão puxadas pelos setores de hardware e semicondutores.",
+      "facts": [
+        "O CEO da Nvidia, Jensen Huang, confirmou que a empresa passará a desenvolver modelos de IA de fronteira em cinco verticais: Nemotron (linguagem), Cosmos (IA física), Groot (robótica), Alpamayo (autonomia) e BioNeMo (biologia).",
+        "A empresa lançou em 17 de dezembro o modelo open-weight (código de pesos abertos) Mistral 5 Flash, treinado com 422 bilhões de parâmetros na base Nemotron-4.",
+        "As recompras de ações em Wall Street atingiram a marca histórica de US$ 1,2 trilhão, impulsionadas pela forte geração de caixa de fabricantes de chips e fornecedores de infraestrutura tecnológica.",
+        "A Palo Alto Networks anunciou a aquisição da startup israelense Terra Security por US$ 550 milhões para automatizar testes de intrusão cibernética usando agentes autônomos de IA."
+      ],
+      "why_it_matters": "A transição de fabricantes de chips para a camada de modelos de software e agentes autônomos altera a dinâmica da indústria de tecnologia nos próximos 90 dias. A consolidação vertical concentra o valor agregado na infraestrutura, ao mesmo tempo em que a proliferação de sistemas autônomos força o mercado de cibersegurança a adotar defesa orientada por IA.",
+      "perspectives": [
+        {
+          "viewpoint": "Liderança da Nvidia e Fornecedores de Hardware",
+          "argument": "Defendem que a oferta de modelos de peso aberto integrados diretamente às GPUs acelera a adoção corporativa e expande o mercado desempenhado pela infraestrutura própria."
+        },
+        {
+          "viewpoint": "Desenvolvedores de Software e Startups de Segurança",
+          "argument": "Alertam que a entrada dos gigantes de chips na camada de modelos de fronteira aumenta a dependência de ecossistemas proprietários e acelera ameaças automatizadas em redes de TI."
+        }
+      ],
+      "executive_implications": [
+        "Revisão da arquitetura corporativa de IA para integrar modelos abertos diretamente na infraestrutura local ou de nuvem privada, reduzindo custos de inferência.",
+        "Atualização das diretrizes de segurança da informação frente a ferramentas de intrusão autônoma de nova geração baseadas em agentes de IA."
+      ],
+      "what_to_watch": "Adoção corporativa das versões de modelos Flash e Nano do ecossistema Mistral/Nvidia e a aprovação regulatória da compra da Terra Security no primeiro trimestre de 2027.",
+      "sources": [
+        {
+          "source_name": "Hacker News Best",
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        },
+        {
+          "source_name": "Financial Times",
+          "title": "Wall Street buybacks hit record $1.2tn despite AI spending boom",
+          "url": "https://www.ft.com/content/3a95a04c-bdda-468f-ac54-5a979b1890d5"
+        },
+        {
+          "source_name": "TechCrunch",
+          "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+          "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
         }
       ],
       "confidence_note": null,
@@ -279,63 +320,69 @@
   "radar": [
     {
       "pillar": "macro_markets",
-      "title": "Análise setorial de stablecoins sob múltiplos regimes regulatórios",
-      "summary": "Estudo do BIS detalha como o enquadramento regulatório de stablecoins (criptomoedas com valor atrelado a um ativo de referência) determina qual balanço absorve a emissão de tokens atrelados ao dólar.",
+      "title": "Mecanismo macroeconômico de regulamentação de stablecoins",
+      "summary": "Estudo do BIS (Banco de Compensações Internacionais) detalha que o modelo de regulação de stablecoins (moedas digitais pareadas em moedas correntes) determina qual balanço absorve os depósitos e dívidas governamentais associados.",
       "source_name": "BIS Financial Stability Institute",
       "url": "https://www.bis.org/publications/paper-179-stablecoin-101-a-sectoral-analysis-across-regulatory-regimes"
     },
     {
-      "pillar": "macro_markets",
-      "title": "Custo de tarifas alfandegárias recai sobre importadores norte-americanos",
-      "summary": "Análise do NY Fed aponta que importadores e consumidores dos EUA arcaram com cerca de 90% do custo das tarifas aplicadas em 2025-2026.",
-      "source_name": "NY Fed Liberty Street Economics",
-      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/who-pays-who-gains-our-top-five-posts-of-2026/"
-    },
-    {
       "pillar": "politics_regulation",
-      "title": "Transformação da geopolítica energética após choque de 2026",
-      "summary": "Artigo do Foreign Policy examina como o conflito no Oriente Médio e o fechamento do Estreito de Hormuz consolidaram a transição energética como pauta de segurança nacional.",
+      "title": "Transição energética como estratégia de segurança no Sul Global",
+      "summary": "Análise da Foreign Policy demonstra como choques de energia gerados pelo conflito no Oriente Médio levaram governos em desenvolvimento a tratar a descarbonização como proteção de segurança nacional.",
       "source_name": "Foreign Policy",
       "url": "https://foreignpolicy.com/2026/12/25/us-iran-war-energy-oil-hormuz-top-reads/"
     },
     {
+      "pillar": "politics_regulation",
+      "title": "Alerta sobre uso militar e cibernético de IA",
+      "summary": "A nova diretora do MI6 (serviço de inteligência secreta britânico), Blaise Metreweli, alertou para os riscos catastróficos do uso de inteligência artificial militarizada e operações híbridas por adversários estatais.",
+      "source_name": "Foreign Policy",
+      "url": "https://foreignpolicy.com/2026/12/25/profiles-best-metreweli-ghalibaf-mcgurk-aoc-sarah-rogers/"
+    },
+    {
       "pillar": "tech_ai",
-      "title": "Nvidia expande atuação para desenvolvimento de modelos de inteligência artificial de fronteira",
-      "summary": "A companhia anunciou incursão direta em modelos proprietários em cinco verticais, combinando arquitetura aberta e parcerias industriais.",
-      "source_name": "Hacker News Best",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+      "title": "Avanço de agentes autônomos no desenvolvimento de sistemas",
+      "summary": "Demonstrações práticas com os modelos Claude Opus 5.6 e GPT-6.3 Astra evidenciam a capacidade de agentes de IA executarem tarefas complexas de codificação e renderização multimodal sem supervisão contínua.",
+      "source_name": "One Useful Thing",
+      "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"
     }
   ],
   "next_week_agenda": [
     {
-      "window": "Até 31 de dezembro de 2026",
-      "event": "Publicação do decreto de criação da estatal do Distrito Federal para isolar ativos e passivos do BRB",
-      "why_it_matters": "Define a estrutura jurídica e o montante de ativos segregados para recomposição do balanço do banco distrital.",
+      "window": "Até 31/12/2026",
+      "event": "Publicação do decreto de criação da estatal de ativos do BRB",
+      "why_it_matters": "O Governo do Distrito Federal deve oficializar a criação da nova empresa pública para gerir R$ 24 bilhões em ativos e depósitos estressados do banco.",
       "pillar": "politics_regulation"
     },
     {
-      "window": "Até 15 de janeiro de 2027",
-      "event": "Prazo para decisão do conselho e acionistas da Imperial Brands sobre proposta de aquisição de £ 30 bilhões",
-      "why_it_matters": "Sinaliza consolidação no setor de tabaco e o fechamento de capital com saída do FTSE 100.",
+      "window": "Até 15/01/2027",
+      "event": "Posicionamento do conselho da Imperial Brands sobre oferta de £ 30 bi",
+      "why_it_matters": "Prazo limite para o conselho da fabricante britânica responder à proposta de aquisição feita pelo consórcio entre Altria e Japan Tobacco.",
       "pillar": "business_management"
     },
     {
-      "window": "28 de janeiro de 2027",
-      "event": "Leilão de permuta de ações do Santander Brasil por BDRs da matriz espanhola na B3",
-      "why_it_matters": "Consolida a reorganização societária dos minoritários remanescentes na instituição financeira.",
+      "window": "Até 31/01/2027",
+      "event": "Divulgação do balanço auditado de 2025 do BRB",
+      "why_it_matters": "A publicação trará o detalhamento das provisões contábeis adicionais exigidas pelo Banco Central em virtude da exposição ao Banco Master.",
       "pillar": "macro_markets"
     },
     {
-      "window": "Janeiro de 2027",
-      "event": "Divulgação das demonstrações financeiras auditadas de 2025 do BRB",
-      "why_it_matters": "Esclarece o patamar de provisionamentos e a real situação patrimonial exigida pelo Banco Central.",
+      "window": "28/01/2027",
+      "event": "Leilão de permuta de ações do Santander Brasil por BDRs na B3",
+      "why_it_matters": "Operação permitirá aos minoritários do banco trocar papéis SANB3/SANB4 por BDRs da matriz espanhola com prêmio de 20,8%.",
+      "pillar": "macro_markets"
+    },
+    {
+      "window": "Até 10/07/2027",
+      "event": "Vigência da nova prorrogação da trégua comercial EUA-China",
+      "why_it_matters": "Janela negociada pelos departamentos de comércio norte-americano e chinês antes de novas rodadas de tarifas recíprocas.",
       "pillar": "politics_regulation"
     }
   ],
   "daily_editions_synthesized": 2,
   "sources_consulted": 16,
   "articles_analyzed": 232,
-  "estimated_read_minutes": 7,
+  "estimated_read_minutes": 11,
   "quality_warnings": [],
   "source_stats": [
     {

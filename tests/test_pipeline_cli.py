@@ -85,11 +85,13 @@ def test_cli_validate_config_and_errors(tmp_path: Path) -> None:
     assert cli.main(["validate-config", "--config", str(tmp_path / "missing.yaml")]) == 1
 
 
-def test_monday_lookback_and_check_sources_empty_config(tmp_path: Path) -> None:
-    # 2026-12-21 is Monday; 2026-12-22 is Tuesday.
-    assert resolve_effective_lookback_hours(24, date(2026, 12, 21)) == 72
-    assert resolve_effective_lookback_hours(24, date(2026, 12, 22)) == 24
-    assert resolve_effective_lookback_hours(96, date(2026, 12, 21)) == 96
+def test_daily_lookback_and_check_sources_empty_config(tmp_path: Path) -> None:
+    # Uniform rolling lookback across weekdays and weekends (7-day cadence).
+    assert resolve_effective_lookback_hours(24, date(2026, 12, 21)) == 24  # Monday
+    assert resolve_effective_lookback_hours(24, date(2026, 12, 22)) == 24  # Tuesday
+    assert resolve_effective_lookback_hours(24, date(2026, 12, 26)) == 24  # Saturday
+    assert resolve_effective_lookback_hours(24, date(2026, 12, 27)) == 24  # Sunday
+    assert resolve_effective_lookback_hours(48, date(2026, 12, 21)) == 48  # Explicit override
 
     empty_cfg = tmp_path / "empty_sources.yaml"
     empty_cfg.write_text("sources: []\nmarket_indicators: []\n", encoding="utf-8")

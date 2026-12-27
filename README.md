@@ -12,7 +12,7 @@ Sistema diário de inteligência editorial (Brasil & Global) com arquitetura **V
 
 ```mermaid
 flowchart LR
-    cron["Cloudflare Cron (05:55 BRT, seg-sex)"] --> gha["GitHub Actions (workflow_dispatch)"]
+    cron["Cloudflare Cron (05:55 BRT, diário)"] --> gha["GitHub Actions (workflow_dispatch)"]
     gha --> collect["1. Coleta Paralela (25 RSS + BCB/FRED/Yahoo)"]
     collect --> triage["2. Triagem Map-Reduce (PT+EN, Tiers 1-3, 7d)"]
     triage --> enrich["3. Enriquecimento (full_text seletivo)"]
@@ -31,7 +31,7 @@ flowchart LR
      - **Tier 3 (`0.72–0.80`):** tecnologia e fronteira (MIT Technology Review, Wired AI, Ars Technica, TechCrunch, Hacker News Best).
    - Extração direta de `<content:encoded>` quando disponível e telemetria cumulativa por dia em `archive/source_metrics.json`.
    - **9 indicadores ao vivo** via **BCB SGS** (janela limitada até a data da edição e proteção anti-`304`), **FRED** e **Yahoo Finance**, organizados em **Pulso diário** (6 indicadores) e **Âncora macro** (3 indicadores), com `delta_polarity` (`up_good` / `up_stress` / `neutral`).
-   - Janela automática expandida para **72h às segundas-feiras** (cobrindo sexta à noite e fim de semana).
+   - Janela móvel uniforme de **24h** todos os dias (segunda a domingo), combinada com memória anti-repetição de 7 dias.
 2. **Triagem Semântica Map-Reduce ([config/reader_profile.yaml](config/reader_profile.yaml)):**
    - **Map (paralelo por pilar):** `gemini-3.5-flash-lite` agrupa fatos em PT+EN por evento concreto e elimina ruído óbvio por pilar.
    - **Reduce (Mesa Editorial Global):** `gemini-3.5-flash` calibra relevância com exemplos *few-shot*, respeita pesos por Tier e o teto `max_topics_per_pillar`, proíbe fusão indevida de matérias distintas do mesmo veículo, direciona fontes únicas atrás de paywall ou rumores Tier 3 preferencialmente ao **Radar rápido**, marca `Novo` vs. `Evolução` usando os últimos 7 dias em `archive/*.json` e bloqueia deterministicamente sobreposição entre `Em foco` e `Radar rápido`.
@@ -107,7 +107,7 @@ O preview HTML é salvo em `archive/latest_preview.html` (ignorado pelo Git), va
 
 Para evitar filas e atrasos do `schedule` nativo do GitHub Actions, o disparo é feito por um **Cloudflare Worker** ([infra/scheduler-worker/README.md](infra/scheduler-worker/README.md)):
 
-- **Gatilho:** `55 8 * * MON-FRI` (`08:55 UTC` = **`05:55 America/Sao_Paulo`**, segunda a sexta — use sempre `MON-FRI` no Cloudflare, onde `1-5` significa domingo a quinta).
+- **Gatilho:** `55 8 * * *` (`08:55 UTC` = **`05:55 America/Sao_Paulo`**, todos os dias — segunda a domingo).
 - **Execução:** o Worker chama `workflow_dispatch` em [.github/workflows/daily_briefing.yml](.github/workflows/daily_briefing.yml) (actions em Node 24, `timeout-minutes: 15`), que gera a edição, faz `git pull --rebase` e arquiva `archive/*.md` e `archive/*.json`, disparando via **Resend** ou **SMTP** (~05:58–06:00 BRT).
 - **Secrets necessários:**
   - **GitHub Actions:** `GEMINI_API_KEY`, `EMAIL_FROM`, `EMAIL_TO`, `RESEND_API_KEY` (ou credenciais SMTP).

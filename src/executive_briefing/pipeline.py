@@ -63,9 +63,8 @@ def resolve_edition_date(timezone_name: str, now_utc: datetime | None = None) ->
 
 
 def resolve_effective_lookback_hours(base_hours: int, edition_date: date) -> int:
-    """Expand lookback to cover Friday evening and the weekend on Monday editions."""
-    if edition_date.weekday() == 0 and base_hours < 72:
-        return 72
+    """Return the rolling lookback window (uniform across the 7-day daily cadence)."""
+    del edition_date
     return base_hours
 
 

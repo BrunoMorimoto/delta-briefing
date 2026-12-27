@@ -28,8 +28,8 @@ export default defineConfig({
       },
     },
     triggers: [
-      // 08:55 UTC = 05:55 America/Sao_Paulo (weekdays) -> email arrives ~05:59-06:00 BRT
-      triggers.scheduled({ schedule: "55 8 * * MON-FRI" }),
+      // 08:55 UTC = 05:55 America/Sao_Paulo (daily, Mon-Sun) -> email arrives ~05:59-06:00 BRT
+      triggers.scheduled({ schedule: "55 8 * * *" }),
     ],
   },
 });

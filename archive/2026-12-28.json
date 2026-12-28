@@ -1,0 +1,694 @@
+{
+  "edition_type": "daily",
+  "edition_number": 3,
+  "edition_date": "2026-12-28",
+  "week_start": null,
+  "week_end": null,
+  "headline": "Petrobras fecha contrato de US$ 3,6 bilhões para Albacora, enquanto Trump eleva pressão sobre o Fed e chips",
+  "executive_summary": [
+    "A Petrobras contratou a malaia Yinson Production por US$ 3,6 bilhões para construir e operar a plataforma P-88 no campo de Albacora, com capacidade para 120 mil barris diários.",
+    "O presidente Donald Trump classificou o Federal Reserve como o maior perigo interno do país e cobrou reduções agressivas na taxa básica, atualmente entre 4,00% e 4,25% ao ano.",
+    "O presidente norte-americano anunciou que deixará o projeto de lei de controle de exportação de chips avançados virar lei sem sua assinatura, permitindo que as restrições entrem em vigor em 10 dias.",
+    "A partir do segundo semestre de 2027, profissionais PJ e empresas poderão receber pagamentos já com impostos descontados na fonte via split payment."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 166987.0,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "+0.63%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7378.44,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "+0.82%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6779,
+      "unit": "BRL",
+      "reference_date": "24/12/2026",
+      "delta": "+0.0211",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.02,
+      "unit": "% a.a.",
+      "reference_date": "22/12/2026",
+      "delta": "estável",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 93.05,
+      "unit": "USD",
+      "reference_date": "22/12/2026",
+      "delta": "+1.13%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 15.68,
+      "unit": "pts",
+      "reference_date": "23/12/2026",
+      "delta": "-1.67",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "28/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "22/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.9,
+      "title": "Petrobras fecha contratos de US$ 3,6 bilhões para nova plataforma no campo de Albacora",
+      "bluf": "A Petrobras contratou a malaia Yinson Production por US$ 3,6 bilhões para construir e operar a plataforma P-88 no campo de Albacora, com capacidade para 120 mil barris diários.",
+      "facts": [
+        "A Petrobras assinou acordos com a Yinson Production, anunciados em 23 de dezembro, com valor combinado de US$ 3,6 bilhões para a unidade P-88.",
+        "A nova plataforma será do tipo FPSO (unidade flutuante de produção, armazenamento e transferência de petróleo), instalada na Bacia de Campos para substituir as antigas P-31 e P-25.",
+        "O projeto prevê o início da produção em 2031, interligando 22 poços e adicionando cerca de 400 milhões de barris de óleo equivalente ao longo da vida útil do campo.",
+        "A unidade processará 120 mil barris de petróleo e 6 milhões de metros cúbicos de gás por dia, com exigência de conteúdo local fixada em 20%."
+      ],
+      "why_it_matters": "O investimento multibilionário em revitalização de campos maduros sustenta a curva de produção de longo prazo da estatal e movimenta a cadeia de fornecedores de engenharia naval e serviços offshore. A exigência de conteúdo local de 20% e a escala do projeto geram demanda expressiva por contratos de suporte, construção e tecnologia submarina na Bacia de Campos.",
+      "perspectives": [
+        {
+          "viewpoint": "Expansão de reservas maduras",
+          "argument": "A substituição de plataformas legadas por unidades modernas de alta capacidade viabiliza a extração de novas centenas de milhões de barris em áreas consolidadas."
+        },
+        {
+          "viewpoint": "Concentração de fornecedores internacionais",
+          "argument": "A vitória da Yinson reafirma a presença expressiva de operadores estrangeiros com estrutura asiática na prestação de serviços de grande porte para a Petrobras."
+        }
+      ],
+      "executive_implications": [
+        "Empresas de engenharia e fornecedores da cadeia de óleo e gás podem capturar novos contratos de subcontratação para a interligação de poços e serviços de apoio à P-88.",
+        "O cronograma estendido até 2031 demanda planejamento financeiro de longo prazo e monitoramento contínuo dos índices de conteúdo local exigidos pela regulamentação brasileira."
+      ],
+      "what_to_watch": "O avanço das etapas de construção da P-88 e a assinatura de subcontratos locais de engenharia e serviços marítimos pela Yinson.",
+      "sources": [
+        {
+          "source_name": "Exame Invest",
+          "title": "Petrobras fecha contratos de US$ 3,6 bilhões com grupo da Malásia para nova plataforma",
+          "url": "https://exame.com/invest/mercados/petrobras-fecha-contratos-de-us-36-bilhoes-com-grupo-da-malasia-para-nova-plataforma/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.8,
+      "title": "Donald Trump classifica Federal Reserve como principal inimigo e pressiona por juros menores",
+      "bluf": "O presidente Donald Trump classificou o Federal Reserve como o maior perigo interno do país e cobrou reduções agressivas na taxa básica, atualmente entre 4,00% e 4,25% ao ano.",
+      "facts": [
+        "Em publicação na rede social Truth Social em 27 de dezembro de 2026, Donald Trump afirmou que o Federal Reserve supera China e Rússia como o principal e mais perigoso inimigo dos EUA.",
+        "O presidente criticou a política monetária atual e apontou que os custos com o serviço da dívida e juros representam uma carga fiscal massiva para o governo americano.",
+        "A manifestação ocorre após o FOMC (Comitê Federal de Mercado Aberto) elevar a taxa dos Fed Funds em 25 pontos-base para a faixa de 4,00% a 4,25% ao ano na reunião de 9 de dezembro de 2026.",
+        "Ferramentas de mercado do CME Group apontam que a probabilidade de uma nova alta de 25 pontos-base na reunião de janeiro avançou para 85,0%."
+      ],
+      "why_it_matters": "A escalada de ataques verbais do Executivo contra a independência do Banco Central americano eleva o prêmio de risco nos Treasuries e pressiona o dólar globalmente. A tentativa de subjugar a política monetária a objetivos políticos compromete a credibilidade anti-inflacionária da instituição, encarecendo as condições de crédito de longo prazo para toda a economia global.",
+      "perspectives": [
+        {
+          "viewpoint": "Visão da Casa Branca",
+          "argument": "O custo dos juros altos drena recursos fiscais essenciais e sufoca a expansão econômica, justificando taxas comparáveis às de economias europeias e asiáticas."
+        },
+        {
+          "viewpoint": "Visão do Mercado e da Autoridade Monetária",
+          "argument": "A inflação persistentemente acima da meta de 2% exige manutenção ou aperto dos juros; ceder a pressões políticas compromete a âncora inflacionária e desestabiliza os mercados financeiros."
+        }
+      ],
+      "executive_implications": [
+        "Investidores institucionais podem demandar taxas de retorno mais altas para títulos públicos americanos devido ao risco institucional percebido.",
+        "A volatilidade nos mercados de câmbio tende a aumentar, com reflexos diretos sobre moedas emergentes, incluindo o real frente ao dólar."
+      ],
+      "what_to_watch": "A próxima decisão do FOMC e os dados de inflação nos EUA que definirão os passos das taxas de juros em janeiro de 2027.",
+      "sources": [
+        {
+          "source_name": "CNBC Finance",
+          "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "Trump aponta Fed como inimigo principal dos EUA, superando China e Rússia",
+          "url": "https://www.infomoney.com.br/mundo/trump-aponta-fed-como-inimigo-principal-dos-eua-superando-china-e-russia/"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "politics_regulation",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.7,
+      "title": "Trump confirma que deixará projeto de controle de exportação de chips virar lei sem assinatura",
+      "bluf": "O presidente dos EUA, Donald Trump, anunciou que deixará o projeto de lei de controle de exportação de chips avançados virar lei sem sua assinatura, permitindo que as restrições e mecanismos de rastreamento de semicondutores entrem em vigor em 10 dias.",
+      "facts": [
+        "Em 27 de dezembro de 2026, Donald Trump declarou na rede Truth Social que recusou assinar o projeto de lei, classificando a medida como desnecessária e prejudicial às relações com a China.",
+        "O pacote legislativo, que passou pelo Congresso em dezembro de 2026, foi impulsionado por investigações sobre a Nvidia e seu CEO Jensen Huang, relacionadas a possíveis desvios de chips Blackwell para o mercado chinês.",
+        "A legislação exige a implementação de tecnologia de verificação de localização nos chips exportados, aumenta as penalidades por violações e proíbe a venda dos processadores Blackwell mais avançados para a China.",
+        "O projeto também obriga o governo norte-americano a notificar o Congresso com antecedência sobre licenças de exportação e a alinhar restrições de equipamentos de fabricação de semicondutores com aliados internacionais."
+      ],
+      "why_it_matters": "A imposição legal de restrições rígidas e mecanismos de rastreamento de semicondutores altera a dinâmica da cadeia global de suprimentos de tecnologia. Com a China sinalizando possíveis retaliações por meio de restrições severas à exportação de terras-raras (minerais essenciais para alta tecnologia), o canal de impacto atinge diretamente os custos de insumos industriais, as margens de fabricantes de hardware e a estabilidade das rotas comerciais internacionais.",
+      "perspectives": [
+        {
+          "viewpoint": "Segurança nacional e conformidade",
+          "argument": "Defensores do projeto no Congresso argumentam que o endurecimento das regras é imprescindível para fechar brechas de segurança nacional e coibir o contrabando de tecnologia sensível para potências rivais."
+        },
+        {
+          "viewpoint": "Diplomacia comercial e riscos geopolíticos",
+          "argument": "O Executivo e críticos da medida sustentam que o cerco legislativo estrangula os canais diplomáticos com Pequim, eleva o risco de uma guerra comercial de grande escala e desestabiliza o ecossistema global de produção de chips."
+        }
+      ],
+      "executive_implications": [
+        "Fabricantes de semicondutores e empresas de tecnologia com exposição à China enfrentam custos operacionais e de compliance mais elevados para adaptar tecnologias de rastreamento de localização aos chips exportados.",
+        "O risco de contramedidas chinesas, como restrições no fornecimento de terras-raras, pode pressionar os custos produtivos de eletrônicos e equipamentos industriais globalmente.",
+        "O acirramento regulatório tende a forçar uma reavaliação acelerada de cadeias de suprimento e parcerias estratégicas em mercados asiáticos por multinacionais ocidentais."
+      ],
+      "what_to_watch": "A publicação oficial da entrada em vigor da legislação após o prazo constitucional de 10 dias e a eventual reação formal do Ministério do Comércio da China com sanções comerciais.",
+      "sources": [
+        {
+          "source_name": "Poder360",
+          "title": "Trump diz que limitar chips à China pode levar à 3ª Guerra Mundial",
+          "url": "https://www.poder360.com.br/poder-internacional/trump-diz-que-limitar-chips-a-china-pode-levar-a-3a-guerra-mundial/"
+        },
+        {
+          "source_name": "Poder360",
+          "title": "Trump deixará virarem lei restrições à exportação de chips à China",
+          "url": "https://www.poder360.com.br/poder-internacional/trump-deixara-restricoes-a-exportacao-de-chips-a-china-virarem-lei/"
+        },
+        {
+          "source_name": "CNBC World",
+          "title": "Trump says he will let export-control bill become law without his signature",
+          "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.7,
+      "title": "Implementação do pagamento automatizado de tributos via split payment a partir de 2027",
+      "bluf": "A partir do segundo semestre de 2027, profissionais PJ e empresas poderão receber pagamentos já com impostos descontados na fonte via split payment.",
+      "facts": [
+        "A estreia do split payment (mecanismo que separa e envia a parcela de tributos ao Fisco na liquidação financeira) está prevista para o segundo semestre de 2027.",
+        "Na primeira fase, o uso será facultativo e restrito a transações B2B (entre empresas), com previsão de obrigatoriedade a partir de 2028.",
+        "A retenção ocorrerá por meio de bancos e prestadores de serviços de pagamento, incidindo inicialmente sobre operações em boleto e Pix com QR Code dinâmico ou automático.",
+        "A mudança acompanha a transição para a CBS (Contribuição sobre Bens e Serviços) e o IBS (Imposto sobre Bens e Serviços), cuja cobrança oficial foi reprogramada para iniciar em 1º de março de 2027."
+      ],
+      "why_it_matters": "O mecanismo altera profundamente a gestão do capital de giro de empresas prestadoras de serviços e profissionais autônomos. Ao antecipar o recolhimento tributário para o exato momento da liquidação financeira, a medida elimina o diferimento de caixa historicamente utilizado para honrar obrigações fiscais no mês seguinte, exigindo maior precisão na gestão de liquidez imediata.",
+      "perspectives": [
+        {
+          "viewpoint": "Visão empresarial e de plataformas",
+          "argument": "Bancos e adquirentes precisarão adaptar sistemas para integrar dados fiscais e meios de pagamento em tempo real, enquanto empresas contratantes ganham segurança contra a inadimplência tributária de fornecedores."
+        },
+        {
+          "viewpoint": "Visão do prestador de serviços",
+          "argument": "O fim do recebimento integral do faturamento pressiona o fluxo de caixa operacional de curto prazo, eliminando a flexibilidade de usar o montante bruto antes do pagamento das guias fiscais."
+        }
+      ],
+      "executive_implications": [
+        "Empresas prestadoras de serviços precisarão revisar seus modelos de projeção de caixa para mitigar o impacto da retenção imediata de receitas.",
+        "A necessidade de integração tecnológica tende a acelerar investimentos de instituições financeiras e fintechs em infraestrutura de processamento fiscal."
+      ],
+      "what_to_watch": "A deliberação definitiva do plenário do STF sobre a homologação do adiamento do início da cobrança da CBS e do IBS para março de 2027.",
+      "sources": [
+        {
+          "source_name": "Exame Invest",
+          "title": "Trabalha como PJ? Seu pagamento pode cair na conta já com imposto descontado em 2027",
+          "url": "https://exame.com/invest/minhas-financas/trabalha-como-pj-seu-pagamento-pode-cair-na-conta-ja-com-imposto-descontado-em-2027/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "tech_ai",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.3,
+      "title": "Demanda da Nvidia por litografia EUV atinge até 9% da capacidade global em 2026",
+      "bluf": "A Nvidia passou a consumir entre 6% e 9% da capacidade mundial de litografia EUV (tecnologia de impressão de circuitos a laser para semicondutores avançados) em 2026, alta expressiva frente ao patamar de 1% registrado em 2023.",
+      "facts": [
+        "A fabricação dos chips de inteligência artificial da Nvidia exigiu cerca de 13 milhões de exposições em máquinas EUV em 2026, comparado a 0,7 milhão em 2023.",
+        "Cerca de 60% desse aumento decorre da exigência de memória de alta largura de banda (HBM), cuja produção recorre cada vez mais ao processo EUV.",
+        "Enquanto a capacidade global de EUV (produzida exclusivamente pela holandesa ASML) dobrou no período e cresce a um ritmo de 1,25x em 2026, a demanda da Nvidia avança a um ritmo estimado de 1,7x no mesmo ano."
+      ],
+      "why_it_matters": "O forte apetite por máquinas de litografia concentra a cadeia de suprimentos de semicondutores e eleva o risco de gargalos estruturais na fabricação de hardware avançado. Como a oferta de equipamentos EUV é altamente restrita a curto prazo, qualquer limitação na expansão fabril repercute diretamente sobre os custos de produção e os prazos de entrega para toda a cadeia de infraestrutura de data centers.",
+      "perspectives": [
+        {
+          "viewpoint": "Concentração de gargalos físicos",
+          "argument": "O ritmo acelerado de consumo de capacidade por um único player estreita as margens operacionais da cadeia e cria dependência crítica em relação ao cronograma de entregas da ASML."
+        },
+        {
+          "viewpoint": "Inovação e eficiência de processos",
+          "argument": "A transição de componentes como a memória HBM para a tecnologia EUV justifica o aumento da pegada de fabricação, refletindo ganhos de desempenho indispensáveis para os modelos de inteligência artificial de próxima geração."
+        }
+      ],
+      "executive_implications": [
+        "Fabricantes de servidores e operadores de data centers podem enfrentar custos de aquisição de hardware mais elevados diante da disputa por capacidade fabril escassa.",
+        "Empresas de semicondutores tendem a intensificar investimentos em pesquisa e desenvolvimento para otimizar o rendimento por wafer e reduzir a dependência de processos litográficos restritos."
+      ],
+      "what_to_watch": "A evolução do ritmo de remessas de equipamentos EUV pela ASML e as projeções de vendas da Nvidia para o exercício fiscal de 2028.",
+      "sources": [
+        {
+          "source_name": "Hacker News Best",
+          "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.1,
+      "title": "Recuperações judiciais no agronegócio brasileiro sobem 57,5% em um ano e alcançam 1.416 empresas",
+      "bluf": "As recuperações judiciais no agronegócio brasileiro cresceram 57,5% em um ano até setembro de 2026, atingindo 1.416 empresas puxadas pela crise de crédito e pela adesão de produtores pessoas físicas.",
+      "facts": [
+        "O setor agropecuário alcançou 1.416 empresas em recuperação judicial no final de setembro de 2026, um incremento de 517 companhias em relação ao mesmo período do ano anterior, segundo dados do Monitor RGF-BIZDOC.",
+        "A incidência de recuperações judiciais no agronegócio é de 2,01 empresas para cada mil ativas, patamar 6,4 vezes superior à média nacional.",
+        "O cultivo de soja lidera a concentração de processos no setor com 675 empresas (48% do total), seguido pela criação de bovinos para corte com 285 casos.",
+        "A Caixa Econômica Federal registrou inadimplência superior a 90 dias em 25,44% de sua carteira de financiamentos rurais no terceiro trimestre de 2026, motivando um plano de renegociação de mais de R$ 4 bilhões."
+      ],
+      "why_it_matters": "O salto na inadimplência e nas reestruturações judiciais restringe a oferta de crédito privado para o setor agropecuário, elevando o spread (diferença entre o custo de captação e a taxa cobrada ao tomador) e pressionando os balanços dos bancos credores. Com a maior incidência concentrada no Centro-Oeste e em culturas de alta escala como a soja, o canal de transmissão atinge diretamente a cadeia de insumos e as garantias reais atreladas a cédulas de produto rural.",
+      "perspectives": [
+        {
+          "viewpoint": "Visão de mercado de crédito",
+          "argument": "A proliferação de pedidos por produtores individuais, facilitada por padronizações regulatórias e assessorias jurídicas especializadas, gera perdas severas para credores e enrijece as condições de novos financiamentos."
+        },
+        {
+          "viewpoint": "Visão de reestruturação setorial",
+          "argument": "O uso intensivo do instrumento funciona como um mecanismo de fôlego para produtores pressionados por quebras de safra e custos elevados, permitindo a continuidade operacional enquanto dívidas são equacionadas."
+        }
+      ],
+      "executive_implications": [
+        "Bancos comerciais com exposição ao crédito rural devem elevar as provisões para devedores duvidosos DTA-PDD (créditos fiscais acumulados por bancos em provisões contra calotes) e endurecer as exigências de garantias para a safra seguinte.",
+        "Fornecedores de insumos agrícolas tendem a migrar para modelos de barter mais restritivos ou exigir recebimento antecipado para mitigar o risco de calote em recuperações judiciais."
+      ],
+      "what_to_watch": "A evolução da taxa de inadimplência superior a 90 dias na carteira agrícola dos grandes bancos no fechamento do quarto trimestre de 2026.",
+      "sources": [
+        {
+          "source_name": "InfoMoney",
+          "title": "Recuperações judiciais no agro crescem 57,5% em um ano e já somam 1.416 empresas",
+          "url": "https://www.infomoney.com.br/business/flexibilizacao-na-legislacao-impulsiona-recuperacoes-judiciais-no-agro-em-2026/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "macro_markets",
+      "title": "Ações criminais em Singapura contra a Megaspeed",
+      "summary": "Singapura apresentou acusações criminais contra a Megaspeed por suposto envolvimento em um esquema de desvio de servidores equipados com chips da Nvidia para a China.",
+      "source_name": "Financial Times",
+      "url": "https://www.ft.com/content/505f737a-3daa-4140-83c4-b9749207d811?syn-25a6b1a6=1"
+    },
+    {
+      "pillar": "politics_regulation",
+      "title": "Revisão e automatização do crédito consignado",
+      "summary": "O INSS e o Ministério do Trabalho e Emprego preparam atualizações normativas e a automatização de registros para dar mais segurança ao crédito consignado.",
+      "source_name": "JOTA",
+      "url": "https://www.jota.info/opiniao-e-analise/artigos/o-desafio-do-consignado-mais-seguranca-ao-aposentado-sem-barreiras-ao-credito"
+    },
+    {
+      "pillar": "politics_regulation",
+      "title": "Decisões do Carf sobre IRPJ e Repetro-Sped",
+      "summary": "O Carf afastou a cobrança de IRPJ (Imposto de Renda da Pessoa Jurídica) sobre remessas da Microsoft e enquadrou um hotel flutuante da Petrobras no Repetro-Sped (regime aduaneiro especial para exportação e importação de bens para atividades de petróleo).",
+      "source_name": "JOTA",
+      "url": "https://www.jota.info/tributos/carf-permite-enquadrar-hotel-flutuante-no-repetro-sped-e-derruba-cobranca-contra-petrobras"
+    },
+    {
+      "pillar": "macro_markets",
+      "title": "Perdão de dívidas previdenciárias para MEIs",
+      "summary": "A Procuradoria-Geral da Fazenda Nacional prevê o cancelamento automático de débitos previdenciários para cerca de 4 milhões de microempreendedores individuais a partir de janeiro.",
+      "source_name": "Valor Investe",
+      "url": "https://valorinveste.globo.com/mercados/brasil-e-politica/programas-sociais/noticia/2026/12/27/cerca-de-4-milhoes-de-meis-terao-dividas-perdoadas-em-janeiro-saiba-como-vai-funcionar.ghtml"
+    }
+  ],
+  "next_week_agenda": [],
+  "daily_editions_synthesized": 0,
+  "sources_consulted": 18,
+  "articles_analyzed": 159,
+  "estimated_read_minutes": 13,
+  "quality_warnings": [],
+  "source_stats": [
+    {
+      "source_id": "fed-monetary",
+      "source_name": "Federal Reserve Monetary Policy",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-press",
+      "source_name": "Bank for International Settlements",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ecb-press",
+      "source_name": "European Central Bank",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "boe-news",
+      "source_name": "Bank of England",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bcb-noticias",
+      "source_name": "Banco Central do Brasil",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cvm-legislacao",
+      "source_name": "CVM Legislação",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "financial-times",
+      "source_name": "Financial Times",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "valor-investe",
+      "source_name": "Valor Investe",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 5,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-finance",
+      "source_name": "CNBC Finance",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "infomoney",
+      "source_name": "InfoMoney",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-economia",
+      "source_name": "Agência Brasil Economia",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "oilprice",
+      "source_name": "OilPrice",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "brazil-journal",
+      "source_name": "Brazil Journal",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "neofeed",
+      "source_name": "NeoFeed",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 7,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "exame-invest",
+      "source_name": "Exame Invest",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-business",
+      "source_name": "BBC Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 8,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "pipeline-valor",
+      "source_name": "Pipeline Valor",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "fintechs-brasil",
+      "source_name": "Finsiders Brasil",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "poder360",
+      "source_name": "Poder360",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "camara-noticias",
+      "source_name": "Câmara dos Deputados Economia",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "jota",
+      "source_name": "JOTA",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 18,
+      "selected_topic_count": 0,
+      "selected_radar_count": 2,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-politica",
+      "source_name": "Agência Brasil Política",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-world",
+      "source_name": "BBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 20,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-world",
+      "source_name": "CNBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 16,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "mit-tech-review",
+      "source_name": "MIT Technology Review",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ars-technica",
+      "source_name": "Ars Technica",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 13,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "wired-ai",
+      "source_name": "Wired AI",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "hn-best",
+      "source_name": "Hacker News Best",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 25,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    }
+  ]
+}

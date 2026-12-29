@@ -233,9 +233,9 @@
       "runs": 4,
       "errors": 0,
       "total_fetched": 40,
-      "total_selected_topics": 2,
+      "total_selected_topics": 6,
       "total_selected_radar": 2,
-      "signal_rate": 0.1,
+      "signal_rate": 0.2,
       "last_edition_date": "2026-12-29",
       "last_status": "ok",
       "recorded_dates": [
@@ -265,7 +265,7 @@
         },
         "2026-12-29": {
           "fetched": 13,
-          "topics": 0,
+          "topics": 4,
           "radar": 0,
           "error": 0
         }
@@ -773,9 +773,9 @@
       "runs": 4,
       "errors": 0,
       "total_fetched": 56,
-      "total_selected_topics": 5,
+      "total_selected_topics": 3,
       "total_selected_radar": 0,
-      "signal_rate": 0.0893,
+      "signal_rate": 0.0536,
       "last_edition_date": "2026-12-29",
       "last_status": "ok",
       "recorded_dates": [
@@ -805,7 +805,7 @@
         },
         "2026-12-29": {
           "fetched": 12,
-          "topics": 2,
+          "topics": 0,
           "radar": 0,
           "error": 0
         }
@@ -818,8 +818,8 @@
       "runs": 4,
       "errors": 0,
       "total_fetched": 4,
-      "total_selected_topics": 0,
-      "total_selected_radar": 1,
+      "total_selected_topics": 1,
+      "total_selected_radar": 0,
       "signal_rate": 0.25,
       "last_edition_date": "2026-12-29",
       "last_status": "ok",
@@ -850,8 +850,8 @@
         },
         "2026-12-29": {
           "fetched": 2,
-          "topics": 0,
-          "radar": 1,
+          "topics": 1,
+          "radar": 0,
           "error": 0
         }
       }
@@ -908,8 +908,8 @@
       "runs": 4,
       "errors": 0,
       "total_fetched": 35,
-      "total_selected_topics": 2,
-      "total_selected_radar": 1,
+      "total_selected_topics": 1,
+      "total_selected_radar": 2,
       "signal_rate": 0.0857,
       "last_edition_date": "2026-12-29",
       "last_status": "ok",
@@ -940,8 +940,8 @@
         },
         "2026-12-29": {
           "fetched": 7,
-          "topics": 1,
-          "radar": 1,
+          "topics": 0,
+          "radar": 2,
           "error": 0
         }
       }
@@ -953,9 +953,9 @@
       "runs": 4,
       "errors": 0,
       "total_fetched": 10,
-      "total_selected_topics": 0,
+      "total_selected_topics": 1,
       "total_selected_radar": 0,
-      "signal_rate": 0.0,
+      "signal_rate": 0.1,
       "last_edition_date": "2026-12-29",
       "last_status": "ok",
       "recorded_dates": [
@@ -985,7 +985,7 @@
         },
         "2026-12-29": {
           "fetched": 2,
-          "topics": 0,
+          "topics": 1,
           "radar": 0,
           "error": 0
         }
@@ -996,13 +996,13 @@
       "source_name": "Hacker News Best",
       "tier": 3,
       "runs": 4,
-      "errors": 2,
-      "total_fetched": 37,
+      "errors": 1,
+      "total_fetched": 48,
       "total_selected_topics": 2,
-      "total_selected_radar": 2,
-      "signal_rate": 0.1081,
+      "total_selected_radar": 3,
+      "signal_rate": 0.1042,
       "last_edition_date": "2026-12-29",
-      "last_status": "error",
+      "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
@@ -1029,10 +1029,10 @@
           "error": 0
         },
         "2026-12-29": {
-          "fetched": 0,
+          "fetched": 11,
           "topics": 0,
-          "radar": 0,
-          "error": 1
+          "radar": 1,
+          "error": 0
         }
       }
     },
@@ -1247,8 +1247,8 @@
       "errors": 0,
       "total_fetched": 34,
       "total_selected_topics": 0,
-      "total_selected_radar": 3,
-      "signal_rate": 0.0882,
+      "total_selected_radar": 2,
+      "signal_rate": 0.0588,
       "last_edition_date": "2026-12-29",
       "last_status": "ok",
       "recorded_dates": [
@@ -1265,7 +1265,7 @@
         "2026-12-29": {
           "fetched": 16,
           "topics": 0,
-          "radar": 1,
+          "radar": 0,
           "error": 0
         }
       }

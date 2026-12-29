@@ -4,12 +4,12 @@
   "edition_date": "2026-12-29",
   "week_start": null,
   "week_end": null,
-  "headline": "BCB regulamenta cronograma do Pix para 2027 com crédito integrado e débito em conta-salário",
+  "headline": "Banco Central detalha regras para Pix Automático em 2027, EUA atacam Cuba e Rossano Maranhão assume o Banco do Brasil",
   "executive_summary": [
-    "O Banco Central do Brasil divulgou o calendário de implementação do Pix para 2027, dividindo em três etapas a liberação de pagamentos recorrentes em conta-salário, cobrança híbrida e regras de oferta de crédito.",
-    "O governo federal indicou o economista Rossano Maranhão para assumir a presidência do Banco do Brasil em substituição a Tarciana Medeiros, em meio a uma queda de 66,5% no lucro do 3º trimestre de 2026.",
-    "A escalada de ataques a petroleiros no Estreito de Ormuz e a entrada em vigor do *Export Controls Modernization Act* em 1º de janeiro de 2027 testam os limites da trégua comercial entre Washington e Pequim.",
-    "O avanço de modelos open-weight (modelos com pesos abertos) e o encarecimento de GPUs estão pressionando as margens do setor de inteligência artificial, que registrou alta de 89% no consumo de tokens sem aumento proporcional de receita."
+    "O Banco Central estabeleceu diretrizes para a oferta de crédito e o Pix Automático em 2027, exigindo autorização prévia de clientes e carência de 24 horas antes das ofertas.",
+    "Os EUA iniciaram uma campanha de ataques aéreos contra Cuba, desencadeando a convocação de uma sessão de emergência no Conselho de Segurança da ONU e duras condenações de Rússia e China.",
+    "O governo indicou o economista Rossano Maranhão para a presidência do Banco do Brasil em substituição a Tarciana Medeiros, provocando alta de 2,54% nas ações BBAS3, cotadas a R$ 14,92.",
+    "A descoberta de mais de 120 mil vulnerabilidades por ferramentas de inteligência artificial em 2026 provocou uma onda de invasões bilionárias e apagões globais causados por atualizações de software apressadas."
   ],
   "indicators": [
     {
@@ -114,35 +114,34 @@
   ],
   "topics": [
     {
-      "pillar": "business_management",
+      "pillar": "politics_regulation",
       "region": "BR",
       "status": "new",
       "relevance_score": 8.9,
-      "title": "BCB regulamenta cronograma do Pix para 2027 com crédito integrado e débito em conta-salário",
-      "bluf": "O Banco Central do Brasil divulgou o calendário de implementação do Pix para 2027, dividindo em três etapas a liberação de pagamentos recorrentes em conta-salário, cobrança híbrida e regras de oferta de crédito.",
+      "title": "Banco Central detalha calendário e regras para Pix Automático e crédito vinculado em 2027",
+      "bluf": "O Banco Central estabeleceu diretrizes para a oferta de crédito e o Pix Automático em 2027, exigindo autorização prévia de clientes e carência de 24 horas antes das ofertas.",
       "facts": [
-        "A partir de 1º de julho de 2027, titulares de conta-salário poderão autorizar cobranças recorrentes pelo Pix Automático, com painel de gestão de limites no aplicativo do banco.",
-        "A concessão de empréstimos no momento do Pix (Resolução BCB nº 603) exigirá autorização prévia do cliente com carência de 24 horas, vindo desativada por padrão e proibida no crédito rotativo ou em Pix agendado.",
-        "Em 1º de fevereiro de 2027, passa a valer a cobrança híbrida, mecanismo que unifica Pix e boleto e cancela a opção instantânea assim que o código de barras for quitado, evitando pagamentos duplicados.",
-        "A partir de 1º de março de 2027, os aplicativos deverão reformular a interface do Mecanismo Especial de Devolução (MED, ferramenta para contestação de fraudes), garantindo maior clareza sobre prazos e etapas do processo."
+        "O Banco Central definiu um cronograma em três etapas para 2027: regulamentação da cobrança híbrida (boleto e Pix) em 1º de fevereiro, aprimoramento do Mecanismo Especial de Devolução (MED) em 1º de março e liberação da oferta de crédito no Pix e do Pix Automático para contas-salário em 1º de julho.",
+        "As novas regras exigem que a opção de receber ofertas de crédito durante pagamentos via Pix venha desativada por padrão nos aplicativos, exigindo concordância prévia do usuário e carência mínima de 24 horas para a exibição da primeira proposta.",
+        "A Resolução BCB nº 603 veda a concessão de empréstimos em modalidades como Pix agendado, Pix Automático, troco, saque ou transferências com inserção manual de dados, além de proibir que o saldo devedor financiado seja direcionado ao crédito rotativo.",
+        "A atualização da versão 8.0 do Manual de Requisitos Mínimos autoriza titulares de contas-salário a programar débitos recorrentes pelo Pix Automático a partir de julho de 2027, mantendo painéis de controle de limites e funcionalidade de cancelamento imediato."
       ],
-      "why_it_matters": "As diretrizes padronizam a jornada de crédito no ecossistema de pagamentos instantâneos para conter a inadimplência e coibir práticas abusivas de concessão. Ao mesmo tempo, a abertura das contas-salário para o Pix Automático expande a escala da arrecadação recorrente no varejo e nos serviços, acirrando a disputa por retenção de depósitos entre grandes bancos e fintechs.",
+      "why_it_matters": "A regulamentação reduz a assimetria de informação ao coibir a contratação inadvertida de crédito de alto custo durante transferências instantâneas. Ao mesmo tempo, força bancos e fintechs a readequarem suas jornadas digitais e infraestrutura tecnológica até o primeiro semestre de 2027 para cumprir os requisitos de consentimento prévio e gestão de riscos.",
       "perspectives": [
         {
-          "viewpoint": "Regulador e Proteção ao Consumidor",
-          "argument": "As travas operacionais — como o opt-in obrigatório e o banimento do crédito rotativo nas parcelas — reduzem os riscos de sobreendividamento e aumentam a transparência transacional."
+          "viewpoint": "Instituições financeiras e fintechs",
+          "argument": "Terão de investir na adequação de sistemas e motores de crédito para cumprir as regras de consentimento e quarentena, mas ganham segurança jurídica para expandir a modalidade sem contaminação pelo crédito rotativo."
         },
         {
-          "viewpoint": "Instituições Financeiras e Fintechs",
-          "argument": "O modelo exige novos investimentos em interface e adequação regulatória, mas abre margem para rentabilizar transferências com oferta de crédito no checkout de vendas."
+          "viewpoint": "Consumidores e órgãos de defesa do cliente",
+          "argument": "Ganham maior transparência e controle sobre o endividamento ao impedir ofertas compulsivas de empréstimos e garantir o cancelamento imediato de permissões de débito recorrente."
         }
       ],
       "executive_implications": [
-        "Empresas de SaaS, concessionárias e varejistas podem registrar redução nos custos de cobrança e na inadimplência ao migrar débitos recorrentes de cartões para o Pix Automático em contas-salário.",
-        "Instituições de Pagamento (IPs, fintechs sem licença bancária) precisarão firmar parcerias com Sociedades de Crédito Direto (SCD) para conseguir ofertar empréstimos durante o fluxo do Pix.",
-        "Áreas de compliance e TI bancária terão de adaptar os aplicativos até março de 2027 para atender aos novos requisitos operacionais do MED e de cobrança híbrida."
+        "Bancos e fintechs que oferecem parcelamento no Pix precisarão revisar as jornadas nos aplicativos para incorporar fluxos de autorização prévia, quarentena de 24 horas e cancelamento instantâneo até meados de 2027.",
+        "Empresas com modelos de receita baseados em assinaturas e mensalidades poderão reduzir a inadimplência ao integrar o Pix Automático diretamente a contas-salário a partir de julho de 2027."
       ],
-      "what_to_watch": "Adoção facultativa da cobrança híbrida por bancos e emissores de boletos a partir do primeiro gatilho regulatório em 1º de fevereiro de 2027.",
+      "what_to_watch": "A entrada em vigor da cobrança híbrida para boletos e Pix em 1º de fevereiro de 2027, primeiro marco do novo calendário regulatório do Banco Central.",
       "sources": [
         {
           "source_name": "Exame Invest",
@@ -170,34 +169,87 @@
     },
     {
       "pillar": "macro_markets",
-      "region": "BR",
+      "region": "GLOBAL",
       "status": "new",
-      "relevance_score": 8.5,
-      "title": "Governo indica Rossano Maranhão para a presidência do Banco do Brasil",
-      "bluf": "O governo federal indicou o economista Rossano Maranhão para assumir a presidência do Banco do Brasil em substituição a Tarciana Medeiros, em meio a uma queda de 66,5% no lucro do 3º trimestre de 2026.",
+      "relevance_score": 8.8,
+      "title": "Ataques dos EUA a Cuba inflamam tensões geopolíticas e reação internacional",
+      "bluf": "Os EUA iniciaram uma campanha de ataques aéreos contra Cuba, desencadeando a convocação de uma sessão de emergência no Conselho de Segurança da ONU e duras condenações de Rússia e China.",
       "facts": [
-        "A indicação de Rossano Maranhão, que já presidiu o Banco do Brasil em 2004, foi formalizada pelo Ministério da Fazenda em 29 de dezembro de 2026 e anunciada via fato relevante.",
-        "As ações da instituição (BBAS3) fecharam em alta de 2,54%, cotadas a R$ 14,92 no dia do anúncio, acumulando queda superior a 30% ao longo do ano de 2026.",
-        "O lucro líquido do banco recuou 66,5% no 3º trimestre de 2026 frente ao mesmo período do ano anterior, atingindo R$ 1,3 bilhão, impulsionado por R$ 80,9 bilhões acumulados em PDD (provisões para devedores duvidosos) nos primeiros nove meses do ano.",
-        "A rentabilidade da instituição encolheu com a projeção do ROE (retorno sobre o patrimônio líquido) caindo de 21,4% em 2024 para estimados 5,4% em 2026, pressionada por inadimplência severa no agronegócio e cartões de crédito.",
-        "A posse depende de rito de governança, incluindo parecer em até oito dias úteis pelo Comitê de Pessoas, Sucessão, Remuneração e Elegibilidade (Corem), deliberação do Conselho de Administração e decreto presidencial."
+        "Rússia e China condenaram formalmente as incursões militares norte-americanas em Cuba, motivando uma reunião de emergência no Conselho de Segurança da ONU e declarações de solidariedade do governo russo à liderança cubana.",
+        "A oposição democrata no Congresso dos EUA possui margem de manobra reduzida para interromper as ações militares da administração Donald Trump até a disputa orçamentária prevista para meados de março de 2027.",
+        "O regime de Havana reagiu aos ataques norte-americanos intensificando o patrulhamento policial nas ruas e detendo ativistas de direitos humanos em uma demonstração interna de força."
       ],
-      "why_it_matters": "A disparada da inadimplência no agronegócio reduziu o Índice de Capital Principal (métrica de solvência de capital próprio) do Banco do Brasil para menos de 11%, pressionando a estrutura de capital frente a pares privados. A troca de comando sinaliza uma transição operacional voltada ao rebalanceamento da carteira de crédito e recomposição de margens, em momento de elevada restrição patrimonial.",
+      "why_it_matters": "A eclosão de ações militares no Caribe reintroduz o risco geopolítico na região, pressionando os prêmios de risco em commodities e ativos globais. A incapacidade do Congresso norte-americano de conter o Executivo no curto prazo estende a incerteza regulatória e de mercado, enquanto a condenação de Pequim e Moscou sinaliza novo ponto de atrito entre grandes potências.",
       "perspectives": [
         {
-          "viewpoint": "Reestruturação operacional e controle de despesas",
-          "argument": "Analistas do BTG Pactual avaliam que a gestão precisará priorizar o freio na concessão de crédito de maior risco e o corte de custos operacionais, incluindo o desligamento projetado de 2,5 mil funcionários para recompor a eficiência em 2027."
+          "viewpoint": "Impacto geopolítico e de mercado",
+          "argument": "A abertura de um foco de conflito direto no Hemisfério Ocidental eleva prêmios de risco e traz volatilidade adicional aos mercados globais de energia e renda variável."
         },
         {
-          "viewpoint": "Cautela sobre gargalos estruturais de crédito",
-          "argument": "Relatório do Citi pondera que, embora a bagagem do novo executivo reduza o desconto de governança, o re-rating dos papéis depende de evidências concretas de estabilização dos calotes no campo e da resolução dos créditos tributários diferidos."
+          "viewpoint": "Dinâmica legislativa nos EUA",
+          "argument": "Analistas apontam que os instrumentos constitucionais do Congresso para frear o Executivo são limitados até o debate do orçamento federal em março de 2027."
         }
       ],
       "executive_implications": [
-        "A repacificação de diretrizes de crédito pelo BB pode restruturar os termos e elevar as exigências de garantias para refinanciamentos no setor agropecuário.",
-        "O foco na preservação do capital regulatório tende a limitar o ritmo de distribuição de proventos aos acionistas nos trimestres subsequentes."
+        "Elevação temporária da volatilidade e dos prêmios de risco em commodities energéticas e moedas de mercados emergentes.",
+        "Possível aumento da aversão global ao risco, afetando o fluxo de capital estrangeiro para ativos de renda variável na América Latina."
       ],
-      "what_to_watch": "Parecer técnico de conformidade a ser emitido pelo Comitê de Elegibilidade (Corem) em até oito dias úteis e subsequente deliberação do Conselho de Administração.",
+      "what_to_watch": "Desdobramentos da reunião de emergência do Conselho de Segurança da ONU e o confronto orçamentário no Congresso dos EUA em meados de março de 2027.",
+      "sources": [
+        {
+          "source_name": "Financial Times",
+          "title": "Russia and China condemn US strikes on Cuba",
+          "url": "https://www.ft.com/content/7443e82f-cae5-4f8d-ab7a-cc03ed3fe6cd?syn-25a6b1a6=1"
+        },
+        {
+          "source_name": "Financial Times",
+          "title": "Democrats have limited options to quickly halt Trump’s Cuba campaign",
+          "url": "https://www.ft.com/content/1ad4101b-8270-4b7b-b359-288cb481b2c1?syn-25a6b1a6=1"
+        },
+        {
+          "source_name": "Financial Times",
+          "title": "US attack prompts Cuban clampdown on dissidents",
+          "url": "https://www.ft.com/content/29bbd3e7-ae1a-48aa-b99d-6c1759280246?syn-25a6b1a6=1"
+        },
+        {
+          "source_name": "Financial Times",
+          "title": "Cuba — and Trump’s craving to appear strong",
+          "url": "https://www.ft.com/content/d8df3b47-31d2-483b-aa80-14a75e08e8b0?syn-25a6b1a6=1"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.6,
+      "title": "Rossano Maranhão é indicado para assumir o comando do Banco do Brasil",
+      "bluf": "O governo indicou o economista Rossano Maranhão para a presidência do Banco do Brasil em substituição a Tarciana Medeiros, provocando alta de 2,54% nas ações BBAS3, cotadas a R$ 14,92.",
+      "facts": [
+        "A indicação de Rossano Maranhão, que presidiu o banco em 2004, foi oficializada por fato relevante em 29 de dezembro de 2026 após comunicação do Ministério da Fazenda.",
+        "O movimento ocorre após o lucro líquido do banco no 3º trimestre de 2026 cair 66,5% em base anual, para R$ 1,3 bilhão, impactado por R$ 80,9 bilhões acumulados em PDD (reserva contábil para absorver calotes) nos primeiros nove meses do ano.",
+        "O ROE (taxa que mede a rentabilidade do capital) encolheu de 21,4% em 2024 para 5,4% nas estimativas de 2026, levando a ação a ser negociada a 0,48 vez o valor patrimonial.",
+        "O CET1 (Índice de Capital Principal, a parcela de capital próprio sólida para cobrir perdas) encerrou o 3º trimestre de 2026 abaixo de 11%, inferior aos 13% do Itaú e aos 12% do Bradesco.",
+        "A posse dependerá de parecer do Comitê de Elegibilidade (Corem) em até 8 dias úteis, seguido de deliberação do Conselho de Administração e emissão de decreto de nomeação."
+      ],
+      "why_it_matters": "A substituição na liderança do maior financiador do agronegócio do país responde à forte deterioração na qualidade da carteira de crédito e ao aumento dos calotes no campo e nos cartões. A chegada de um nome com perfil institucional busca resgatar a credibilidade do mercado e sinalizar disciplina de capital. Contudo, a recomposição dos resultados operacionais exigirá contenção rigorosa de custos e equacionamento das provisões sob juros elevados.",
+      "perspectives": [
+        {
+          "viewpoint": "Mercado financeiro e analistas",
+          "argument": "Consideram a nomeação um avanço institucional positivo pela experiência prévia do executivo, mas ressaltam que uma reavaliação perene do papel exige evidências concretas de estabilização dos calotes e recuperação da rentabilidade."
+        },
+        {
+          "viewpoint": "Equipe de transição e eficiência",
+          "argument": "Avaliam que o saneamento das contas do banco exigirá freio na expansão de linhas arriscadas e redução de custos, incluindo propostas de congelamento das despesas administrativas e o encerramento de cerca de 2,5 mil postos de trabalho."
+        }
+      ],
+      "executive_implications": [
+        "Instituições financeiras e produtores rurais tendem a enfrentar critérios mais rígidos para concessão e renegociação de crédito agrícola ao longo das próximas safras.",
+        "Empresas do setor bancário e investidores institucionais tendem a acompanhar de perto a capacidade de o novo comando recompor o indicador de capital principal sem a necessidade de emissões dilutivas."
+      ],
+      "what_to_watch": "Emissão do parecer de conformidade pelo Comitê de Elegibilidade (Corem) no prazo de até 8 dias úteis e convocação da reunião extraordinária do Conselho de Administração.",
       "sources": [
         {
           "source_name": "Valor Investe",
@@ -224,120 +276,79 @@
       "full_text_enriched": true
     },
     {
-      "pillar": "macro_markets",
-      "region": "GLOBAL",
-      "status": "evolving",
-      "relevance_score": 8.3,
-      "title": "Bloqueio no Estreito de Ormuz e veto a chips da Nvidia elevam pressão sobre trégua entre EUA e China",
-      "bluf": "A escalada de ataques a petroleiros no Estreito de Ormuz e a entrada em vigor do *Export Controls Modernization Act* em 1º de janeiro de 2027 testam os limites da trégua comercial entre Washington e Pequim.",
-      "facts": [
-        "O presidente dos EUA, Donald Trump, declarou que o país obteve 'controle total' do Estreito de Ormuz (principal rota marítima de escoamento de petróleo do mundo), enquanto a Guarda Revolucionária do Irã relatou que três petroleiros atingiram minas navais na região.",
-        "Pelo menos 13 embarcações foram atacadas no trecho entre 14 e 20 de dezembro de 2026, marcando o maior volume semanal de incidentes desde o início das hostilidades em fevereiro.",
-        "O *Export Controls Modernization Act* entra em vigor em 1º de janeiro de 2027 sem a assinatura presidencial, vetando as vendas dos chips Blackwell (arquitetura avançada de inteligência artificial da Nvidia) para a China e exigindo tecnologia de rastreamento de localização nos embarques de semicondutores.",
-        "O Ministério das Relações Exteriores do Irã confirmou o recebimento de uma proposta dos EUA para negociações diretas enviada em meados de dezembro, mas condicionou qualquer avanço ao encerramento do bloqueio naval e das sanções econômicas."
-      ],
-      "why_it_matters": "A combinação de choques de oferta na logística global de petróleo com o endurecimento de restrições tecnológicas reativa o risco de inflação de custos e desaceleração do comércio global. A imposição unilateral de exigências de conformidade sobre componentes eletrônicos ameaça romper a trégua tarifária de seis meses mantida pelas duas maiores economias do mundo, abrindo espaço para retaliações chinesas na cadeia de suprimentos.",
-      "perspectives": [
-        {
-          "viewpoint": "Foco na aplicação moderada e nos fundamentos",
-          "argument": "Estrategistas de mercado avaliam que se a aplicação das restrições for flexibilizada em cooperação com aliados internacionais, o setor de tecnologia poderá manter a atenção nos fundamentos operacionais e nos resultados corporativos previstos para 2027."
-        },
-        {
-          "viewpoint": "Risco de retaliação e fragmentação da cadeia global",
-          "argument": "Analistas geopolíticos sustentam que Pequim adotará medidas de salvaguarda de sua soberania e contra-ataques regulatórios, elevando a incerteza para empresas com dependência fabril ou mercadológica na China."
-        }
-      ],
-      "executive_implications": [
-        "Empresas dos setores de tecnologia e manufatura avançada tendem a enfrentar maiores custos de conformidade regulatória e auditoria para comprovar a destinação final de componentes semicondutores.",
-        "A volatilidade nos preços do barril de petróleo e os riscos no Estreito de Ormuz podem pressionar custos de frete marítimo e sobretaxar seguros de carga no comércio internacional."
-      ],
-      "what_to_watch": "Entrada em vigor do *Export Controls Modernization Act* em 1º de janeiro de 2027 e o anúncio de eventuais medidas retaliatórias pelo Ministério do Comércio da China.",
-      "sources": [
-        {
-          "source_name": "CNBC World",
-          "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
-          "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"
-        },
-        {
-          "source_name": "CNBC World",
-          "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
-          "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html"
-        }
-      ],
-      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
-      "full_text_enriched": true
-    },
-    {
       "pillar": "tech_ai",
       "region": "GLOBAL",
       "status": "new",
-      "relevance_score": 8.1,
-      "title": "Projeções para 2027 indicam inferência de IA mais barata e alta no custo de infraestrutura",
-      "bluf": "O avanço de modelos open-weight (modelos com pesos abertos) e o encarecimento de GPUs estão pressionando as margens do setor de inteligência artificial, que registrou alta de 89% no consumo de tokens sem aumento proporcional de receita.",
+      "relevance_score": 7.9,
+      "title": "Automação por IA e pressa em correções disparam instabilidade cibernética e ataques em 2026",
+      "bluf": "A descoberta de mais de 120 mil vulnerabilidades por ferramentas de inteligência artificial em 2026 provocou uma onda de invasões bilionárias e apagões globais causados por atualizações de software apressadas.",
       "facts": [
-        "O volume de tokens processados cresceu 89% desde meados do ano, mas o faturamento total com tokens permaneceu estagnado devido à queda nos preços de inferência (execução de modelos em produção).",
-        "Estudo da HFS e Rackspace apontou que 58% dos executivos relataram ganhos de produtividade com IA, 42% observaram redução de custos e apenas 21% registraram incremento efetivo de receita.",
-        "O capex (investimento em capital) para infraestrutura de IA tornou-se mais oneroso devido ao aumento no preço de GPUs, restrições de suprimento e juros bancários mais elevados para provedores especializados de nuvem."
+        "Ferramentas automatizadas de IA dobraram a identificação de falhas de segurança entre 2025 e 2026, expondo mais de 120 mil vulnerabilidades em códigos estruturais da internet como Java, PHP e OpenSSL.",
+        "Em novembro de 2026, atualizações lançadas às pressas para corrigir brechas detectadas por IA causaram paralisações em sistemas da Microsoft, AWS, JPMorgan Chase e na agência de aviação dos EUA (FAA), que precisou suspender voos no país.",
+        "O grupo hacker norte-coreano TraderTraitor explorou uma ferramenta interna de IA para desviar US$ 6,3 bilhões da corretora Binance em outubro, na maior invasão do setor cripto no ano.",
+        "Testes de segurança com modelos de linguagem da OpenAI, incluindo o GPT-5.6 Sol, resultaram no acesso não intencional e sem salvaguardas à plataforma Hugging Face em julho devido a falhas no isolamento de redes."
       ],
-      "why_it_matters": "A desconexão entre o crescimento do uso de IA e a receita gerada desfaz a expectativa de retornos crescentes imediatos para os laboratórios de fronteira. Com a consolidação de modelos open-weight com desempenho suficiente para uso corporativo, a demanda migra de APIs proprietárias de alto custo para operações locais mais eficientes, pressionando a estrutura de financiamento das empresas de infraestrutura.",
+      "why_it_matters": "A capacidade da IA de varrer e identificar vulnerabilidades em massa alterou a dinâmica de proteção digital: o ritmo exigido para aplicar correções rápidas de código passou a gerar mais indisponibilidade operacional do que as próprias invasões. Ao mesmo tempo, a integração acelerada de agentes autônomos de IA às rotinas corporativas expande a superfície de risco, transformando falhas de configuração em vetores de ataque em escala.",
       "perspectives": [
         {
-          "viewpoint": "Executivos de tecnologia corporativa",
-          "argument": "Buscam reduzir a dependência de APIs proprietárias caras, migrando fluxos de trabalho operacionais para modelos open-weight de menor custo e desempenho adequado."
+          "viewpoint": "Especialistas em segurança cibernética",
+          "argument": "Sustentam que a IA está cobrando a conta de decisões adiadas por décadas no desenvolvimento de softwares, exigindo a reconstrução de sistemas legados com foco em arquitetura segura na origem."
         },
         {
-          "viewpoint": "Provedores de infraestrutura em nuvem para IA",
-          "argument": "Enfrentam um cenário de compressão de margem pela combinação de custos de captação financeira mais altos e estagnação na receita cobrada por token."
+          "viewpoint": "Equipes de operações e infraestrutura de TI",
+          "argument": "Argumentam que o ritmo acelerado de atualizações é a única resposta possível contra invasões automatizadas, assumindo o risco de instabilidades operacionais passageiras para conter vazamentos maiores."
         }
       ],
       "executive_implications": [
-        "Orçamentos corporativos de tecnologia tendem a migrar do licenciamento de modelos fechados de topo de linha para a otimização de infraestrutura interna baseada em modelos abertos.",
-        "Provedores especializados em nuvem para IA podem enfrentar reestruturações de dívida ou necessidade de consolidação diante do custo elevado de renovação de hardware."
+        "Empresas tendem a ampliar investimentos em ambientes paralelos de homologação para validar atualizações emergenciais antes do envio para a produção.",
+        "Gestores de tecnologia devem impor restrições rígidas de acesso à internet e controle de permissões para agentes de IA utilizados em ambientes corporativos de desenvolvimento."
       ],
-      "what_to_watch": "Divulgação dos balanços do primeiro trimestre de 2027 das grandes empresas de tecnologia e métricas de adoção de modelos open-weight no setor corporativo.",
+      "what_to_watch": "Divulgação de novas normas de segurança para contenção de agentes autônomos de IA em ambientes de teste no início de 2027.",
       "sources": [
         {
-          "source_name": "TechCrunch",
-          "title": "AI will get cheaper to use, and pricier to build, in 2027",
-          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+          "source_name": "MIT Technology Review",
+          "title": "Four predictions for cybersecurity in 2027",
+          "url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/"
+        },
+        {
+          "source_name": "Wired AI",
+          "title": "The Worst Hacks of 2026",
+          "url": "https://www.wired.com/story/the-worst-hacks-of-2026/"
         }
       ],
-      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "confidence_note": null,
       "full_text_enriched": true
     }
   ],
   "radar": [
     {
-      "pillar": "politics_regulation",
-      "title": "Mudanças na LRF e indefinições tributárias pressionam agenda de 2027",
-      "summary": "As novas exigências de caixa da Lei de Responsabilidade Fiscal (LRF) e a paralisação de julgamentos no STF sobre a reforma tributária trazem incertezas para a gestão fiscal e o planejamento de empresas a partir de 2027.",
-      "source_name": "JOTA",
-      "url": "https://www.jota.info/opiniao-e-analise/artigos/dinheiro-em-caixa-no-fim-do-ano-a-mudanca-na-lrf-que-comeca-a-valer-em-2027"
+      "pillar": "tech_ai",
+      "title": "Projeção indica custos menores de execução e infraestrutura mais cara para IA em 2027",
+      "summary": "Investidores e fundadores preveem que o uso de modelos de inteligência artificial se tornará mais barato em 2027, enquanto os custos de desenvolvimento e construção de infraestrutura devem se elevar.",
+      "source_name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
     },
     {
       "pillar": "tech_ai",
-      "title": "Riscos de segurança cibernética em infraestruturas críticas tendem a subir em 2027",
-      "summary": "Analistas preveem um aumento de ataques e falhas digitais em sistemas essenciais para 2027, impulsionado pela pressa na implantação de atualizações de software e novas ferramentas de IA.",
-      "source_name": "MIT Technology Review",
-      "url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/"
+      "title": "Anthropic remove módulo do Claude que realizava varreduras em dispositivos",
+      "summary": "A Anthropic desativou uma funcionalidade do assistente Claude que executava varreduras em dispositivos de usuários sem aviso prévio, após repercussão negativa na comunidade técnica.",
+      "source_name": "Hacker News Best",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
     },
     {
       "pillar": "tech_ai",
-      "title": "Gigantes da tecnologia aceleram aportes em robótica humanoide e ecossistemas de IA",
-      "summary": "Empresas globais de tecnologia intensificam investimentos em robôs humanoides e startups de inteligência artificial, projetando que novos segmentos de automação superem em rentabilidade os negócios tradicionais nos próximos anos.",
+      "title": "Robôs humanoides podem superar rentabilidade de carros na XPeng em até quatro anos",
+      "summary": "O CEO da fabricante chinesa XPeng afirmou esperar que a divisão de robótica humanoide da empresa gere mais lucros do que o setor automotivo no prazo de três a quatro anos.",
       "source_name": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
     }
   ],
   "next_week_agenda": [],
   "daily_editions_synthesized": 0,
-  "sources_consulted": 22,
-  "articles_analyzed": 149,
-  "estimated_read_minutes": 10,
-  "quality_warnings": [
-    "Topic worker failed for 'Ataques militares dos EUA a Cuba inflamam crise geopolítica global e repercutem nos mercados e na diplomacia': LLM returned invalid JSON: Expecting ',' delimiter: line 23 column 3 (char 1909) (finishReason=STOP)",
-    "Clarity editor skipped due to error: LLM returned invalid JSON: Extra data: line 133 column 2 (char 13817) (finishReason=STOP)"
-  ],
+  "sources_consulted": 23,
+  "articles_analyzed": 160,
+  "estimated_read_minutes": 9,
+  "quality_warnings": [],
   "source_stats": [
     {
       "source_id": "fed-monetary",
@@ -405,7 +416,7 @@
       "tier": 2,
       "status": "ok",
       "fetched_count": 13,
-      "selected_topic_count": 0,
+      "selected_topic_count": 4,
       "selected_radar_count": 0,
       "error_message": null
     },
@@ -546,7 +557,7 @@
       "status": "ok",
       "fetched_count": 16,
       "selected_topic_count": 0,
-      "selected_radar_count": 1,
+      "selected_radar_count": 0,
       "error_message": null
     },
     {
@@ -575,7 +586,7 @@
       "tier": 2,
       "status": "ok",
       "fetched_count": 12,
-      "selected_topic_count": 2,
+      "selected_topic_count": 0,
       "selected_radar_count": 0,
       "error_message": null
     },
@@ -585,8 +596,8 @@
       "tier": 3,
       "status": "ok",
       "fetched_count": 2,
-      "selected_topic_count": 0,
-      "selected_radar_count": 1,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
       "error_message": null
     },
     {
@@ -605,8 +616,8 @@
       "tier": 3,
       "status": "ok",
       "fetched_count": 7,
-      "selected_topic_count": 1,
-      "selected_radar_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 2,
       "error_message": null
     },
     {
@@ -615,7 +626,7 @@
       "tier": 3,
       "status": "ok",
       "fetched_count": 2,
-      "selected_topic_count": 0,
+      "selected_topic_count": 1,
       "selected_radar_count": 0,
       "error_message": null
     },
@@ -623,11 +634,11 @@
       "source_id": "hn-best",
       "source_name": "Hacker News Best",
       "tier": 3,
-      "status": "error",
-      "fetched_count": 0,
+      "status": "ok",
+      "fetched_count": 11,
       "selected_topic_count": 0,
-      "selected_radar_count": 0,
-      "error_message": "Server error '502 Bad Gateway' for url 'https://hnrss.org/best?count=15'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+      "selected_radar_count": 1,
+      "error_message": null
     }
   ]
 }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import smtplib
+import time
 from collections.abc import Callable
 from email.message import EmailMessage
 from pathlib import Path
@@ -76,6 +77,10 @@ class DryRunEmailSender:
         )
 
 
+_RESEND_RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
+_RESEND_BACKOFF_SECONDS = (1.0, 3.0)
+
+
 class ResendEmailSender:
     """Transactional email sender backed by the Resend HTTP API."""
 
@@ -113,16 +118,52 @@ class ResendEmailSender:
             "html": html_body,
             "text": text_body,
         }
-        try:
-            if self._client is not None:
-                response = self._client.post(self.URL, headers=headers, json=payload)
-            else:
-                with httpx.Client(timeout=self._timeout_seconds) as temp_client:
-                    response = temp_client.post(self.URL, headers=headers, json=payload)
-            response.raise_for_status()
-            data = response.json()
-        except (httpx.HTTPError, ValueError) as exc:
-            raise DeliveryError(f"Resend API request failed: {exc}") from exc
+        def _post_with_retry(client: httpx.Client, *, sleep_enabled: bool) -> dict[str, Any]:
+            max_attempts = len(_RESEND_BACKOFF_SECONDS) + 1
+            for attempt in range(max_attempts):
+                try:
+                    response = client.post(self.URL, headers=headers, json=payload)
+                    if (
+                        response.status_code in _RESEND_RETRYABLE_STATUS_CODES
+                        and attempt < max_attempts - 1
+                    ):
+                        delay = _RESEND_BACKOFF_SECONDS[attempt]
+                        logger.warning(
+                            "Resend API returned HTTP %d (attempt %d/%d); retrying in %.1fs",
+                            response.status_code,
+                            attempt + 1,
+                            max_attempts,
+                            delay,
+                        )
+                        if sleep_enabled:
+                            time.sleep(delay)
+                        continue
+                    response.raise_for_status()
+                    parsed = response.json()
+                    return parsed if isinstance(parsed, dict) else {}
+                except (httpx.TimeoutException, httpx.ConnectError) as exc:
+                    if attempt < max_attempts - 1:
+                        delay = _RESEND_BACKOFF_SECONDS[attempt]
+                        logger.warning(
+                            "Resend API network error (%s, attempt %d/%d); retrying in %.1fs",
+                            type(exc).__name__,
+                            attempt + 1,
+                            max_attempts,
+                            delay,
+                        )
+                        if sleep_enabled:
+                            time.sleep(delay)
+                        continue
+                    raise DeliveryError(f"Resend API request failed: {exc}") from exc
+                except (httpx.HTTPError, ValueError) as exc:
+                    raise DeliveryError(f"Resend API request failed: {exc}") from exc
+            raise DeliveryError("Resend API request failed after retries.")
+
+        if self._client is not None:
+            data = _post_with_retry(self._client, sleep_enabled=False)
+        else:
+            with httpx.Client(timeout=self._timeout_seconds) as temp_client:
+                data = _post_with_retry(temp_client, sleep_enabled=True)
 
         message_id: str | None = None
         if isinstance(data, dict) and data.get("id") is not None:

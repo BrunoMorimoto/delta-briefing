@@ -804,3 +804,90 @@ def test_synthesize_weekly_normalizes_aliases_and_retries_schema_error() -> None
     assert briefing.topics[0].facts == ["Estudo analisa impacto nos balanços bancários."]
     assert briefing.next_week_agenda[0].window == "Próximos dias"
     assert briefing.next_week_agenda[0].event == "Reunião de supervisores financeiros"
+
+
+def test_parse_json_response_recovers_extra_data_leading_text_and_trailing_commas() -> None:
+    assert parse_json_response('{"ok": true}}\nextra') == {"ok": True}
+    assert parse_json_response('Result follows:\n{"a": 1, "items": [1, 2,],}') == {
+        "a": 1,
+        "items": [1, 2],
+    }
+    with pytest.raises(SynthesisError):
+        parse_json_response("completely invalid text without braces")
+
+
+def test_topic_and_radar_workers_retry_invalid_json_and_normalize_aliases() -> None:
+    articles = build_demo_articles()[:2]
+    topic_bundle = TriagedBundle(
+        event=TriagedEvent(
+            event_id="t1",
+            pillar=Pillar.MACRO_MARKETS,
+            region="BR",
+            canonical_title="Decisão sobre liquidez",
+            article_ids=["A001"],
+            selection_tier="topic",
+            score=EditorialScore(impact=9, persistence=8, novelty=8, breadth=8),
+        ),
+        articles=[articles[0]],
+    )
+    radar_bundle = TriagedBundle(
+        event=TriagedEvent(
+            event_id="r1",
+            pillar=Pillar.TECH_AI,
+            region="GLOBAL",
+            canonical_title="Atualização de IA",
+            article_ids=["A002"],
+            selection_tier="radar",
+            score=EditorialScore(impact=6, persistence=6, novelty=6, breadth=6),
+        ),
+        articles=[articles[1]],
+    )
+    topic_calls = 0
+
+    class RetryAliasProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            nonlocal topic_calls
+            del system_prompt
+            if "single_topic_event" in user_prompt:
+                topic_calls += 1
+                if topic_calls == 1:
+                    raise SynthesisError("LLM returned invalid JSON: Expecting ',' delimiter")
+                return {
+                    "headline": "BC ajusta regra de liquidez",
+                    "summary": "Nova medida amplia exigência de reserva.",
+                    "sources": [
+                        {
+                            "source_name": articles[0].source_name,
+                            "title": articles[0].title,
+                            "url": articles[0].url,
+                        }
+                    ],
+                }
+            if "radar_events" in user_prompt:
+                return {
+                    "notes": [
+                        {"title": "Incomplete item dropped"},
+                        {
+                            "pillar": "tech_ai",
+                            "title": "Nova atualização de modelo",
+                            "bluf": "Reduz latência em operações corporativas.",
+                            "source": articles[1].source_name,
+                            "url": articles[1].url,
+                        },
+                    ]
+                }
+            return {}
+
+    briefing = BriefingSynthesizer(provider=RetryAliasProvider()).synthesize_from_triage(
+        edition_date=date(2026, 12, 29),
+        topic_bundles=[topic_bundle],
+        radar_bundles=[radar_bundle],
+        indicators=build_demo_indicators(),
+        total_sources_consulted=2,
+        total_articles_analyzed=2,
+    )
+    assert topic_calls == 2
+    assert briefing.topics[0].title == "BC ajusta regra de liquidez"
+    assert briefing.topics[0].facts == ["Nova medida amplia exigência de reserva."]
+    assert len(briefing.radar) == 1
+    assert briefing.radar[0].title == "Nova atualização de modelo"

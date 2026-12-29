@@ -50,6 +50,11 @@ class _WeeklySynthesisPayload(BaseModel):
 
 _VALID_PILLARS = frozenset(p.value for p in Pillar)
 _VALID_REGIONS = frozenset({"BR", "GLOBAL", "BR_GLOBAL"})
+_JSON_REPAIR_NOTE = (
+    "\n\nCRITICAL JSON/SCHEMA CORRECTION: Your previous response returned invalid JSON "
+    "or failed schema validation. Return ONLY a single valid JSON object matching the "
+    "exact requested schema, with no trailing commas and no extra text after the closing brace."
+)
 _WEEKLY_SCHEMA_REPAIR_NOTE = (
     "\n\nCRITICAL SCHEMA CORRECTION: Your previous JSON failed validation. "
     "Return STRICT JSON with top-level keys `headline` (non-empty str), "
@@ -160,6 +165,81 @@ def _normalize_weekly_payload(raw: Any) -> dict[str, Any]:
         "radar": radar,
         "next_week_agenda": agenda,
     }
+
+
+def _normalize_topic_payload(
+    raw: Any,
+    *,
+    fallback_pillar: str,
+    fallback_region: str,
+    fallback_title: str,
+) -> dict[str, Any]:
+    """Normalize common LLM alias drifts in a single BriefingTopic JSON payload."""
+    if not isinstance(raw, dict):
+        return {}
+    pillar = str(raw.get("pillar", fallback_pillar)).strip().lower()
+    pillar = pillar if pillar in _VALID_PILLARS else fallback_pillar
+    region = str(raw.get("region", fallback_region)).strip().upper()
+    region = region if region in _VALID_REGIONS else fallback_region
+    status = str(raw.get("status", "new")).strip().lower()
+    status = status if status in {"new", "evolving"} else "new"
+    title = str(
+        raw.get("title") or raw.get("canonical_title") or raw.get("headline") or fallback_title
+    ).strip()
+    bluf = str(raw.get("bluf") or raw.get("summary") or "").strip()
+    raw_facts = raw.get("facts")
+    facts = (
+        [str(f).strip() for f in raw_facts if str(f).strip()]
+        if isinstance(raw_facts, list)
+        else []
+    )
+    if not facts and bluf:
+        facts = [bluf]
+    return {
+        **raw,
+        "pillar": pillar,
+        "region": region,
+        "status": status,
+        "title": title,
+        "bluf": bluf,
+        "facts": facts,
+    }
+
+
+def _normalize_radar_payload(raw: Any) -> dict[str, Any]:
+    """Normalize common LLM alias drifts in Radar payload and drop malformed items."""
+    if not isinstance(raw, dict):
+        return {"radar": []}
+    raw_list = raw.get("radar")
+    if not isinstance(raw_list, list):
+        raw_list = raw.get("items")
+    if not isinstance(raw_list, list):
+        raw_list = raw.get("notes")
+    if not isinstance(raw_list, list):
+        return {"radar": []}
+
+    normalized_items: list[dict[str, Any]] = []
+    for item in raw_list:
+        if not isinstance(item, dict):
+            continue
+        title = str(item.get("title") or item.get("headline") or "").strip()
+        summary = str(item.get("summary") or item.get("bluf") or "").strip()
+        url = str(item.get("url") or "").strip()
+        source_name = str(item.get("source_name") or item.get("source") or "").strip()
+        if not (title and summary and url and source_name):
+            continue
+        pillar = str(item.get("pillar", "")).strip().lower()
+        pillar = pillar if pillar in _VALID_PILLARS else Pillar.MACRO_MARKETS.value
+        normalized_items.append(
+            {
+                "pillar": pillar,
+                "title": title,
+                "summary": summary,
+                "source_name": source_name,
+                "url": url,
+            }
+        )
+    return {"radar": normalized_items}
 
 
 def _serialize_article_for_synthesis(
@@ -311,14 +391,36 @@ class BriefingSynthesizer:
                 "indicators": indicators_dump,
                 "single_topic_event": single_event,
             }
-            try:
-                raw = self._provider.generate_json(
-                    topic_prompt,
-                    json.dumps(payload, ensure_ascii=False, indent=2),
+            serialized_payload = json.dumps(payload, ensure_ascii=False, indent=2)
+            topic: BriefingTopic | None = None
+            last_exc: Exception | None = None
+            for attempt in range(2):
+                prompt = (
+                    serialized_payload
+                    if attempt == 0
+                    else f"{serialized_payload}{_JSON_REPAIR_NOTE}"
                 )
-                topic = BriefingTopic.model_validate(raw)
-            except (SynthesisError, ValidationError, RuntimeError) as exc:
-                msg = f"Topic worker failed for '{bundle.event.canonical_title}': {exc}"
+                try:
+                    raw = self._provider.generate_json(topic_prompt, prompt)
+                    normalized = _normalize_topic_payload(
+                        raw,
+                        fallback_pillar=bundle.event.pillar.value,
+                        fallback_region=bundle.event.region,
+                        fallback_title=bundle.event.canonical_title,
+                    )
+                    topic = BriefingTopic.model_validate(normalized)
+                    break
+                except (SynthesisError, ValidationError, RuntimeError) as exc:
+                    last_exc = exc
+                    if attempt == 0:
+                        logger.warning(
+                            "Topic worker attempt 1 failed for '%s' (%s); retrying once",
+                            bundle.event.canonical_title,
+                            exc,
+                        )
+                        continue
+            if topic is None:
+                msg = f"Topic worker failed for '{bundle.event.canonical_title}': {last_exc}"
                 logger.warning(msg)
                 return None, msg
 
@@ -375,16 +477,27 @@ class BriefingSynthesizer:
                     for bundle in radar_bundles
                 ],
             }
-            try:
-                raw = self._provider.generate_json(
-                    radar_prompt,
-                    json.dumps(payload, ensure_ascii=False, indent=2),
+            serialized_radar = json.dumps(payload, ensure_ascii=False, indent=2)
+            last_exc: Exception | None = None
+            for attempt in range(2):
+                prompt = (
+                    serialized_radar if attempt == 0 else f"{serialized_radar}{_JSON_REPAIR_NOTE}"
                 )
-                return _RadarPayload.model_validate(raw).radar, None
-            except (SynthesisError, ValidationError, RuntimeError) as exc:
-                msg = f"Radar worker failed: {exc}"
-                logger.warning(msg)
-                return [], msg
+                try:
+                    raw = self._provider.generate_json(radar_prompt, prompt)
+                    normalized = _normalize_radar_payload(raw)
+                    return _RadarPayload.model_validate(normalized).radar, None
+                except (SynthesisError, ValidationError, RuntimeError) as exc:
+                    last_exc = exc
+                    if attempt == 0:
+                        logger.warning(
+                            "Radar worker attempt 1 failed (%s); retrying once",
+                            exc,
+                        )
+                        continue
+            msg = f"Radar worker failed: {last_exc}"
+            logger.warning(msg)
+            return [], msg
 
         total_tasks = len(topic_bundles) + (1 if radar_bundles else 0)
         worker_count = max(1, min(self._max_workers, total_tasks))

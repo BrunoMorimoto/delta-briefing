@@ -184,6 +184,47 @@ def test_resend_email_sender_success_and_errors() -> None:
             )
 
 
+def test_resend_email_sender_retries_transient_503_and_does_not_retry_400() -> None:
+    transient_calls = 0
+
+    def transient_handler(_request: httpx.Request) -> httpx.Response:
+        nonlocal transient_calls
+        transient_calls += 1
+        if transient_calls == 1:
+            return httpx.Response(503, text="Service Unavailable")
+        return httpx.Response(200, json={"id": "msg_retry_ok"})
+
+    with httpx.Client(transport=httpx.MockTransport(transient_handler)) as client:
+        result = ResendEmailSender(api_key="k", client=client).send(
+            subject="Daily",
+            html_body="<p>Hi</p>",
+            text_body="Hi",
+            to_address="to@example.com",
+            from_address="from@example.com",
+        )
+    assert transient_calls == 2
+    assert result.delivered is True
+    assert result.message_id == "msg_retry_ok"
+
+    bad_req_calls = 0
+
+    def bad_req_handler(_request: httpx.Request) -> httpx.Response:
+        nonlocal bad_req_calls
+        bad_req_calls += 1
+        return httpx.Response(400, text="Bad Request")
+
+    with httpx.Client(transport=httpx.MockTransport(bad_req_handler)) as client:
+        with pytest.raises(DeliveryError):
+            ResendEmailSender(api_key="k", client=client).send(
+                subject="Daily",
+                html_body="<p>Hi</p>",
+                text_body="Hi",
+                to_address="to@example.com",
+                from_address="from@example.com",
+            )
+    assert bad_req_calls == 1
+
+
 def test_smtp_email_sender_multipart_tls_and_error() -> None:
     with pytest.raises(DeliveryError):
         SMTPEmailSender(host="")

@@ -1,0 +1,633 @@
+{
+  "edition_type": "daily",
+  "edition_number": 4,
+  "edition_date": "2026-12-29",
+  "week_start": null,
+  "week_end": null,
+  "headline": "BCB regulamenta cronograma do Pix para 2027 com crédito integrado e débito em conta-salário",
+  "executive_summary": [
+    "O Banco Central do Brasil divulgou o calendário de implementação do Pix para 2027, dividindo em três etapas a liberação de pagamentos recorrentes em conta-salário, cobrança híbrida e regras de oferta de crédito.",
+    "O governo federal indicou o economista Rossano Maranhão para assumir a presidência do Banco do Brasil em substituição a Tarciana Medeiros, em meio a uma queda de 66,5% no lucro do 3º trimestre de 2026.",
+    "A escalada de ataques a petroleiros no Estreito de Ormuz e a entrada em vigor do *Export Controls Modernization Act* em 1º de janeiro de 2027 testam os limites da trégua comercial entre Washington e Pequim.",
+    "O avanço de modelos open-weight (modelos com pesos abertos) e o encarecimento de GPUs estão pressionando as margens do setor de inteligência artificial, que registrou alta de 89% no consumo de tokens sem aumento proporcional de receita."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 168224.9375,
+      "unit": "pts",
+      "reference_date": "29/12/2026",
+      "delta": "+0.74%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7418.97,
+      "unit": "pts",
+      "reference_date": "28/12/2026",
+      "delta": "-0.16%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6691,
+      "unit": "BRL",
+      "reference_date": "28/12/2026",
+      "delta": "-0.0088",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.04,
+      "unit": "% a.a.",
+      "reference_date": "28/12/2026",
+      "delta": "estável",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 93.05,
+      "unit": "USD",
+      "reference_date": "22/12/2026",
+      "delta": "+1.13%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 15.43,
+      "unit": "pts",
+      "reference_date": "28/12/2026",
+      "delta": "+0.61",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "29/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "28/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.9,
+      "title": "BCB regulamenta cronograma do Pix para 2027 com crédito integrado e débito em conta-salário",
+      "bluf": "O Banco Central do Brasil divulgou o calendário de implementação do Pix para 2027, dividindo em três etapas a liberação de pagamentos recorrentes em conta-salário, cobrança híbrida e regras de oferta de crédito.",
+      "facts": [
+        "A partir de 1º de julho de 2027, titulares de conta-salário poderão autorizar cobranças recorrentes pelo Pix Automático, com painel de gestão de limites no aplicativo do banco.",
+        "A concessão de empréstimos no momento do Pix (Resolução BCB nº 603) exigirá autorização prévia do cliente com carência de 24 horas, vindo desativada por padrão e proibida no crédito rotativo ou em Pix agendado.",
+        "Em 1º de fevereiro de 2027, passa a valer a cobrança híbrida, mecanismo que unifica Pix e boleto e cancela a opção instantânea assim que o código de barras for quitado, evitando pagamentos duplicados.",
+        "A partir de 1º de março de 2027, os aplicativos deverão reformular a interface do Mecanismo Especial de Devolução (MED, ferramenta para contestação de fraudes), garantindo maior clareza sobre prazos e etapas do processo."
+      ],
+      "why_it_matters": "As diretrizes padronizam a jornada de crédito no ecossistema de pagamentos instantâneos para conter a inadimplência e coibir práticas abusivas de concessão. Ao mesmo tempo, a abertura das contas-salário para o Pix Automático expande a escala da arrecadação recorrente no varejo e nos serviços, acirrando a disputa por retenção de depósitos entre grandes bancos e fintechs.",
+      "perspectives": [
+        {
+          "viewpoint": "Regulador e Proteção ao Consumidor",
+          "argument": "As travas operacionais — como o opt-in obrigatório e o banimento do crédito rotativo nas parcelas — reduzem os riscos de sobreendividamento e aumentam a transparência transacional."
+        },
+        {
+          "viewpoint": "Instituições Financeiras e Fintechs",
+          "argument": "O modelo exige novos investimentos em interface e adequação regulatória, mas abre margem para rentabilizar transferências com oferta de crédito no checkout de vendas."
+        }
+      ],
+      "executive_implications": [
+        "Empresas de SaaS, concessionárias e varejistas podem registrar redução nos custos de cobrança e na inadimplência ao migrar débitos recorrentes de cartões para o Pix Automático em contas-salário.",
+        "Instituições de Pagamento (IPs, fintechs sem licença bancária) precisarão firmar parcerias com Sociedades de Crédito Direto (SCD) para conseguir ofertar empréstimos durante o fluxo do Pix.",
+        "Áreas de compliance e TI bancária terão de adaptar os aplicativos até março de 2027 para atender aos novos requisitos operacionais do MED e de cobrança híbrida."
+      ],
+      "what_to_watch": "Adoção facultativa da cobrança híbrida por bancos e emissores de boletos a partir do primeiro gatilho regulatório em 1º de fevereiro de 2027.",
+      "sources": [
+        {
+          "source_name": "Exame Invest",
+          "title": "Conta-salário vai ter Pix? Entenda o que será liberado em 2027",
+          "url": "https://exame.com/invest/minhas-financas/conta-salario-vai-ter-pix-entenda-o-que-sera-liberado-em-2027/"
+        },
+        {
+          "source_name": "Exame Invest",
+          "title": "Banco vai poder oferecer empréstimo na hora do Pix? Veja o que muda e como recusar",
+          "url": "https://exame.com/invest/mercados/banco-vai-poder-oferecer-emprestimo-na-hora-do-pix-veja-o-que-muda-e-como-recusar/"
+        },
+        {
+          "source_name": "Exame Invest",
+          "title": "Pix 2027: o calendário com tudo o que muda em fevereiro, março e julho",
+          "url": "https://exame.com/invest/minhas-financas/pix-2027-o-calendario-com-tudo-o-que-muda-em-fevereiro-marco-e-julho/"
+        },
+        {
+          "source_name": "Finsiders Brasil",
+          "title": "Novas regras do BC para Pix prometem maior rigor na contratação de crédito",
+          "url": "https://finsidersbrasil.com.br/pagamentos/pix/novas-regras-do-bc-para-pix-prometem-maior-rigor-na-contratacao-de-credito/"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.5,
+      "title": "Governo indica Rossano Maranhão para a presidência do Banco do Brasil",
+      "bluf": "O governo federal indicou o economista Rossano Maranhão para assumir a presidência do Banco do Brasil em substituição a Tarciana Medeiros, em meio a uma queda de 66,5% no lucro do 3º trimestre de 2026.",
+      "facts": [
+        "A indicação de Rossano Maranhão, que já presidiu o Banco do Brasil em 2004, foi formalizada pelo Ministério da Fazenda em 29 de dezembro de 2026 e anunciada via fato relevante.",
+        "As ações da instituição (BBAS3) fecharam em alta de 2,54%, cotadas a R$ 14,92 no dia do anúncio, acumulando queda superior a 30% ao longo do ano de 2026.",
+        "O lucro líquido do banco recuou 66,5% no 3º trimestre de 2026 frente ao mesmo período do ano anterior, atingindo R$ 1,3 bilhão, impulsionado por R$ 80,9 bilhões acumulados em PDD (provisões para devedores duvidosos) nos primeiros nove meses do ano.",
+        "A rentabilidade da instituição encolheu com a projeção do ROE (retorno sobre o patrimônio líquido) caindo de 21,4% em 2024 para estimados 5,4% em 2026, pressionada por inadimplência severa no agronegócio e cartões de crédito.",
+        "A posse depende de rito de governança, incluindo parecer em até oito dias úteis pelo Comitê de Pessoas, Sucessão, Remuneração e Elegibilidade (Corem), deliberação do Conselho de Administração e decreto presidencial."
+      ],
+      "why_it_matters": "A disparada da inadimplência no agronegócio reduziu o Índice de Capital Principal (métrica de solvência de capital próprio) do Banco do Brasil para menos de 11%, pressionando a estrutura de capital frente a pares privados. A troca de comando sinaliza uma transição operacional voltada ao rebalanceamento da carteira de crédito e recomposição de margens, em momento de elevada restrição patrimonial.",
+      "perspectives": [
+        {
+          "viewpoint": "Reestruturação operacional e controle de despesas",
+          "argument": "Analistas do BTG Pactual avaliam que a gestão precisará priorizar o freio na concessão de crédito de maior risco e o corte de custos operacionais, incluindo o desligamento projetado de 2,5 mil funcionários para recompor a eficiência em 2027."
+        },
+        {
+          "viewpoint": "Cautela sobre gargalos estruturais de crédito",
+          "argument": "Relatório do Citi pondera que, embora a bagagem do novo executivo reduza o desconto de governança, o re-rating dos papéis depende de evidências concretas de estabilização dos calotes no campo e da resolução dos créditos tributários diferidos."
+        }
+      ],
+      "executive_implications": [
+        "A repacificação de diretrizes de crédito pelo BB pode restruturar os termos e elevar as exigências de garantias para refinanciamentos no setor agropecuário.",
+        "O foco na preservação do capital regulatório tende a limitar o ritmo de distribuição de proventos aos acionistas nos trimestres subsequentes."
+      ],
+      "what_to_watch": "Parecer técnico de conformidade a ser emitido pelo Comitê de Elegibilidade (Corem) em até oito dias úteis e subsequente deliberação do Conselho de Administração.",
+      "sources": [
+        {
+          "source_name": "Valor Investe",
+          "title": "Rossano Maranhão no Banco do Brasil (BBAS3): possíveis caminhos para sair da crise",
+          "url": "https://valorinveste.globo.com/mercados/renda-variavel/empresas/noticia/2026/12/29/rossano-maranhao-no-banco-do-brasil-bbas3-possiveis-caminhos-para-sair-da-crise.ghtml"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "Posse de Maranhão no BB depende de rito que prevê análise e decreto de nomeação",
+          "url": "https://www.infomoney.com.br/politica/posse-de-maranhao-no-bb-depende-de-rito-que-preve-analise-e-decreto-de-nomeacao/"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "Banco do Brasil (BBAS3): ações fecham com alta de 2,5% após anúncio de novo CEO",
+          "url": "https://www.infomoney.com.br/mercados/banco-do-brasil-bbas3-desempenho-ceo/"
+        },
+        {
+          "source_name": "Agência Brasil Economia",
+          "title": "Banco do Brasil confirma indicação de Rossano Maranhão à presidência",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/banco-do-brasil-confirma-indicacao-de-rossano-maranhao-presidencia"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "GLOBAL",
+      "status": "evolving",
+      "relevance_score": 8.3,
+      "title": "Bloqueio no Estreito de Ormuz e veto a chips da Nvidia elevam pressão sobre trégua entre EUA e China",
+      "bluf": "A escalada de ataques a petroleiros no Estreito de Ormuz e a entrada em vigor do *Export Controls Modernization Act* em 1º de janeiro de 2027 testam os limites da trégua comercial entre Washington e Pequim.",
+      "facts": [
+        "O presidente dos EUA, Donald Trump, declarou que o país obteve 'controle total' do Estreito de Ormuz (principal rota marítima de escoamento de petróleo do mundo), enquanto a Guarda Revolucionária do Irã relatou que três petroleiros atingiram minas navais na região.",
+        "Pelo menos 13 embarcações foram atacadas no trecho entre 14 e 20 de dezembro de 2026, marcando o maior volume semanal de incidentes desde o início das hostilidades em fevereiro.",
+        "O *Export Controls Modernization Act* entra em vigor em 1º de janeiro de 2027 sem a assinatura presidencial, vetando as vendas dos chips Blackwell (arquitetura avançada de inteligência artificial da Nvidia) para a China e exigindo tecnologia de rastreamento de localização nos embarques de semicondutores.",
+        "O Ministério das Relações Exteriores do Irã confirmou o recebimento de uma proposta dos EUA para negociações diretas enviada em meados de dezembro, mas condicionou qualquer avanço ao encerramento do bloqueio naval e das sanções econômicas."
+      ],
+      "why_it_matters": "A combinação de choques de oferta na logística global de petróleo com o endurecimento de restrições tecnológicas reativa o risco de inflação de custos e desaceleração do comércio global. A imposição unilateral de exigências de conformidade sobre componentes eletrônicos ameaça romper a trégua tarifária de seis meses mantida pelas duas maiores economias do mundo, abrindo espaço para retaliações chinesas na cadeia de suprimentos.",
+      "perspectives": [
+        {
+          "viewpoint": "Foco na aplicação moderada e nos fundamentos",
+          "argument": "Estrategistas de mercado avaliam que se a aplicação das restrições for flexibilizada em cooperação com aliados internacionais, o setor de tecnologia poderá manter a atenção nos fundamentos operacionais e nos resultados corporativos previstos para 2027."
+        },
+        {
+          "viewpoint": "Risco de retaliação e fragmentação da cadeia global",
+          "argument": "Analistas geopolíticos sustentam que Pequim adotará medidas de salvaguarda de sua soberania e contra-ataques regulatórios, elevando a incerteza para empresas com dependência fabril ou mercadológica na China."
+        }
+      ],
+      "executive_implications": [
+        "Empresas dos setores de tecnologia e manufatura avançada tendem a enfrentar maiores custos de conformidade regulatória e auditoria para comprovar a destinação final de componentes semicondutores.",
+        "A volatilidade nos preços do barril de petróleo e os riscos no Estreito de Ormuz podem pressionar custos de frete marítimo e sobretaxar seguros de carga no comércio internacional."
+      ],
+      "what_to_watch": "Entrada em vigor do *Export Controls Modernization Act* em 1º de janeiro de 2027 e o anúncio de eventuais medidas retaliatórias pelo Ministério do Comércio da China.",
+      "sources": [
+        {
+          "source_name": "CNBC World",
+          "title": "Trump says U.S. has 'total control' of Hormuz as Iran questions Washington's commitment to talks",
+          "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"
+        },
+        {
+          "source_name": "CNBC World",
+          "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to test",
+          "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "tech_ai",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.1,
+      "title": "Projeções para 2027 indicam inferência de IA mais barata e alta no custo de infraestrutura",
+      "bluf": "O avanço de modelos open-weight (modelos com pesos abertos) e o encarecimento de GPUs estão pressionando as margens do setor de inteligência artificial, que registrou alta de 89% no consumo de tokens sem aumento proporcional de receita.",
+      "facts": [
+        "O volume de tokens processados cresceu 89% desde meados do ano, mas o faturamento total com tokens permaneceu estagnado devido à queda nos preços de inferência (execução de modelos em produção).",
+        "Estudo da HFS e Rackspace apontou que 58% dos executivos relataram ganhos de produtividade com IA, 42% observaram redução de custos e apenas 21% registraram incremento efetivo de receita.",
+        "O capex (investimento em capital) para infraestrutura de IA tornou-se mais oneroso devido ao aumento no preço de GPUs, restrições de suprimento e juros bancários mais elevados para provedores especializados de nuvem."
+      ],
+      "why_it_matters": "A desconexão entre o crescimento do uso de IA e a receita gerada desfaz a expectativa de retornos crescentes imediatos para os laboratórios de fronteira. Com a consolidação de modelos open-weight com desempenho suficiente para uso corporativo, a demanda migra de APIs proprietárias de alto custo para operações locais mais eficientes, pressionando a estrutura de financiamento das empresas de infraestrutura.",
+      "perspectives": [
+        {
+          "viewpoint": "Executivos de tecnologia corporativa",
+          "argument": "Buscam reduzir a dependência de APIs proprietárias caras, migrando fluxos de trabalho operacionais para modelos open-weight de menor custo e desempenho adequado."
+        },
+        {
+          "viewpoint": "Provedores de infraestrutura em nuvem para IA",
+          "argument": "Enfrentam um cenário de compressão de margem pela combinação de custos de captação financeira mais altos e estagnação na receita cobrada por token."
+        }
+      ],
+      "executive_implications": [
+        "Orçamentos corporativos de tecnologia tendem a migrar do licenciamento de modelos fechados de topo de linha para a otimização de infraestrutura interna baseada em modelos abertos.",
+        "Provedores especializados em nuvem para IA podem enfrentar reestruturações de dívida ou necessidade de consolidação diante do custo elevado de renovação de hardware."
+      ],
+      "what_to_watch": "Divulgação dos balanços do primeiro trimestre de 2027 das grandes empresas de tecnologia e métricas de adoção de modelos open-weight no setor corporativo.",
+      "sources": [
+        {
+          "source_name": "TechCrunch",
+          "title": "AI will get cheaper to use, and pricier to build, in 2027",
+          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "politics_regulation",
+      "title": "Mudanças na LRF e indefinições tributárias pressionam agenda de 2027",
+      "summary": "As novas exigências de caixa da Lei de Responsabilidade Fiscal (LRF) e a paralisação de julgamentos no STF sobre a reforma tributária trazem incertezas para a gestão fiscal e o planejamento de empresas a partir de 2027.",
+      "source_name": "JOTA",
+      "url": "https://www.jota.info/opiniao-e-analise/artigos/dinheiro-em-caixa-no-fim-do-ano-a-mudanca-na-lrf-que-comeca-a-valer-em-2027"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Riscos de segurança cibernética em infraestruturas críticas tendem a subir em 2027",
+      "summary": "Analistas preveem um aumento de ataques e falhas digitais em sistemas essenciais para 2027, impulsionado pela pressa na implantação de atualizações de software e novas ferramentas de IA.",
+      "source_name": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Gigantes da tecnologia aceleram aportes em robótica humanoide e ecossistemas de IA",
+      "summary": "Empresas globais de tecnologia intensificam investimentos em robôs humanoides e startups de inteligência artificial, projetando que novos segmentos de automação superem em rentabilidade os negócios tradicionais nos próximos anos.",
+      "source_name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+    }
+  ],
+  "next_week_agenda": [],
+  "daily_editions_synthesized": 0,
+  "sources_consulted": 22,
+  "articles_analyzed": 149,
+  "estimated_read_minutes": 10,
+  "quality_warnings": [
+    "Topic worker failed for 'Ataques militares dos EUA a Cuba inflamam crise geopolítica global e repercutem nos mercados e na diplomacia': LLM returned invalid JSON: Expecting ',' delimiter: line 23 column 3 (char 1909) (finishReason=STOP)",
+    "Clarity editor skipped due to error: LLM returned invalid JSON: Extra data: line 133 column 2 (char 13817) (finishReason=STOP)"
+  ],
+  "source_stats": [
+    {
+      "source_id": "fed-monetary",
+      "source_name": "Federal Reserve Monetary Policy",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-press",
+      "source_name": "Bank for International Settlements",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ecb-press",
+      "source_name": "European Central Bank",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "boe-news",
+      "source_name": "Bank of England",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bcb-noticias",
+      "source_name": "Banco Central do Brasil",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cvm-legislacao",
+      "source_name": "CVM Legislação",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "financial-times",
+      "source_name": "Financial Times",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 13,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "valor-investe",
+      "source_name": "Valor Investe",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-finance",
+      "source_name": "CNBC Finance",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "infomoney",
+      "source_name": "InfoMoney",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-economia",
+      "source_name": "Agência Brasil Economia",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "oilprice",
+      "source_name": "OilPrice",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 15,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "brazil-journal",
+      "source_name": "Brazil Journal",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "neofeed",
+      "source_name": "NeoFeed",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 8,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "exame-invest",
+      "source_name": "Exame Invest",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 3,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-business",
+      "source_name": "BBC Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "pipeline-valor",
+      "source_name": "Pipeline Valor",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "fintechs-brasil",
+      "source_name": "Finsiders Brasil",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "poder360",
+      "source_name": "Poder360",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "camara-noticias",
+      "source_name": "Câmara dos Deputados Economia",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "jota",
+      "source_name": "JOTA",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 16,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-politica",
+      "source_name": "Agência Brasil Política",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-world",
+      "source_name": "BBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 15,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-world",
+      "source_name": "CNBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 12,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "mit-tech-review",
+      "source_name": "MIT Technology Review",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "ars-technica",
+      "source_name": "Ars Technica",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 7,
+      "selected_topic_count": 1,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "wired-ai",
+      "source_name": "Wired AI",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "hn-best",
+      "source_name": "Hacker News Best",
+      "tier": 3,
+      "status": "error",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": "Server error '502 Bad Gateway' for url 'https://hnrss.org/best?count=15'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    }
+  ]
+}

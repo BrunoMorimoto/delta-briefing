@@ -8,6 +8,7 @@ from pathlib import Path
 
 from executive_briefing.models import Pillar, RawArticle, ReaderProfileConfig, SourceConfig
 from executive_briefing.processing.triage import TriageEngine, balance_candidates_round_robin
+from executive_briefing.synthesis.base import SynthesisError
 from executive_briefing.synthesis.providers import MockLLMProvider
 
 
@@ -317,3 +318,153 @@ def test_triage_engine_blocks_topic_articles_and_overlapping_titles_in_radar() -
     )
     assert [b.event.event_id for b in outcome.topics] == ["t1"]
     assert [b.event.event_id for b in outcome.radar] == ["r-valid"]
+
+
+def test_triage_reduce_normalizes_missing_canonical_title_from_alias_and_finalists() -> None:
+    """Reproduce Dec 29 incident: flash-lite omitted canonical_title in Reduce."""
+    articles = [
+        _art(
+            "bcb",
+            "Copom mantém Selic estável",
+            "https://bcb.gov.br/1",
+            pillar=Pillar.MACRO_MARKETS,
+        ),
+        _art(
+            "ft",
+            "Global banks raise liquidity",
+            "https://ft.com/1",
+            pillar=Pillar.BUSINESS_MANAGEMENT,
+        ),
+    ]
+
+    class MissingTitleReduceProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt
+            payload = json.loads(user_prompt)
+            if "triage_candidates" in payload:
+                return {
+                    "events": [
+                        {
+                            "event_id": "evt-01",
+                            "pillar": "macro_markets",
+                            "region": "BR",
+                            "title": "Copom mantém taxa Selic inalterada",
+                            "ids": ["A001"],
+                            "tier": "topic",
+                            "scores": {
+                                "impact": 9.0,
+                                "persistence": 8.0,
+                                "novelty": 7.5,
+                                "breadth": 8.5,
+                            },
+                        },
+                        {
+                            "event_id": "evt-02",
+                            "pillar": "business_management",
+                            "region": "GLOBAL",
+                            "article_ids": ["A002"],
+                            "selection_tier": "topic",
+                            "score": 8.0,
+                        },
+                    ],
+                    "discarded_count": 0,
+                }
+            return {"events": [], "discarded_count": 0}
+
+    outcome = TriageEngine(
+        provider=MissingTitleReduceProvider(),
+        prompt_path=Path("prompts/triage_rubric.md"),
+        map_threshold=50,
+    ).triage(
+        edition_date=date(2026, 12, 29),
+        articles=articles,
+        max_topics=4,
+        max_radar_notes=2,
+        min_topic_score=6.0,
+    )
+    titles = {b.event.canonical_title for b in outcome.topics}
+    assert "Copom mantém taxa Selic inalterada" in titles
+    assert "Global banks raise liquidity" in titles
+
+
+def test_triage_reduce_retries_schema_error_before_falling_back() -> None:
+    articles = [
+        _art("bcb", "BCB publica regra de capital", "https://bcb.gov.br/cap"),
+        _art("cvm", "CVM atualiza norma de fundos", "https://cvm.gov.br/fundos"),
+    ]
+    calls = 0
+
+    class RetryThenOkProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            nonlocal calls
+            del system_prompt
+            calls += 1
+            if calls == 1:
+                assert "CRITICAL SCHEMA CORRECTION" not in user_prompt
+                return {"events": [], "discarded_count": 0}
+            assert "CRITICAL SCHEMA CORRECTION" in user_prompt
+            return {
+                "events": [
+                    {
+                        "event_id": "evt-01",
+                        "pillar": "macro_markets",
+                        "region": "BR",
+                        "canonical_title": "BC publica nova regra de capital",
+                        "article_ids": ["A001"],
+                        "selection_tier": "topic",
+                        "score": {
+                            "impact": 8.5,
+                            "persistence": 8.0,
+                            "novelty": 8.0,
+                            "breadth": 8.0,
+                        },
+                    }
+                ],
+                "discarded_count": 1,
+            }
+
+    outcome = TriageEngine(
+        provider=RetryThenOkProvider(),
+        prompt_path=Path("prompts/triage_rubric.md"),
+        map_threshold=50,
+    ).triage(
+        edition_date=date(2026, 12, 29),
+        articles=articles,
+        max_topics=4,
+        max_radar_notes=2,
+        min_topic_score=6.0,
+    )
+    assert calls == 2
+    assert [b.event.canonical_title for b in outcome.topics] == ["BC publica nova regra de capital"]
+
+
+def test_triage_reduce_falls_back_deterministically_to_map_finalists_on_persistent_error() -> None:
+    mock = MockLLMProvider()
+    articles = [
+        _art("bcb", f"BCB norma {i}", f"https://bcb.gov.br/{i}", pillar=Pillar.MACRO_MARKETS)
+        for i in range(4)
+    ] + [
+        _art("tc", f"AI launch {i}", f"https://tc.com/{i}", pillar=Pillar.TECH_AI)
+        for i in range(4)
+    ]
+
+    class BrokenReduceProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            del system_prompt, user_prompt
+            raise SynthesisError("persistent 503 during reduce")
+
+    outcome = TriageEngine(
+        provider=BrokenReduceProvider(),
+        map_provider=mock,
+        prompt_path=Path("prompts/triage_rubric.md"),
+        map_prompt_path=Path("prompts/triage_map.md"),
+        map_threshold=2,
+    ).triage(
+        edition_date=date(2026, 12, 29),
+        articles=articles,
+        max_topics=4,
+        max_radar_notes=3,
+        min_topic_score=6.0,
+    )
+    assert outcome.used_map_reduce is True
+    assert len(outcome.topics) >= 1

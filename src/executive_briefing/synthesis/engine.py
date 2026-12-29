@@ -48,6 +48,120 @@ class _WeeklySynthesisPayload(BaseModel):
     next_week_agenda: list[AgendaItem] = Field(default_factory=list)
 
 
+_VALID_PILLARS = frozenset(p.value for p in Pillar)
+_VALID_REGIONS = frozenset({"BR", "GLOBAL", "BR_GLOBAL"})
+_WEEKLY_SCHEMA_REPAIR_NOTE = (
+    "\n\nCRITICAL SCHEMA CORRECTION: Your previous JSON failed validation. "
+    "Return STRICT JSON with top-level keys `headline` (non-empty str), "
+    "`executive_summary` (list[str]), `topics` (list of BriefingTopic objects with "
+    "`pillar`, `region`, `title`, `bluf`, non-empty `facts`, `sources`), "
+    "`radar` (list of RadarNote), and `next_week_agenda` (list of `{window, event, "
+    "why_it_matters, pillar}`)."
+)
+
+
+def _normalize_weekly_payload(raw: Any) -> dict[str, Any]:
+    """Normalize common LLM alias drifts in weekly synthesis JSON before validation."""
+    if not isinstance(raw, dict):
+        return {}
+    headline = str(raw.get("headline") or raw.get("title") or "").strip()
+    raw_summary = (
+        raw.get("executive_summary")
+        if raw.get("executive_summary") is not None
+        else raw.get("summary")
+    )
+    if isinstance(raw_summary, list):
+        executive_summary = [str(item).strip() for item in raw_summary if str(item).strip()]
+    elif isinstance(raw_summary, str) and raw_summary.strip():
+        executive_summary = [raw_summary.strip()]
+    else:
+        executive_summary = []
+
+    topics: list[dict[str, Any]] = []
+    for item in raw.get("topics") or []:
+        if not isinstance(item, dict):
+            continue
+        pillar = str(item.get("pillar", "")).strip().lower()
+        pillar = pillar if pillar in _VALID_PILLARS else Pillar.MACRO_MARKETS.value
+        region = str(item.get("region", "")).strip().upper()
+        region = region if region in _VALID_REGIONS else "GLOBAL"
+        status = str(item.get("status", "new")).strip().lower()
+        status = status if status in {"new", "evolving"} else "new"
+        title = str(item.get("title") or item.get("canonical_title") or "").strip()
+        bluf = str(item.get("bluf") or item.get("summary") or "").strip()
+        raw_facts = item.get("facts")
+        facts = (
+            [str(f).strip() for f in raw_facts if str(f).strip()]
+            if isinstance(raw_facts, list)
+            else []
+        )
+        if not facts and bluf:
+            facts = [bluf]
+        if not title or not facts:
+            continue
+        topics.append(
+            {
+                **item,
+                "pillar": pillar,
+                "region": region,
+                "status": status,
+                "title": title,
+                "bluf": bluf,
+                "facts": facts,
+            }
+        )
+
+    radar: list[dict[str, Any]] = []
+    for item in raw.get("radar") or []:
+        if not isinstance(item, dict):
+            continue
+        title = str(item.get("title") or "").strip()
+        summary = str(item.get("summary") or item.get("bluf") or "").strip()
+        url = str(item.get("url") or "").strip()
+        source_name = str(item.get("source_name") or "").strip()
+        if not (title and summary and url and source_name):
+            continue
+        pillar = str(item.get("pillar", "")).strip().lower()
+        pillar = pillar if pillar in _VALID_PILLARS else Pillar.MACRO_MARKETS.value
+        radar.append(
+            {
+                "pillar": pillar,
+                "title": title,
+                "summary": summary,
+                "source_name": source_name,
+                "url": url,
+            }
+        )
+
+    agenda: list[dict[str, Any]] = []
+    for item in raw.get("next_week_agenda") or []:
+        if not isinstance(item, dict):
+            continue
+        window = str(item.get("window") or item.get("date") or "Próximos dias").strip()
+        event = str(item.get("event") or item.get("title") or "").strip()
+        why = str(item.get("why_it_matters") or item.get("summary") or "").strip()
+        if not event:
+            continue
+        pillar = str(item.get("pillar", "")).strip().lower()
+        pillar = pillar if pillar in _VALID_PILLARS else Pillar.MACRO_MARKETS.value
+        agenda.append(
+            {
+                "window": window or "Próximos dias",
+                "event": event,
+                "why_it_matters": why,
+                "pillar": pillar,
+            }
+        )
+
+    return {
+        "headline": headline,
+        "executive_summary": executive_summary,
+        "topics": topics,
+        "radar": radar,
+        "next_week_agenda": agenda,
+    }
+
+
 def _serialize_article_for_synthesis(
     article: RawArticle,
     *,
@@ -413,14 +527,31 @@ class BriefingSynthesizer:
                 for article in weekly_articles
             ],
         }
-        try:
-            raw = self._provider.generate_json(
-                system_prompt,
-                json.dumps(payload, ensure_ascii=False, indent=2),
+        serialized_payload = json.dumps(payload, ensure_ascii=False, indent=2)
+        parsed: _WeeklySynthesisPayload | None = None
+        last_error: Exception | None = None
+        for attempt in range(2):
+            prompt = (
+                serialized_payload
+                if attempt == 0
+                else f"{serialized_payload}{_WEEKLY_SCHEMA_REPAIR_NOTE}"
             )
-            parsed = _WeeklySynthesisPayload.model_validate(raw)
-        except (SynthesisError, ValidationError, RuntimeError) as exc:
-            raise SynthesisError(f"Weekly synthesis failed: {exc}") from exc
+            try:
+                raw = self._provider.generate_json(system_prompt, prompt)
+                normalized = _normalize_weekly_payload(raw)
+                parsed = _WeeklySynthesisPayload.model_validate(normalized)
+                break
+            except (SynthesisError, ValidationError, RuntimeError) as exc:
+                last_error = exc
+                if attempt == 0:
+                    logger.warning(
+                        "Weekly synthesis failed validation (%s); retrying with schema note",
+                        exc,
+                    )
+                    continue
+                raise SynthesisError(f"Weekly synthesis failed: {exc}") from exc
+        if parsed is None:
+            raise SynthesisError(f"Weekly synthesis failed: {last_error}")
 
         draft = DailyBriefing(
             edition_type="weekly",

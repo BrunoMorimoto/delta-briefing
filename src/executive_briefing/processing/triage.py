@@ -13,6 +13,8 @@ from typing import Any
 from pydantic import BaseModel, Field, ValidationError
 
 from executive_briefing.models import (
+    EditorialScore,
+    Pillar,
     RawArticle,
     ReaderProfileConfig,
     SourceConfig,
@@ -104,6 +106,286 @@ def _serialize_candidate(
         "title": article.title,
         "summary": article.summary[:200],
     }
+
+
+_VALID_REGIONS = frozenset({"BR", "GLOBAL", "BR_GLOBAL"})
+_VALID_TIERS = frozenset({"topic", "radar", "discard"})
+_VALID_STATUSES = frozenset({"new", "evolving"})
+_VALID_PILLARS = frozenset(p.value for p in Pillar)
+_TRIAGE_SCHEMA_REPAIR_NOTE = (
+    "\n\nCRITICAL SCHEMA CORRECTION: Your previous JSON failed validation. "
+    "Return STRICT JSON with top-level keys `events` (list) and `discarded_count` (int). "
+    "Every object inside `events` MUST include: "
+    "`event_id` (str), `pillar` (`macro_markets|business_management|politics_regulation|tech_ai`), "
+    "`region` (`BR|GLOBAL|BR_GLOBAL`), `canonical_title` (non-empty str in pt-BR), "
+    "`article_ids` (non-empty list of valid IDs from the input), "
+    "`selection_tier` (`topic|radar|discard`), "
+    "`score` (`{impact, persistence, novelty, breadth}` numbers 0.0-10.0), "
+    "`rationale` (str), and `status` (`new|evolving`)."
+)
+
+
+def _clamp_score(value: Any, default: float = 6.5) -> float:
+    try:
+        numeric = float(value)
+    except (TypeError, ValueError):
+        return default
+    return max(0.0, min(10.0, numeric))
+
+
+def _coerce_article_ids(raw_event: dict[str, Any]) -> list[str]:
+    raw_ids = (
+        raw_event.get("article_ids")
+        if raw_event.get("article_ids") is not None
+        else raw_event.get("articles")
+        if raw_event.get("articles") is not None
+        else raw_event.get("ids")
+    )
+    if isinstance(raw_ids, str):
+        cleaned = raw_ids.strip()
+        return [cleaned] if cleaned else []
+    if isinstance(raw_ids, list):
+        return [str(item).strip() for item in raw_ids if str(item).strip()]
+    return []
+
+
+def _normalize_score_dict(
+    raw_event: dict[str, Any],
+    fallback_score: dict[str, Any] | None,
+) -> dict[str, float]:
+    raw_score = (
+        raw_event.get("score")
+        if raw_event.get("score") is not None
+        else raw_event.get("scores")
+    )
+    if isinstance(raw_score, dict):
+        return {
+            dim: _clamp_score(raw_score.get(dim), default=6.5)
+            for dim in ("impact", "persistence", "novelty", "breadth")
+        }
+    if isinstance(raw_score, (int, float)):
+        clamped = _clamp_score(raw_score, default=6.5)
+        return {dim: clamped for dim in ("impact", "persistence", "novelty", "breadth")}
+    if isinstance(fallback_score, dict):
+        return {
+            dim: _clamp_score(fallback_score.get(dim), default=7.0)
+            for dim in ("impact", "persistence", "novelty", "breadth")
+        }
+    return {dim: 7.0 for dim in ("impact", "persistence", "novelty", "breadth")}
+
+
+def _normalize_triage_payload(
+    raw: Any,
+    *,
+    article_by_id: dict[str, RawArticle],
+    prior_finalists: list[dict[str, Any]] | None = None,
+) -> TriagePlan:
+    """Normalize common LLM schema drifts and validate triaged events defensively."""
+    if not isinstance(raw, dict):
+        return TriagePlan(events=[], discarded_count=0)
+
+    finalist_by_aid: dict[str, dict[str, Any]] = {}
+    for finalist in prior_finalists or []:
+        for aid in finalist.get("article_ids", []):
+            finalist_by_aid.setdefault(str(aid).strip(), finalist)
+
+    raw_events = raw.get("events")
+    if not isinstance(raw_events, list):
+        raw_events = []
+
+    validated_events: list[TriagedEvent] = []
+    for idx, item in enumerate(raw_events, start=1):
+        if not isinstance(item, dict):
+            continue
+        article_ids = _coerce_article_ids(item)
+        if not article_ids:
+            logger.warning("Skipping triaged event #%d with no article_ids", idx)
+            continue
+
+        matched_finalist = next(
+            (finalist_by_aid[aid] for aid in article_ids if aid in finalist_by_aid),
+            None,
+        )
+        matched_article = next(
+            (article_by_id[aid] for aid in article_ids if aid in article_by_id),
+            None,
+        )
+
+        title = ""
+        for key in ("canonical_title", "title", "headline", "topic_title", "event_title"):
+            val = item.get(key)
+            if isinstance(val, str) and val.strip():
+                title = val.strip()
+                break
+        if not title and matched_finalist:
+            title = str(matched_finalist.get("canonical_title", "")).strip()
+        if not title and matched_article:
+            title = matched_article.title.strip()
+        if not title:
+            title = f"Evento {idx}"
+
+        raw_pillar = str(item.get("pillar", "")).strip().lower()
+        if raw_pillar in _VALID_PILLARS:
+            pillar_val = raw_pillar
+        elif matched_finalist and str(matched_finalist.get("pillar", "")).strip().lower() in (
+            _VALID_PILLARS
+        ):
+            pillar_val = str(matched_finalist["pillar"]).strip().lower()
+        elif matched_article is not None:
+            pillar_val = matched_article.pillar.value
+        else:
+            pillar_val = Pillar.MACRO_MARKETS.value
+
+        raw_region = str(item.get("region", "")).strip().upper()
+        if raw_region in _VALID_REGIONS:
+            region_val = raw_region
+        elif matched_finalist and str(matched_finalist.get("region", "")).strip().upper() in (
+            _VALID_REGIONS
+        ):
+            region_val = str(matched_finalist["region"]).strip().upper()
+        elif matched_article is not None:
+            region_val = matched_article.region
+        else:
+            region_val = "GLOBAL"
+
+        raw_tier = str(item.get("selection_tier") or item.get("tier") or "").strip().lower()
+        tier_val = raw_tier if raw_tier in _VALID_TIERS else "topic"
+
+        raw_status = str(item.get("status", "")).strip().lower()
+        status_val = raw_status if raw_status in _VALID_STATUSES else "new"
+
+        fallback_score = matched_finalist.get("score") if matched_finalist else None
+        score_dict = _normalize_score_dict(item, fallback_score)
+
+        event_id = str(item.get("event_id") or f"evt-{idx:02d}").strip() or f"evt-{idx:02d}"
+        rationale = str(
+            item.get("rationale")
+            or (matched_finalist.get("rationale", "") if matched_finalist else "")
+            or ""
+        ).strip()
+
+        normalized_event = {
+            "event_id": event_id,
+            "pillar": pillar_val,
+            "region": region_val,
+            "canonical_title": title,
+            "article_ids": article_ids,
+            "selection_tier": tier_val,
+            "score": score_dict,
+            "rationale": rationale,
+            "status": status_val,
+        }
+        try:
+            validated_events.append(TriagedEvent.model_validate(normalized_event))
+        except ValidationError as exc:
+            logger.warning("Dropping malformed triaged event '%s': %s", event_id, exc)
+
+    try:
+        discarded = max(0, int(raw.get("discarded_count", 0) or 0))
+    except (TypeError, ValueError):
+        discarded = 0
+
+    return TriagePlan(events=validated_events, discarded_count=discarded)
+
+
+def _build_deterministic_fallback_plan(
+    all_finalists: list[dict[str, Any]],
+    *,
+    max_topics: int,
+    max_radar_notes: int,
+    prior_discarded: int,
+) -> TriagePlan:
+    """Build a valid TriagePlan deterministically from Stage 2A Map finalists."""
+    ranked = sorted(
+        all_finalists,
+        key=lambda f: (
+            float(f.get("score_overall", 0.0) or 0.0),
+            -int(f.get("best_tier", 2) or 2),
+            len(f.get("article_ids", [])),
+        ),
+        reverse=True,
+    )
+    events: list[TriagedEvent] = []
+    topic_limit = max_topics + 2
+    radar_limit = topic_limit + max_radar_notes + 2
+    for idx, finalist in enumerate(ranked[:radar_limit], start=1):
+        article_ids = [str(aid).strip() for aid in finalist.get("article_ids", []) if str(aid)]
+        if not article_ids:
+            continue
+        raw_score = finalist.get("score")
+        if isinstance(raw_score, dict):
+            score = EditorialScore(
+                impact=_clamp_score(raw_score.get("impact"), 6.5),
+                persistence=_clamp_score(raw_score.get("persistence"), 6.5),
+                novelty=_clamp_score(raw_score.get("novelty"), 6.5),
+                breadth=_clamp_score(raw_score.get("breadth"), 6.5),
+            )
+        else:
+            overall = _clamp_score(finalist.get("score_overall"), 6.5)
+            score = EditorialScore(
+                impact=overall,
+                persistence=overall,
+                novelty=overall,
+                breadth=overall,
+            )
+        pillar_raw = str(finalist.get("pillar", Pillar.MACRO_MARKETS.value)).strip().lower()
+        pillar = Pillar(pillar_raw) if pillar_raw in _VALID_PILLARS else Pillar.MACRO_MARKETS
+        region_raw = str(finalist.get("region", "GLOBAL")).strip().upper()
+        region = region_raw if region_raw in _VALID_REGIONS else "GLOBAL"
+        status_raw = str(finalist.get("status", "new")).strip().lower()
+        status = status_raw if status_raw in _VALID_STATUSES else "new"
+        tier = "topic" if idx <= topic_limit else "radar"
+        events.append(
+            TriagedEvent(
+                event_id=f"map-fb-{idx:02d}",
+                pillar=pillar,
+                region=region,  # type: ignore[arg-type]
+                canonical_title=str(finalist.get("canonical_title") or f"Evento {idx}").strip(),
+                article_ids=article_ids,
+                selection_tier=tier,  # type: ignore[arg-type]
+                score=score,
+                rationale=str(finalist.get("rationale") or "").strip(),
+                status=status,  # type: ignore[arg-type]
+            )
+        )
+    return TriagePlan(events=events, discarded_count=prior_discarded)
+
+
+def _invoke_triage_plan(
+    provider: LLMProvider,
+    system_prompt: str,
+    payload: dict[str, Any],
+    *,
+    article_by_id: dict[str, RawArticle],
+    prior_finalists: list[dict[str, Any]] | None = None,
+    stage_label: str = "Reduce",
+) -> TriagePlan:
+    """Call an LLM triage stage with normalization and one schema-correction retry."""
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+    last_error: Exception | None = None
+    for attempt in range(2):
+        prompt = serialized if attempt == 0 else f"{serialized}{_TRIAGE_SCHEMA_REPAIR_NOTE}"
+        try:
+            raw = provider.generate_json(system_prompt, prompt)
+            plan = _normalize_triage_payload(
+                raw,
+                article_by_id=article_by_id,
+                prior_finalists=prior_finalists,
+            )
+            if plan.events or not (prior_finalists or article_by_id):
+                return plan
+            raise SynthesisError(f"{stage_label} triage returned zero valid events.")
+        except (SynthesisError, ValidationError) as exc:
+            last_error = exc
+            if attempt == 0:
+                logger.warning(
+                    "%s triage output failed validation (%s); retrying with schema instructions",
+                    stage_label,
+                    exc,
+                )
+                continue
+            raise SynthesisError(f"{stage_label} triage failed after schema retry: {exc}") from exc
+    raise SynthesisError(f"{stage_label} triage failed: {last_error}")
 
 
 class TriageEngine:
@@ -236,7 +518,7 @@ class TriageEngine:
                     map_prompt,
                     json.dumps(payload, ensure_ascii=False, indent=2),
                 )
-                pillar_plan = TriagePlan.model_validate(raw)
+                pillar_plan = _normalize_triage_payload(raw, article_by_id=article_by_id)
             except (SynthesisError, ValidationError, RuntimeError) as exc:
                 logger.warning(
                     "Map triage failed for pillar '%s' (%s); passing raw items to Reduce",
@@ -327,14 +609,27 @@ class TriageEngine:
             "reader_profile": profile_dump,
             "triage_reduce_candidates": all_finalists,
         }
-        raw_reduce = self._provider.generate_json(
-            reduce_prompt,
-            json.dumps(reduce_payload, ensure_ascii=False, indent=2),
-        )
         try:
-            plan = TriagePlan.model_validate(raw_reduce)
-        except ValidationError as exc:
-            raise SynthesisError(f"Reduce triage output failed schema validation: {exc}") from exc
+            plan = _invoke_triage_plan(
+                self._provider,
+                reduce_prompt,
+                reduce_payload,
+                article_by_id=article_by_id,
+                prior_finalists=all_finalists,
+                stage_label="Reduce",
+            )
+        except (SynthesisError, ValidationError, RuntimeError) as exc:
+            logger.warning(
+                "Stage 2B Reduce failed (%s); falling back deterministically to %d Map finalist(s)",
+                exc,
+                len(all_finalists),
+            )
+            plan = _build_deterministic_fallback_plan(
+                all_finalists,
+                max_topics=max_topics,
+                max_radar_notes=max_radar_notes,
+                prior_discarded=prior_discarded,
+            )
         return plan.model_copy(
             update={"discarded_count": max(plan.discarded_count, prior_discarded)}
         )
@@ -364,14 +659,13 @@ class TriageEngine:
             ],
         }
         system_prompt = self._prompt_path.read_text(encoding="utf-8")
-        raw_result = self._provider.generate_json(
+        return _invoke_triage_plan(
+            self._provider,
             system_prompt,
-            json.dumps(payload, ensure_ascii=False, indent=2),
+            payload,
+            article_by_id=article_by_id,
+            stage_label="Single-stage",
         )
-        try:
-            return TriagePlan.model_validate(raw_result)
-        except ValidationError as exc:
-            raise SynthesisError(f"Triage output failed schema validation: {exc}") from exc
 
     def _finalize_plan(
         self,

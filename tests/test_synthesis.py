@@ -736,3 +736,71 @@ def test_audit_and_synthesize_weekly_with_agenda_checks() -> None:
     audited = audit_briefing(bad_agenda_briefing, [weekly_art])
     assert any("Temporal contradiction:" in w and "agenda" in w for w in audited.quality_warnings)
     assert any("Non-Portuguese" in w and "agenda" in w for w in audited.quality_warnings)
+
+
+def test_synthesize_weekly_normalizes_aliases_and_retries_schema_error() -> None:
+    weekly_art = RawArticle(
+        source_id="bis-fsi",
+        source_name="BIS Financial Stability Institute",
+        pillar=Pillar.BUSINESS_MANAGEMENT,
+        region="GLOBAL",
+        source_type="institutional",
+        title="Stablecoin 101 across regulators",
+        url="https://www.bis.org/fsi/stablecoin-101",
+        summary="Comparativo regulatório de stablecoins.",
+    )
+    attempts = 0
+
+    class FlakyWeeklyProvider:
+        def generate_json(self, system_prompt: str, user_prompt: str) -> dict[str, object]:
+            nonlocal attempts
+            del system_prompt
+            attempts += 1
+            if attempts == 1:
+                assert "CRITICAL SCHEMA CORRECTION" not in user_prompt
+                return {"topics": []}
+            assert "CRITICAL SCHEMA CORRECTION" in user_prompt
+            return {
+                "title": "Regulação global de stablecoins avança",
+                "summary": ["BIS compara regimes regulatórios de stablecoins."],
+                "topics": [
+                    {
+                        "pillar": "business_management",
+                        "region": "GLOBAL",
+                        "canonical_title": "BIS compara regimes de stablecoins",
+                        "summary": "Estudo analisa impacto nos balanços bancários.",
+                        "sources": [
+                            {
+                                "source_name": "BIS Financial Stability Institute",
+                                "title": "Stablecoin 101 across regulators",
+                                "url": "https://www.bis.org/fsi/stablecoin-101",
+                            }
+                        ],
+                    }
+                ],
+                "next_week_agenda": [
+                    {
+                        "date": "Próximos dias",
+                        "title": "Reunião de supervisores financeiros",
+                        "summary": "Acompanhamento de regras de reserva.",
+                        "pillar": "macro_markets",
+                    }
+                ],
+            }
+
+    briefing, _grounding = BriefingSynthesizer(provider=FlakyWeeklyProvider()).synthesize_weekly(
+        edition_date=date(2026, 12, 27),
+        week_start=date(2026, 12, 21),
+        week_end=date(2026, 12, 27),
+        daily_briefings=[],
+        weekly_articles=[weekly_art],
+        indicators=build_demo_indicators(),
+        total_sources_consulted=1,
+        total_articles_analyzed=1,
+    )
+    assert attempts == 2
+    assert briefing.headline == "Regulação global de stablecoins avança"
+    assert briefing.topics[0].title == "BIS compara regimes de stablecoins"
+    assert briefing.topics[0].facts == ["Estudo analisa impacto nos balanços bancários."]
+    assert briefing.next_week_agenda[0].window == "Próximos dias"
+    assert briefing.next_week_agenda[0].event == "Reunião de supervisores financeiros"

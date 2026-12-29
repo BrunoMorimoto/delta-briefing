@@ -52,7 +52,17 @@ jobs:
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           BRIEFING_TIMEZONE: America/Sao_Paulo
-        run: uv run executive-briefing run
+        run: |
+          for attempt in 1 2; do
+            if uv run executive-briefing run; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 1 ]; then
+              echo "Attempt 1 failed; retrying in 30s..."
+              sleep 30
+            fi
+          done
+          exit 1
 
       - name: Upload briefing archive artifacts
         uses: actions/upload-artifact@v7
@@ -75,3 +85,46 @@ jobs:
           else
             echo "No new archive files to commit."
           fi
+
+      - name: Notify on pipeline failure
+        if: failure()
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: |
+          uv run python - <<'PY'
+          import os
+          from datetime import UTC, datetime
+          import httpx
+
+          api_key = os.environ.get("RESEND_API_KEY", "").strip()
+          email_from = os.environ.get("EMAIL_FROM", "").strip()
+          email_to = os.environ.get("EMAIL_TO", "").strip()
+          if not (api_key and email_from and email_to):
+              print("Skipping failure alert email: missing Resend/email env vars.")
+              raise SystemExit(0)
+
+          wf = os.environ.get("WORKFLOW_NAME", "Delta Briefing")
+          run_url = os.environ.get("RUN_URL", "")
+          stamp = datetime.now(tz=UTC).strftime("%d/%m/%Y %H:%M UTC")
+          subject = f"⚠️ Δ DELTA — Falha na execução ({wf})"
+          text = (
+              f"O workflow '{wf}' falhou após 2 tentativas em {stamp}.\n\n"
+              f"Consulte o log completo em: {run_url}\n"
+          )
+          html = (
+              f"<p>O workflow <strong>{wf}</strong> falhou após 2 tentativas em {stamp}.</p>"
+              f"<p><a href='{run_url}'>Abrir log da execução no GitHub Actions</a></p>"
+          )
+          resp = httpx.post(
+              "https://api.resend.com/emails",
+              headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+              json={"from": email_from, "to": [email_to], "subject": subject, "text": text, "html": html},
+              timeout=20.0,
+          )
+          print(f"Failure alert status: HTTP {resp.status_code}")
+          PY

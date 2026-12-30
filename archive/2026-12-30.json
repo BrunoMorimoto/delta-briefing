@@ -1,0 +1,721 @@
+{
+  "edition_type": "daily",
+  "edition_number": 5,
+  "edition_date": "2026-12-30",
+  "week_start": null,
+  "week_end": null,
+  "headline": "Ataques dos EUA a Cuba tensionam geopolítica global, enquanto CSN corre para evitar recuperação judicial no Brasil",
+  "executive_summary": [
+    "As Forças Armadas dos Estados Unidos destruíram instalações militares em Havana, gerando crise diplomática e desvios de rotas energéticas no Caribe.",
+    "O Google sofreu uma invasão cibernética que resultou no roubo do código-fonte de seus principais modelos de inteligência artificial.",
+    "A CSN negocia de última hora a antecipação de até R$ 5 bilhões em recebíveis da CSN Cimentos para evitar uma recuperação extrajudicial.",
+    "O governo indicou Rossano Maranhão para a presidência do Banco do Brasil, elevando as ações da instituição na B3."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 168225.0,
+      "unit": "pts",
+      "reference_date": "29/12/2026",
+      "delta": "+0.74%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7393.4,
+      "unit": "pts",
+      "reference_date": "29/12/2026",
+      "delta": "-0.34%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6797,
+      "unit": "BRL",
+      "reference_date": "29/12/2026",
+      "delta": "+0.0106",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.04,
+      "unit": "% a.a.",
+      "reference_date": "28/12/2026",
+      "delta": "estável",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 93.05,
+      "unit": "USD",
+      "reference_date": "22/12/2026",
+      "delta": "+1.13%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 15.43,
+      "unit": "pts",
+      "reference_date": "28/12/2026",
+      "delta": "+0.61",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "30/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "28/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "politics_regulation",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.8,
+      "title": "Ataques dos EUA a Cuba geram crise diplomática global e polarização regional",
+      "bluf": "As Forças Armadas dos Estados Unidos destruíram instalações militares e um estaleiro em Havana, deflagrando uma crise geopolítica global e condenação de aliados latino-americanos.",
+      "facts": [
+        "Na madrugada de 28 de dezembro de 2026, caças F-35 dos EUA realizaram ataques aéreos que destruíram uma instalação militar e um estaleiro no porto de Havana.",
+        "O presidente norte-americano Donald Trump justificou a ofensiva como uma medida para eliminar um suposto programa cubano de drones, mísseis e submersíveis com explosivos, cuja tecnologia poderia ter origem iraniana.",
+        "O presidente de Cuba, Miguel Díaz-Canel, negou que a ilha representasse qualquer ameaça externa e classificou a agressão militar como ilegítima, informando danos à infraestrutura e um ferido.",
+        "O presidente Luiz Inácio Lula da Silva telefonou a Díaz-Canel em 29 de dezembro para prestar solidariedade, classificando o ataque como 'inaceitável' e uma afronta à América Latina como zona de paz."
+      ],
+      "why_it_matters": "A operação militar direta contra Cuba marca uma ruptura drástica na política externa hemisférica dos EUA sob a Doutrina Monroe, elevando o risco de instabilidade regional e sanções secundárias. Para economias emergentes, a escalada tensiona o comércio internacional, pressiona preços de commodities energéticas e paralisa canais multilaterais de negociação.",
+      "perspectives": [
+        {
+          "viewpoint": "Governo dos EUA e Aliados Conservadores",
+          "argument": "Sustentam que o desmantelamento de arsenais ofensivos na ilha é uma prerrogativa de segurança nacional legítima frente a regimes autoritários na região."
+        },
+        {
+          "viewpoint": "Governo Cubano e Bloco Progressista",
+          "argument": "Argumentam que a intervenção militar viola o direito internacional, desrespeita a soberania de Estados latino-americanos e agrava deliberadamente a crise humanitária local."
+        }
+      ],
+      "executive_implications": [
+        "Empresas com exposição transfronteiriça na América Latina podem enfrentar volatilidade cambial e reavaliação de risco político em portfólios regionais.",
+        "O acirramento das sanções e a ruptura energética tendem a intensificar pressões migratórias e fluxos de refúgio no Caribe e na América Central.",
+        "A inação e a paralisia do Conselho de Segurança da ONU diante do conflito corroem a previsibilidade das regras do comércio global e do multilateralismo."
+      ],
+      "what_to_watch": "Próximas resoluções ou debates de emergência convocados no âmbito do Conselho de Segurança da ONU.",
+      "sources": [
+        {
+          "source_name": "Poder360",
+          "title": "“Paciência dos EUA com a ditadura cubana não é ilimitada”, diz Trump",
+          "url": "https://www.poder360.com.br/poder-internacional/paciencia-dos-eua-com-a-ditadura-cubana-nao-e-ilimitada-diz-trump/"
+        },
+        {
+          "source_name": "Poder360",
+          "title": "“Teremos uma Cuba livre”, diz Trump",
+          "url": "https://www.poder360.com.br/poder-internacional/teremos-uma-cuba-livre-diz-trump/"
+        },
+        {
+          "source_name": "Poder360",
+          "title": "Trump diz que armas de Cuba podem ter tecnologia iraniana",
+          "url": "https://www.poder360.com.br/poder-internacional/trump-diz-que-armas-de-cuba-podem-ter-tecnologia-iraniana/"
+        },
+        {
+          "source_name": "Poder360",
+          "title": "Em telefonema, presidente cubano agradece apoio de Lula após ataque",
+          "url": "https://www.poder360.com.br/poder-governo/em-telefonema-presidente-cubano-agradece-apoio-de-lula-apos-ataque/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "tech_ai",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.7,
+      "title": "Google sofre roubo de código-fonte de inteligência artificial em ataque cibernético",
+      "bluf": "O Google revelou que hackers roubaram o código-fonte de dois de seus principais modelos de inteligência artificial em uma invasão cibernética durante o Natal.",
+      "facts": [
+        "A invasão ocorreu em um ambiente de testes digital do Google nos dias 24 e 25 de dezembro de 2026.",
+        "Os hackers comprometeram credenciais de um funcionário para acessar e extrair cópias dos códigos dos modelos Gemini 4 Hydrogen e Gemini 4 Carbon.",
+        "A Alphabet, controladora do Google, confirmou o incidente na terça-feira, 29 de dezembro de 2026, e acionou o FBI.",
+        "Segundo especialistas de mercado, este é o primeiro caso público de roubo de código proprietário de IA de uma grande empresa do Vale do Silício."
+      ],
+      "why_it_matters": "O vazamento de códigos proprietários de ponta reduz a barreira de entrada para concorrentes e atores estatais replicarem capacidades avançadas sem o respectivo custo de pesquisa e desenvolvimento. Esse vetor eleva a vulnerabilidade da propriedade intelectual no setor de tecnologia, forçando revisões severas nas políticas de segurança de acesso e testes de grandes empresas.",
+      "perspectives": [
+        {
+          "viewpoint": "Segurança cibernética corporativa",
+          "argument": "O uso de credenciais comprometidas de funcionários demonstra que os perímetros de segurança precisam ir além da proteção tradicional, exigindo autenticação multifator avançada e monitoramento comportamental contínuo em ambientes de desenvolvimento."
+        },
+        {
+          "viewpoint": "Propriedade intelectual e geopolítica tecnológica",
+          "argument": "A exposição de arquiteturas proprietárias acelera riscos de engenharia reversa e a prática de 'distilação' de modelos, intensificando a disputa global por supremacia em inteligência artificial."
+        }
+      ],
+      "executive_implications": [
+        "Empresas de tecnologia e setores regulados devem acelerar auditorias em ambientes de teste e sandbox para mitigar riscos de exfiltração de dados proprietários.",
+        "Os custos de conformidade e capex (investimentos em ativos fixos) tendem a subir para toda a cadeia de desenvolvimento de software e IA.",
+        "Governos podem endurecer diretrizes de segurança nacional para proteger ativos críticos de inteligência artificial contra espionagem industrial."
+      ],
+      "what_to_watch": "Novas diretrizes de segurança anunciadas pelo Google ou investigações oficiais conduzidas em cooperação com o FBI.",
+      "sources": [
+        {
+          "source_name": "NeoFeed",
+          "title": "Vítima da própria criação: Google é alvo de roubo de dados da plataforma de IA Gemini",
+          "url": "https://neofeed.com.br/negocios/vitima-da-propria-criacao-google-e-alvo-de-roubo-de-dados-da-plataforma-de-ia-gemini/"
+        },
+        {
+          "source_name": "BBC Business",
+          "title": "Google says cutting-edge AI code stolen in Christmas hack",
+          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.4,
+      "title": "CSN corre contra o tempo para evitar recuperação extrajudicial",
+      "bluf": "A CSN negocia de última hora a antecipação de até R$ 5 bilhões em recebíveis da venda da CSN Cimentos para evitar uma recuperação extrajudicial até o fim do último dia útil do ano.",
+      "facts": [
+        "A companhia liderada por Benjamin Steinbruch tenta viabilizar a assinatura de um acordo de antecipação de recebíveis entre R$ 4,5 bilhões e R$ 5 bilhões, estruturado por meio de um FIP (fundo de investimento em participações).",
+        "Participam da nova estrutura de crédito os bancos Bradesco, Banco do Brasil, Morgan Stanley, Itaú e BTG, além da gestora Lumina.",
+        "A operação envolve garantias atreladas a ações da CSN Cimentos e parte da fatia de 37,5% que o grupo detém na empresa de logística MRS, avaliada em R$ 6,75 bilhões.",
+        "A urgência nas tratativas decorre do feriado bancário de 31 de dezembro, impondo que a liquidação via TED ocorra impreterivelmente no último dia útil."
+      ],
+      "why_it_matters": "A incapacidade de honrar os compromissos imediatos e concluir a injeção de liquidez pressiona a estrutura de capital da siderúrgica, ameaçando desencadear um processo formal de reestruturação de dívidas que geraria repercussões em toda a cadeia industrial e de mineração brasileira.",
+      "perspectives": [
+        {
+          "viewpoint": "Administração da CSN",
+          "argument": "Sinaliza que a recente amortização de mais de R$ 700 milhões em debêntures (títulos de dívida emitidos por empresas) comprova a solvência e a preferência por soluções de mercado em detrimento de vias judiciais."
+        },
+        {
+          "viewpoint": "Credores e mercado",
+          "argument": "Mantêm cautela e ceticismo devido ao histórico de idas e vindas nas negociações, enxergando a recuperação extrajudicial como um desfecho cada vez mais provável caso os contratos não sejam formalizados a tempo."
+        }
+      ],
+      "executive_implications": [
+        "Uma eventual falha nas negociações e o recurso à via extrajudicial podem restringir o acesso da companhia a novas linhas de crédito bancário e forçar desinvestimentos acelerados de ativos estratégicos.",
+        "Fornecedores e parceiros comerciais tendem a endurecer prazos de pagamento e exigirem garantias adicionais para mitigar o risco de inadimplência na cadeia de suprimentos."
+      ],
+      "what_to_watch": "A concretização da assinatura do acordo e a efetivação das transferências bancárias até o encerramento do último dia útil do ano.",
+      "sources": [
+        {
+          "source_name": "Pipeline Valor",
+          "title": "As 24 horas decisivas para a CSN",
+          "url": "https://pipelinevalor.globo.com/negocios/noticia/as-24-horas-decisivas-para-a-csn.ghtml"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.3,
+      "title": "Rossano Maranhão é indicado para a presidência do Banco do Brasil e ações lideram alta",
+      "bluf": "O presidente Luiz Inácio Lula da Silva indicou Rossano Maranhão para substituir Tarciana Medeiros na presidência do Banco do Brasil, impulsionando as ações da instituição em 2,54% nesta terça-feira, 29.",
+      "facts": [
+        "A indicação de Rossano Maranhão para o comando do Banco do Brasil foi formalizada por ofício do Ministério da Fazenda em 29 de dezembro de 2026.",
+        "As ações do Banco do Brasil subiram 2,54% para R$ 14,92, liderando os ganhos entre os grandes bancos listados na B3.",
+        "Rossano Maranhão, de 69 anos, é economista, funcionário de carreira desde 1976 e já havia presidido o banco entre 2004 e 2006, além de ter comandado o Banco Safra.",
+        "Tarciana Medeiros permanece no cargo até que o processo de nomeação seja concluído e aprovado pelos órgãos de governança interna da instituição."
+      ],
+      "why_it_matters": "A troca de comando sinaliza uma aposta do governo em um perfil com trânsito consolidado no mercado financeiro para lidar com os atuais desafios de crédito e inadimplência no agronegócio. A recepção positiva dos investidores reflete a expectativa de maior previsibilidade na gestão e na estratégia de alocação de capital da instituição estatal.",
+      "perspectives": [
+        {
+          "viewpoint": "Mercado financeiro e acionistas",
+          "argument": "A passagem anterior de Maranhão por grandes instituições privadas gera confiança quanto à capacidade de gestão técnica e mitigação de riscos na carteira de crédito."
+        },
+        {
+          "viewpoint": "Governança e continuidade",
+          "argument": "A necessidade de validação pelos comitês internos do banco garante o cumprimento dos trâmites regulatórios, enquanto a transição exige cautela para não descontinuar as pautas estratégicas da gestão anterior."
+        }
+      ],
+      "executive_implications": [
+        "A nova gestão pode adotar critérios mais rigorosos na concessão e renegociação de crédito voltado ao setor agropecuário.",
+        "A percepção de governança corporativa tende a influenciar o múltiplo de negociação das ações frente aos concorrentes privados."
+      ],
+      "what_to_watch": "A conclusão do processo de avaliação prévia pelos órgãos de governança do Banco do Brasil e a efetivação da posse.",
+      "sources": [
+        {
+          "source_name": "NeoFeed",
+          "title": "Do Lula 1 ao Lula 4: Rossano Maranhão volta ao BB com aposta do governo em perfil conciliador",
+          "url": "https://neofeed.com.br/negocios/do-lula-1-ao-lula-4-rossano-maranhao-volta-ao-bb-com-aposta-do-governo-em-perfil-conciliador/"
+        },
+        {
+          "source_name": "Exame Invest",
+          "title": "Ação do Banco do Brasil lidera bancos e dispara mais de 2% com troca na presidência",
+          "url": "https://exame.com/invest/mercados/banco-do-brasil-lidera-alta-entre-bancos-apos-noticia-sobre-troca-no-comando/"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.3,
+      "title": "Ataques dos EUA a Cuba alteram rotas de energia e impactam o mercado global de gás natural",
+      "bluf": "Dois petroleiros e gaseiros desviaram de rota após ataques dos EUA a Cuba, gerando apreensão sobre a segurança no Estreito da Flórida e rotas de GNL.",
+      "facts": [
+        "Dois navios transportadores de GNL (gás natural liquefeito) que seguiam para o Estreito da Flórida mudaram de curso nesta semana em direção ao Canal de Yucatán, conforme dados da Kpler citados pela MarineTraffic.",
+        "A mudança de rota ocorreu após um ataque militar dos Estados Unidos a um estaleiro naval em Havana na última segunda-feira, justificado pela Casa Branca por preocupações de segurança associadas a drones.",
+        "Cerca de 94% das exportações norte-americanas de GNL passam pelas imediações de Cuba a caminho dos mercados globais, com 72% do volume direcionado à Europa na semana anterior aos ataques.",
+        "Analistas do setor energético apontam que desvios prolongados na rota elevam custos de frete e comprimem a disponibilidade de embarcações, justamente às vésperas da implementação integral do banimento da União Europeia ao gás russo em 1 de janeiro de 2027."
+      ],
+      "why_it_matters": "O Estreito da Flórida e o Canal de Yucatán funcionam como o principal corredor logístico para a exportação de energia dos EUA. Qualquer sinal de instabilidade militar na região eleva o risco de prêmios de seguro marítimo, força rotas mais longas e pressiona os custos globais de GNL em um momento de alta vulnerabilidade para o abastecimento europeu.",
+      "perspectives": [
+        {
+          "viewpoint": "Cautela na cadeia logística",
+          "argument": "Especialistas em energia alertam que a ação militar americana cria um risco desnecessário que pode transformar uma ameaça teórica em retaliação real contra ativos críticos de exportação."
+        },
+        {
+          "viewpoint": "Segurança hemisférica",
+          "argument": "A administração norte-americana defende a intervenção como medida preventiva essencial para neutralizar o uso de capacidades militares de terceiros no Caribe e consolidar o controle energético do hemisfério ocidental."
+        }
+      ],
+      "executive_implications": [
+        "Empresas de transporte marítimo e trading de commodities podem enfrentar volatilidade acentuada nos custos de frete e necessidade de reconfiguração de rotas de longo curso no Atlântico Norte.",
+        "Compradores industriais de GNL na Europa tendem a monitorar estoques com maior rigor para mitigar eventuais atrasos pontuais decorrentes do redesenho do tráfego no Caribe."
+      ],
+      "what_to_watch": "O comportamento dos fluxos de petroleiros e navios de GNL no Estreito da Flórida nas próximas semanas e possíveis sinais de retaliação diplomática ou econômica por parte de Havana.",
+      "sources": [
+        {
+          "source_name": "OilPrice",
+          "title": "LNG Tankers Change Course After Trump’s Strikes on Cuba",
+          "url": "https://oilprice.com/Latest-Energy-News/World-News/LNG-Tankers-Change-Course-After-Trumps-Strikes-on-Cuba.html"
+        },
+        {
+          "source_name": "OilPrice",
+          "title": "Analysts Question Cuba's Threat to U.S. Oil and LNG Exports",
+          "url": "https://oilprice.com/Energy/Crude-Oil/Analysts-Question-Cubas-Threat-to-US-Oil-and-LNG-Exports.html"
+        },
+        {
+          "source_name": "OilPrice",
+          "title": "What Comes Next for Cuba After the U.S. Strikes on Havana?",
+          "url": "https://oilprice.com/Geopolitics/International/What-Comes-Next-for-Cuba-After-the-US-Strikes-on-Havana.html"
+        },
+        {
+          "source_name": "OilPrice",
+          "title": "How Long Could Cuba Hold Out Against a US Invasion?",
+          "url": "https://oilprice.com/Geopolitics/North-America/How-Long-Could-Cuba-Hold-Out-Against-a-US-Invasion.html"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.3,
+      "title": "Banco Central revisa projeção de expansão do crédito corporativo de 7,7% para 5,7% em 2027",
+      "bluf": "O Banco Central cortou de 7,7% para 5,7% a projeção de crescimento do crédito para empresas em 2027 devido aos juros restritivos.",
+      "facts": [
+        "A projeção de expansão do crédito para pessoas jurídicas em 2027 foi reduzida de 7,7% para 5,7% no Relatório de Política Monetária do Banco Central.",
+        "Para 2026, a estimativa de crescimento do crédito corporativo foi revisada de 8,2% para 5,8%.",
+        "A projeção para o crescimento do crédito total do sistema financeiro em 2027 passou de 8,8% para 7,1%.",
+        "A taxa média do crédito livre às empresas encerrou novembro em 25% ao ano, com estoque estável em R$ 1,6 trilhão."
+      ],
+      "why_it_matters": "A combinação de juros elevados e maior rigor na concessão de empréstimos restringe o capital de giro e o financiamento de investimentos corporativos. Com o aumento do spread (diferença entre o custo de captação dos bancos e os juros cobrados dos clientes), empresas com menor capacidade de barganha ou garantias enfrentam custos financeiros mais pesados, comprimindo margens operacionais.",
+      "perspectives": [
+        {
+          "viewpoint": "Visão conservadora",
+          "argument": "O aperto na concessão de empréstimos é defensivo e necessário para conter a inadimplência corporativa em um ciclo prolongado de juros altos."
+        },
+        {
+          "viewpoint": "Visão produtiva",
+          "argument": "A desaceleração acentuada do crédito compromete o planejamento de médio prazo e inviabiliza projetos industriais e de expansão de capacidade."
+        }
+      ],
+      "executive_implications": [
+        "Empresas tendem a postergar investimentos em novos equipamentos e ampliação de operações devido ao encarecimento do capital de giro.",
+        "Tesourarias corporativas precisarão buscar fontes alternativas de financiamento fora do sistema bancário tradicional, como mercado de capitais e emissão de dívida."
+      ],
+      "what_to_watch": "Divulgação dos próximos dados mensais de crédito e inadimplência pelo Banco Central.",
+      "sources": [
+        {
+          "source_name": "InfoMoney",
+          "title": "Crédito para empresas deve crescer menos que o previsto em 2027 e seguir caro",
+          "url": "https://www.infomoney.com.br/business/credito-para-empresas-deve-crescer-menos-em-2027-e-permanecer-caro/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "business_management",
+      "title": "Retomada de IPOs nos EUA",
+      "summary": "Com o mercado doméstico ainda desafiador, empresas brasileiras como Elo e QuintoAndar retomam planos de IPO (oferta pública inicial de ações) nos Estados Unidos.",
+      "source_name": "Pipeline Valor",
+      "url": "https://pipelinevalor.globo.com/mercado/noticia/de-elo-a-quintoandar-brasileiras-retomam-planos-para-ipo-nos-eua.ghtml"
+    },
+    {
+      "pillar": "politics_regulation",
+      "title": "Custos de recursos no STJ",
+      "summary": "Novas regras no STJ elevam significativamente os custos de recursos judiciais a partir de janeiro de 2027.",
+      "source_name": "JOTA",
+      "url": "https://www.jota.info/opiniao-e-analise/artigos/recorrer-ao-stj-ficara-mais-caro-o-que-muda-a-partir-de-janeiro-de-2027"
+    },
+    {
+      "pillar": "business_management",
+      "title": "Conclusão de recuperação do GPA",
+      "summary": "O GPA concluiu seu processo de recuperação extrajudicial e reduziu sua dívida líquida em R$ 2,1 bilhões.",
+      "source_name": "NeoFeed",
+      "url": "https://neofeed.com.br/negocios/gpa-conclui-recuperacao-extrajudicial-e-reduz-divida-liquida-em-r-21-bilhoes/"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Falha crítica histórica na glibc",
+      "summary": "Uma falha de segurança de 26 anos na biblioteca glibc foi descoberta, expondo servidores globais a riscos de escalação de privilégios de root.",
+      "source_name": "Hacker News Best",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+    }
+  ],
+  "next_week_agenda": [],
+  "daily_editions_synthesized": 0,
+  "sources_consulted": 23,
+  "articles_analyzed": 159,
+  "estimated_read_minutes": 11,
+  "quality_warnings": [],
+  "source_stats": [
+    {
+      "source_id": "fed-monetary",
+      "source_name": "Federal Reserve Monetary Policy",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-press",
+      "source_name": "Bank for International Settlements",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ecb-press",
+      "source_name": "European Central Bank",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "boe-news",
+      "source_name": "Bank of England",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bcb-noticias",
+      "source_name": "Banco Central do Brasil",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cvm-legislacao",
+      "source_name": "CVM Legislação",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "financial-times",
+      "source_name": "Financial Times",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "valor-investe",
+      "source_name": "Valor Investe",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-finance",
+      "source_name": "CNBC Finance",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "infomoney",
+      "source_name": "InfoMoney",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-economia",
+      "source_name": "Agência Brasil Economia",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "oilprice",
+      "source_name": "OilPrice",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 15,
+      "selected_topic_count": 4,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "brazil-journal",
+      "source_name": "Brazil Journal",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "neofeed",
+      "source_name": "NeoFeed",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 2,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "exame-invest",
+      "source_name": "Exame Invest",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-business",
+      "source_name": "BBC Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "pipeline-valor",
+      "source_name": "Pipeline Valor",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 1,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "fintechs-brasil",
+      "source_name": "Finsiders Brasil",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "poder360",
+      "source_name": "Poder360",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 4,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "camara-noticias",
+      "source_name": "Câmara dos Deputados Economia",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "jota",
+      "source_name": "JOTA",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 16,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-politica",
+      "source_name": "Agência Brasil Política",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-world",
+      "source_name": "BBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 19,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-world",
+      "source_name": "CNBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 18,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "mit-tech-review",
+      "source_name": "MIT Technology Review",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ars-technica",
+      "source_name": "Ars Technica",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "wired-ai",
+      "source_name": "Wired AI",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "hn-best",
+      "source_name": "Hacker News Best",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 12,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    }
+  ]
+}

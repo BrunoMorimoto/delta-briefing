@@ -1,24 +1,25 @@
 {
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "sources": {
     "fed-monetary": {
       "source_id": "fed-monetary",
       "source_name": "Federal Reserve Monetary Policy",
       "tier": 1,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 0,
-      "total_selected_topics": 0,
+      "total_fetched": 1,
+      "total_selected_topics": 1,
       "total_selected_radar": 0,
-      "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 1.0,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -48,6 +49,12 @@
         "2026-12-30": {
           "fetched": 0,
           "topics": 0,
+          "radar": 0,
+          "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 1,
+          "topics": 1,
           "radar": 0,
           "error": 0
         }
@@ -57,20 +64,21 @@
       "source_id": "bis-press",
       "source_name": "Bank for International Settlements",
       "tier": 1,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
       "total_fetched": 0,
       "total_selected_topics": 0,
       "total_selected_radar": 0,
       "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -98,6 +106,12 @@
           "error": 0
         },
         "2026-12-30": {
+          "fetched": 0,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
+        },
+        "2026-12-31": {
           "fetched": 0,
           "topics": 0,
           "radar": 0,
@@ -109,20 +123,21 @@
       "source_id": "ecb-press",
       "source_name": "European Central Bank",
       "tier": 1,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
       "total_fetched": 1,
       "total_selected_topics": 0,
       "total_selected_radar": 0,
       "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -154,6 +169,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 0,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -161,20 +182,21 @@
       "source_id": "bcb-noticias",
       "source_name": "Banco Central do Brasil",
       "tier": 1,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 0,
+      "total_fetched": 1,
       "total_selected_topics": 0,
       "total_selected_radar": 0,
       "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -203,6 +225,12 @@
         },
         "2026-12-30": {
           "fetched": 0,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 1,
           "topics": 0,
           "radar": 0,
           "error": 0
@@ -213,20 +241,21 @@
       "source_id": "cvm-legislacao",
       "source_name": "CVM Legislação",
       "tier": 1,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
       "total_fetched": 4,
       "total_selected_topics": 0,
       "total_selected_radar": 0,
       "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -254,6 +283,12 @@
           "error": 0
         },
         "2026-12-30": {
+          "fetched": 0,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
+        },
+        "2026-12-31": {
           "fetched": 0,
           "topics": 0,
           "radar": 0,
@@ -265,20 +300,21 @@
       "source_id": "financial-times",
       "source_name": "Financial Times",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 50,
-      "total_selected_topics": 6,
+      "total_fetched": 60,
+      "total_selected_topics": 7,
       "total_selected_radar": 2,
-      "signal_rate": 0.16,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.15,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -310,6 +346,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 10,
+          "topics": 1,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -317,20 +359,21 @@
       "source_id": "valor-investe",
       "source_name": "Valor Investe",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 32,
+      "total_fetched": 43,
       "total_selected_topics": 3,
       "total_selected_radar": 1,
-      "signal_rate": 0.125,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.093,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -362,6 +405,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 11,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -369,20 +418,21 @@
       "source_id": "cnbc-finance",
       "source_name": "CNBC Finance",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 5,
-      "total_selected_topics": 0,
+      "total_fetched": 8,
+      "total_selected_topics": 1,
       "total_selected_radar": 0,
-      "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.125,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -414,6 +464,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 3,
+          "topics": 1,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -421,20 +477,21 @@
       "source_id": "infomoney",
       "source_name": "InfoMoney",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 50,
+      "total_fetched": 60,
       "total_selected_topics": 9,
       "total_selected_radar": 1,
-      "signal_rate": 0.2,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.1667,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -466,6 +523,12 @@
           "topics": 1,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 10,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -473,20 +536,21 @@
       "source_id": "agencia-brasil-economia",
       "source_name": "Agência Brasil Economia",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 23,
+      "total_fetched": 33,
       "total_selected_topics": 2,
       "total_selected_radar": 0,
-      "signal_rate": 0.087,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.0606,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -518,6 +582,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 10,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -525,20 +595,21 @@
       "source_id": "brazil-journal",
       "source_name": "Brazil Journal",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 5,
-      "total_selected_topics": 0,
+      "total_fetched": 7,
+      "total_selected_topics": 1,
       "total_selected_radar": 1,
-      "signal_rate": 0.2,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.2857,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -570,6 +641,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 2,
+          "topics": 1,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -577,20 +654,21 @@
       "source_id": "neofeed",
       "source_name": "NeoFeed",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 31,
-      "total_selected_topics": 2,
+      "total_fetched": 40,
+      "total_selected_topics": 4,
       "total_selected_radar": 1,
-      "signal_rate": 0.0968,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.125,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -622,6 +700,12 @@
           "topics": 2,
           "radar": 1,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 9,
+          "topics": 2,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -629,20 +713,21 @@
       "source_id": "exame-invest",
       "source_name": "Exame Invest",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 36,
+      "total_fetched": 50,
       "total_selected_topics": 6,
       "total_selected_radar": 3,
-      "signal_rate": 0.25,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.18,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -674,6 +759,12 @@
           "topics": 1,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 14,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -681,20 +772,21 @@
       "source_id": "bbc-business",
       "source_name": "BBC Business",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 23,
+      "total_fetched": 31,
       "total_selected_topics": 1,
       "total_selected_radar": 0,
-      "signal_rate": 0.0435,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.0323,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -726,6 +818,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 8,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -733,20 +831,21 @@
       "source_id": "poder360",
       "source_name": "Poder360",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 50,
-      "total_selected_topics": 11,
+      "total_fetched": 60,
+      "total_selected_topics": 12,
       "total_selected_radar": 0,
-      "signal_rate": 0.22,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.2,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -778,6 +877,12 @@
           "topics": 4,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 10,
+          "topics": 1,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -785,20 +890,21 @@
       "source_id": "agencia-brasil-politica",
       "source_name": "Agência Brasil Política",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 12,
+      "total_fetched": 15,
       "total_selected_topics": 2,
       "total_selected_radar": 0,
-      "signal_rate": 0.1667,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.1333,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -830,6 +936,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 3,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -837,20 +949,21 @@
       "source_id": "bbc-world",
       "source_name": "BBC World",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 88,
-      "total_selected_topics": 2,
+      "total_fetched": 111,
+      "total_selected_topics": 3,
       "total_selected_radar": 2,
-      "signal_rate": 0.0455,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.045,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -882,6 +995,12 @@
           "topics": 1,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 23,
+          "topics": 1,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -889,20 +1008,21 @@
       "source_id": "cnbc-world",
       "source_name": "CNBC World",
       "tier": 2,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 74,
-      "total_selected_topics": 3,
+      "total_fetched": 94,
+      "total_selected_topics": 4,
       "total_selected_radar": 0,
-      "signal_rate": 0.0405,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.0426,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -934,6 +1054,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 20,
+          "topics": 1,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -941,20 +1067,21 @@
       "source_id": "mit-tech-review",
       "source_name": "MIT Technology Review",
       "tier": 3,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 6,
+      "total_fetched": 9,
       "total_selected_topics": 1,
       "total_selected_radar": 0,
-      "signal_rate": 0.1667,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.1111,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -986,6 +1113,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 3,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -993,20 +1126,21 @@
       "source_id": "ars-technica",
       "source_name": "Ars Technica",
       "tier": 3,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 22,
+      "total_fetched": 26,
       "total_selected_topics": 1,
       "total_selected_radar": 0,
-      "signal_rate": 0.0455,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.0385,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -1038,6 +1172,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 4,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -1045,20 +1185,21 @@
       "source_id": "techcrunch",
       "source_name": "TechCrunch",
       "tier": 3,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 44,
+      "total_fetched": 50,
       "total_selected_topics": 1,
-      "total_selected_radar": 2,
-      "signal_rate": 0.0682,
-      "last_edition_date": "2026-12-30",
+      "total_selected_radar": 3,
+      "signal_rate": 0.08,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -1090,6 +1231,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 6,
+          "topics": 0,
+          "radar": 1,
+          "error": 0
         }
       }
     },
@@ -1097,20 +1244,21 @@
       "source_id": "wired-ai",
       "source_name": "Wired AI",
       "tier": 3,
-      "runs": 5,
+      "runs": 6,
       "errors": 0,
-      "total_fetched": 12,
+      "total_fetched": 13,
       "total_selected_topics": 1,
-      "total_selected_radar": 0,
-      "signal_rate": 0.0833,
-      "last_edition_date": "2026-12-30",
+      "total_selected_radar": 1,
+      "signal_rate": 0.1538,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -1142,6 +1290,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 1,
+          "topics": 0,
+          "radar": 1,
+          "error": 0
         }
       }
     },
@@ -1149,20 +1303,21 @@
       "source_id": "hn-best",
       "source_name": "Hacker News Best",
       "tier": 3,
-      "runs": 5,
-      "errors": 1,
+      "runs": 6,
+      "errors": 2,
       "total_fetched": 60,
       "total_selected_topics": 2,
       "total_selected_radar": 4,
       "signal_rate": 0.1,
-      "last_edition_date": "2026-12-30",
-      "last_status": "ok",
+      "last_edition_date": "2026-12-31",
+      "last_status": "error",
       "recorded_dates": [
         "2026-12-24",
         "2026-12-25",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-24": {
@@ -1194,6 +1349,12 @@
           "topics": 0,
           "radar": 1,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 0,
+          "topics": 0,
+          "radar": 0,
+          "error": 1
         }
       }
     },
@@ -1249,18 +1410,19 @@
       "source_id": "boe-news",
       "source_name": "Bank of England",
       "tier": 1,
-      "runs": 3,
+      "runs": 4,
       "errors": 0,
       "total_fetched": 2,
       "total_selected_topics": 0,
       "total_selected_radar": 0,
       "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-28": {
@@ -1280,6 +1442,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 0,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -1287,18 +1455,19 @@
       "source_id": "oilprice",
       "source_name": "OilPrice",
       "tier": 2,
-      "runs": 3,
+      "runs": 4,
       "errors": 0,
-      "total_fetched": 36,
-      "total_selected_topics": 4,
+      "total_fetched": 51,
+      "total_selected_topics": 6,
       "total_selected_radar": 0,
-      "signal_rate": 0.1111,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.1176,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-28": {
@@ -1318,6 +1487,12 @@
           "topics": 4,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 15,
+          "topics": 2,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -1325,18 +1500,19 @@
       "source_id": "pipeline-valor",
       "source_name": "Pipeline Valor",
       "tier": 2,
-      "runs": 3,
+      "runs": 4,
       "errors": 0,
-      "total_fetched": 6,
-      "total_selected_topics": 1,
+      "total_fetched": 10,
+      "total_selected_topics": 3,
       "total_selected_radar": 1,
-      "signal_rate": 0.3333,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.4,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-28": {
@@ -1356,6 +1532,12 @@
           "topics": 1,
           "radar": 1,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 4,
+          "topics": 2,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -1363,18 +1545,19 @@
       "source_id": "fintechs-brasil",
       "source_name": "Finsiders Brasil",
       "tier": 2,
-      "runs": 3,
+      "runs": 4,
       "errors": 0,
-      "total_fetched": 4,
+      "total_fetched": 5,
       "total_selected_topics": 1,
       "total_selected_radar": 0,
-      "signal_rate": 0.25,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.2,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-28": {
@@ -1394,6 +1577,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 1,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -1401,18 +1590,19 @@
       "source_id": "camara-noticias",
       "source_name": "Câmara dos Deputados Economia",
       "tier": 1,
-      "runs": 3,
+      "runs": 4,
       "errors": 0,
-      "total_fetched": 0,
+      "total_fetched": 2,
       "total_selected_topics": 0,
       "total_selected_radar": 0,
       "signal_rate": 0.0,
-      "last_edition_date": "2026-12-30",
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-28": {
@@ -1432,6 +1622,12 @@
           "topics": 0,
           "radar": 0,
           "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 2,
+          "topics": 0,
+          "radar": 0,
+          "error": 0
         }
       }
     },
@@ -1439,18 +1635,19 @@
       "source_id": "jota",
       "source_name": "JOTA",
       "tier": 2,
-      "runs": 3,
+      "runs": 4,
       "errors": 0,
-      "total_fetched": 50,
+      "total_fetched": 67,
       "total_selected_topics": 0,
       "total_selected_radar": 3,
-      "signal_rate": 0.06,
-      "last_edition_date": "2026-12-30",
+      "signal_rate": 0.0448,
+      "last_edition_date": "2026-12-31",
       "last_status": "ok",
       "recorded_dates": [
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "daily_history": {
         "2026-12-28": {
@@ -1469,6 +1666,12 @@
           "fetched": 16,
           "topics": 0,
           "radar": 1,
+          "error": 0
+        },
+        "2026-12-31": {
+          "fetched": 17,
+          "topics": 0,
+          "radar": 0,
           "error": 0
         }
       }

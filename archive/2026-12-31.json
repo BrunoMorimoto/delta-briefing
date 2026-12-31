@@ -1,0 +1,703 @@
+{
+  "edition_type": "daily",
+  "edition_number": 6,
+  "edition_date": "2026-12-31",
+  "week_start": null,
+  "week_end": null,
+  "headline": "EUA vedam veículos chineses e Fed sinaliza juros altos; no Brasil, GPA e CSN reestruturam R$ 16,9 bi",
+  "executive_summary": [
+    "O presidente dos EUA, Donald Trump, sancionou a lei Connected Vehicle Security Act, proibindo a importação, fabricação e venda de veículos e tecnologia automotiva chinesa no país até pelo menos 2042.",
+    "O Grupo Pão de Açúcar (GPA) fechou um acordo tributário de R$ 10,2 bilhões com a PGFN (Procuradoria-Geral da Fazenda Nacional) e a Receita Federal, reduzindo seu desembolso efetivo de caixa a R$ 2,47 bilhões.",
+    "O Federal Reserve indicou a necessidade de novos aumentos na taxa de juros americana após definir a meta no intervalo de 4% a 4,25% ao ano na reunião de dezembro.",
+    "O petróleo Brent subiu 4,23%, para US$ 87,89 o barril, impulsionado pela notícia de que o governo dos EUA avalia novos ataques militares contra o Irã."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 168104.0,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "-0.07%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7331.44,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "-0.84%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6768,
+      "unit": "BRL",
+      "reference_date": "30/12/2026",
+      "delta": "-0.0029",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.07,
+      "unit": "% a.a.",
+      "reference_date": "29/12/2026",
+      "delta": "+0.03 p.p.",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 88.09,
+      "unit": "USD",
+      "reference_date": "29/12/2026",
+      "delta": "-2.24%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 15.55,
+      "unit": "pts",
+      "reference_date": "29/12/2026",
+      "delta": "+0.12",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "31/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "29/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "politics_regulation",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.9,
+      "title": "EUA sancionam lei que proíbe veículos elétricos e conectados chineses até 2042",
+      "bluf": "O presidente dos EUA, Donald Trump, sancionou a lei Connected Vehicle Security Act, proibindo a importação, fabricação e venda de veículos e tecnologia automotiva chinesa no país até pelo menos 2042.",
+      "facts": [
+        "A legislação encerra a entrada de veículos de passeio chineses e suas tecnologias conectadas no mercado norte-americano até 2042, concedendo ao Departamento de Comércio autoridade para prorrogar o veto de forma indefinida.",
+        "A lei estende a proibição sobre caminhões pesados e ônibus chineses até 2032 e aplica as mesmas restrições a veículos da Coreia do Norte, Irã e Rússia.",
+        "Uma alteração no texto final elevou o limite de participação minoritária chinesa exigido para disparar as restrições, isentando montadoras ocidentais com investidores chineses passivos, como a Mercedes-Benz.",
+        "Em medida correlata, o governo norte-americano fixou tarifas de 15% sobre a importação de cobre refinado a partir de 1º de janeiro de 2027, com previsão de elevação para 30% em 2028."
+      ],
+      "why_it_matters": "A decisão blinda a indústria automotiva norte-americana contra a entrada massiva de veículos elétricos chineses de baixo custo, garantindo margens operacionais para montadoras locais. Em contrapartida, a ausência da concorrência chinesa reduz a pressão sobre os preços dos veículos elétricos nos EUA e desacelera o ritmo de inovação e adoção dessa tecnologia no país.",
+      "perspectives": [
+        {
+          "viewpoint": "Segurança nacional e proteção industrial",
+          "argument": "Montadoras americanas e congressistas sustentam que a medida impede a concorrência desleal subsidiada por Pequim e protege a privacidade dos motoristas contra a coleta automatizada de dados veiculares."
+        },
+        {
+          "viewpoint": "Livre mercado e transição energética",
+          "argument": "O Ministério das Relações Exteriores da China e críticos da medida afirmam que o veto violaria regras internacionais de comércio e privaria os consumidores de modelos elétricos tecnologicamente avançados e acessíveis."
+        }
+      ],
+      "executive_implications": [
+        "Fabricantes chinesas de veículos elétricos tendem a redirecionar capacidade fabril e investimentos em suprimentos para a Europa e a América Latina, acirrando a disputa por participação nesses mercados.",
+        "Montadoras globais que utilizam componentes de conectividade ou baterias de fornecedores chineses precisarão reestruturar suas cadeias de suprimentos para evitar sanções ao vender nos EUA."
+      ],
+      "what_to_watch": "A publicação dos regulamentos detalhados pelo Departamento de Comércio dos EUA e eventuais contramedidas comerciais ou diplomáticas anunciadas por Pequim.",
+      "sources": [
+        {
+          "source_name": "BBC Business",
+          "title": "Trump signs legislation to ban Chinese cars from US market",
+          "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "source_name": "CNBC World",
+          "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+          "url": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.8,
+      "title": "GPA fecha acordo tributário de R$ 10,2 bilhões com a União e reduz passivo em 76%",
+      "bluf": "O Grupo Pão de Açúcar (GPA) fechou um acordo tributário de R$ 10,2 bilhões com a PGFN (Procuradoria-Geral da Fazenda Nacional) e a Receita Federal, reduzindo seu desembolso efetivo de caixa a R$ 2,47 bilhões.",
+      "facts": [
+        "A transação tributária concedeu R$ 6,22 bilhões em descontos e permitiu o abatimento de R$ 1,56 bilhão via prejuízo fiscal e base negativa de CSLL (créditos tributários decorrentes de perdas passadas).",
+        "O valor remanescente de R$ 2,47 bilhões será quitado em até 85 parcelas mensais para débitos gerais e 58 para previdenciários, com desembolsos previstos de R$ 150 milhões em 2027 e R$ 180 milhões em 2028.",
+        "Como garantia à União, o GPA deu em alienação fiduciária (transferência da propriedade como garantia de pagamento) a marca 'Pão de Açúcar', avaliada em R$ 4,59 bilhões, além da garantia do Assaí sobre R$ 2,42 bilhões por responsabilidade solidária pré-cisão de 2020.",
+        "O acordo encerra a arbitragem existente entre Assaí e GPA, além de direcionar para a amortização do débito qualquer valor a receber decorrente do litígio do GPA contra o ex-controlador Casino."
+      ],
+      "why_it_matters": "A negociação representa a terceira maior transação tributária da história do país e equaciona o principal passivo oculto do GPA após a conclusão de sua reestruturação de dívidas. Ao limitar o desembolso imediato de caixa e eliminar custos anuais de R$ 50 milhões com garantias judiciais, a varejista recupera previsibilidade financeira e libera liquidez para o seu plano operacional.",
+      "perspectives": [
+        {
+          "viewpoint": "Perspectiva da gestão do GPA",
+          "argument": "O acordo encerra incertezas jurídicas de mais de uma década, tornando o balanço da companhia financeiramente modelável para atração de novos investidores."
+        },
+        {
+          "viewpoint": "Perspectiva de governança e crédito",
+          "argument": "A inclusão da marca 'Pão de Açúcar' e do Assaí como garantidores exige execução orçamentária impecável, já que eventual inadimplência extingue os descontos e reativa a dívida integral de R$ 10,2 bilhões."
+        }
+      ],
+      "executive_implications": [
+        "Preservação do fluxo de caixa operacional de curto prazo (cerca de R$ 1 bilhão por ano), permitindo a manutenção do capex (investimentos em capital fixo) estimado em R$ 350 milhões.",
+        "Redução do contágio de risco e pacificação do litígio societário entre GPA e Assaí, delimitando os desembolsos das redes em caso de contingências retroativas."
+      ],
+      "what_to_watch": "O início do cronograma de desembolsos em 2027 e o desfecho das ações judiciais contra a matriz francesa Casino cujos valores bloqueados serão repassados à PGFN.",
+      "sources": [
+        {
+          "source_name": "Brazil Journal",
+          "title": "GPA fecha acordo que reduz dívida tributária de R$ 10 bi",
+          "url": "https://braziljournal.com/gpa-fecha-acordo-que-reduz-divida-tributaria-de-r-10-bi"
+        },
+        {
+          "source_name": "NeoFeed",
+          "title": "GPA fecha acordo bilionário com o Fisco e muda a agenda para 2027",
+          "url": "https://neofeed.com.br/negocios/gpa-fecha-acordo-bilionario-com-o-fisco-e-muda-a-agenda-para-2027/"
+        },
+        {
+          "source_name": "Pipeline Valor",
+          "title": "GPA faz a 3ª maior transação tributária do país e aliena marca à União",
+          "url": "https://pipelinevalor.globo.com/negocios/noticia/gpa-faz-a-3a-maior-transacao-tributaria-do-pais-e-aliena-marca-a-uniao.ghtml"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.8,
+      "title": "Ata do Fed sinaliza apoio a novas altas de juros nos EUA e eleva taxa neutra",
+      "bluf": "O Federal Reserve indicou a necessidade de novos aumentos na taxa de juros americana após definir a meta no intervalo de 4% a 4,25% ao ano na reunião de dezembro.",
+      "facts": [
+        "A ata do FOMC referente à reunião de 8 e 9 de dezembro revelou que quase todos os participantes preveem novas altas nos juros diante da estagnação da inflação na meta de 2%.",
+        "Alguns dirigentes ponderaram sobre aumentos maiores na taxa caso a inflação não apresentasse progresso convincente rumo à meta, embora a alta aprovada na reunião tenha sido de um quarto de ponto percentual.",
+        "O comitê elevou a estimativa mediana coletiva para a taxa de juros neutra para 3,4%, indicando ao menos dois aumentos adicionais em 2027 no gráfico de projeções (dot plot).",
+        "Os membros atribuíram a persistência das pressões inflacionárias à forte demanda por insumos para a expansão de data centers, custos de energia e repasse de tarifas comerciais."
+      ],
+      "why_it_matters": "A perspectiva de juros americanos mais altos por mais tempo eleva os rendimentos dos Treasuries, atraindo capital global para os Estados Unidos. O consequente fortalecimento do dólar reduz o diferencial de juros com mercados emergentes, limitando o espaço para corte de taxas pelo Banco Central do Brasil sem gerar volatilidade no câmbio.",
+      "perspectives": [
+        {
+          "viewpoint": "Dirigentes do Federal Reserve",
+          "argument": "Sustentam que a inflação disseminada e as novas demandas estruturais da economia exigem uma política monetária mais restritiva para evitar a desancoragem das expectativas em patamares elevados."
+        },
+        {
+          "viewpoint": "Analistas do mercado financeiro",
+          "argument": "Ponderam que a manutenção de juros restritivos por mais tempo pode elevar os custos de financiamento corporativo e desacelerar a atividade econômica nos EUA."
+        }
+      ],
+      "executive_implications": [
+        "Empresas brasileiras com dívida denominada em dólar tendem a registrar aumento no custo de rolagem dos passivos e maiores despesas financeiras com hedge.",
+        "Cadeias de suprimento dependentes de insumos importados podem sofrer repasses de preços no mercado interno devido ao fortalecimento global da moeda americana."
+      ],
+      "what_to_watch": "Divulgação dos próximos dados de emprego e inflação dos Estados Unidos no início de 2027.",
+      "sources": [
+        {
+          "source_name": "Federal Reserve Monetary Policy",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+        },
+        {
+          "source_name": "CNBC Finance",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
+          "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.7,
+      "title": "Petróleo salta mais de 4% com potencial ofensiva dos EUA contra o Irã e incidentes no Estreito de Ormuz",
+      "bluf": "O petróleo Brent subiu 4,23%, para US$ 87,89 o barril, impulsionado pela notícia de que o governo dos EUA avalia novos ataques militares contra o Irã.",
+      "facts": [
+        "No encerramento das negociações de 2026, o barril de petróleo Brent subiu US$ 3,57 (4,23%), atingindo US$ 87,89, enquanto o WTI avançou 4,47%, cotado a US$ 79,77.",
+        "O presidente dos EUA, Donald Trump, reuniu-se com a equipe de segurança nacional em Mar-a-Lago para avaliar bombardeios contra Teerã com o objetivo de forçar o país a retornar às negociações diplomáticas.",
+        "A Guarda Revolucionária do Irã declarou ter atingido múltiplos petroleiros no Estreito de Ormuz — canal por onde passa cerca de uma quinta parte do petróleo mundial —, relato contestado por forças americanas, mas sob alerta da UKMTO (agência de segurança marítima britânica).",
+        "Rebeldes Houthis reivindicaram ofensivas contra estruturas de energia da Saudi Aramco nas regiões de Yanbu, Jazan e Najran, na Arábia Saudita, ampliando o risco operacional na infraestrutura do Oriente Médio.",
+        "Contrabalançando a pressão altista, a EIA (Agência de Informação de Energia dos EUA) reportou um aumento de 5 milhões de barris nos estoques comerciais de petróleo norte-americanos na semana encerrada em 25 de dezembro, ante expectativa de queda de 2,1 milhões."
+      ],
+      "why_it_matters": "A escalada militar no Oriente Médio reintroduz um prêmio de risco expressivo nas commodities energéticas, elevando os custos de frete marítimo e seguro para petroleiros no Estreito de Ormuz. Essa alta repassa pressões inflacionárias imediatas às cadeias globais de combustíveis, o que pode retardar o ritmo de flexibilização monetária das autoridades centrais nas economias desenvolvidas.",
+      "perspectives": [
+        {
+          "viewpoint": "Analistas de commodities e mercado financeiro",
+          "argument": "Sustentam que as cotações devem manter um prêmio geopolítico inflado ao longo do primeiro semestre de 2027 enquanto a segurança na rota de Ormuz não for restabelecida."
+        },
+        {
+          "viewpoint": "Modelos fundamentais de oferta e demanda",
+          "argument": "Apontam que o acúmulo de estoques nos EUA e a recuperação da produção global projected para 2027 tendem a limitar ralis sustentados nos preços na ausência de interrupção física prolongada da oferta."
+        }
+      ],
+      "executive_implications": [
+        "Empresas dos setores de logística, aviação e transporte intensivo podem enfrentar revisões de custos operacionais e alta imediata no valor dos combustíveis.",
+        "Importadores e refinarias tendem a exigir maiores garantias de cobertura de seguro de carga, pressionando as margens de intermediação no comércio internacional.",
+        "A volatilidade no preço do barril pode desancorar as expectativas de inflação de curto prazo, influenciando as trajetórias de taxa de juros do Federal Reserve e do Banco Central do Brasil."
+      ],
+      "what_to_watch": "A deliberação formal da Casa Branca sobre os ataques ao Irã e os relatórios operacionais do tráfego marítimo pelo Estreito de Ormuz nos primeiros dias de janeiro de 2027.",
+      "sources": [
+        {
+          "source_name": "Financial Times",
+          "title": "Oil rises as Trump considers new strikes on Iran",
+          "url": "https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893"
+        },
+        {
+          "source_name": "OilPrice",
+          "title": "Oil Prices Jump 4.5% as Trump Weighs New Iran Strikes",
+          "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html"
+        },
+        {
+          "source_name": "OilPrice",
+          "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
+          "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "evolving",
+      "relevance_score": 8.6,
+      "title": "CSN fecha antecipação de R$ 6,7 bilhões e afasta risco de recuperação extrajudicial",
+      "bluf": "A CSN assinou e liquidou a antecipação de R$ 6,7 bilhões em recebíveis da venda de sua divisão de cimentos, afastando o risco de recuperação extrajudicial no encerramento do balanço de 2026.",
+      "facts": [
+        "Em 30 de dezembro de 2026, a companhia concluiu a operação envolvendo R$ 5,53 bilhões à vista via FIP Merry (gerido pela Geribá Investimentos) e R$ 1,13 bilhão adiantados diretamente pela compradora chinesa Huaxin Building.",
+        "A estrutura garantiu o aporte do sindicato bancário liderado pela área de special situations (divisão voltada a reestruturação e ativos estressados) do Itaú BBA, além de recursos da XP e do Santander.",
+        "Os recursos serão integralmente destinados a amortizar 80% de um empréstimo-ponte de US$ 960 milhões mais juros, impedindo a quebra de covenants (cláusulas contratuais de proteção financeira) de seus bonds (títulos de dívida emitidos no exterior).",
+        "A alienação total da CSN Cimentos havia sido fechada em novembro de 2026 por R$ 12,7 bilhões, restando R$ 2,39 bilhões a serem pagos pela Huaxin na conclusão definitiva do negócio em 2027."
+      ],
+      "why_it_matters": "A injeção de liquidez nas últimas horas do exercício social de 2026 evita o vencimento antecipado em cascata de obrigações bilionárias da siderúrgica. Ao converter recebíveis futuros de uma alienação de ativos em caixa imediato, a empresa substitui uma pesada dívida corporativa de curto prazo por capital de desalavancagem, eliminando a ameaça iminente de reestruturação judicial ou extrajudicial.",
+      "perspectives": [
+        {
+          "viewpoint": "Visão da gestão de caixa e alívio operacional",
+          "argument": "A antecipação preserva os direitos de voto da CSN sobre a unidade de cimentos até o fechamento definitivo da venda, garantindo governança sem comprometer os compromissos com debenturistas e credores externos."
+        },
+        {
+          "viewpoint": "Visão do mercado de crédito corporativo",
+          "argument": "A necessidade de estruturar uma operação complexa via fundo multinível reforça a restrição severa de crédito para empresas altamente alavancadas em ambiente de juros elevados."
+        }
+      ],
+      "executive_implications": [
+        "A eliminação do risco iminente de calote tende a reduzir o rendimento exigido nos títulos da empresa negociados no mercado secundário exterior.",
+        "A quitação do empréstimo-ponte pode liberar limites de crédito junto aos grandes bancos brasileiros expostos ao grupo siderúrgico.",
+        "O cumprimento dos compromissos financeiros melhora as condições para a conclusão de vendas adicionais de ativos não operacionais ao longo de 2027."
+      ],
+      "what_to_watch": "A liquidação da parcela remanescente de R$ 2,39 bilhões e a conclusão formal do fechamento da transação com a Huaxin durante o primeiro semestre de 2027.",
+      "sources": [
+        {
+          "source_name": "NeoFeed",
+          "title": "O que vem a seguir para a CSN após alívio de R$ 6,6 bilhões",
+          "url": "https://neofeed.com.br/negocios/o-que-vem-a-seguir-para-a-csn-apos-alivio-de-r-66-bilhoes/"
+        },
+        {
+          "source_name": "Pipeline Valor",
+          "title": "CSN acerta R$ 6,7 bi de adiantamento com bancos e chineses",
+          "url": "https://pipelinevalor.globo.com/negocios/noticia/csn-consegue-r-67-bi-com-bancos-e-chineses.ghtml"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "politics_regulation",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 7.8,
+      "title": "CMN aprova linha de crédito de R$ 3 bilhões com risco da União para empresas aéreas",
+      "bluf": "O CMN (Conselho Monetário Nacional) aprovou a regulamentação de R$ 3 bilhões em empréstimos operados pelo Banco do Brasil com garantia da União para recompor o caixa de companhias aéreas em 2027.",
+      "facts": [
+        "O CMN regulamentou, em 30 de dezembro de 2026, a concessão de até R$ 3 bilhões em financiamentos destinados ao capital de giro (recursos para custear a operação diária) de empresas de aviação doméstica.",
+        "Os empréstimos serão concedidos pelo Banco do Brasil com risco integral assumido pela União, taxa de juros vinculada ao CDI (taxa média de juros do mercado interbancário) e quitação prevista até 17 de dezembro de 2027.",
+        "Empresas com mais de 5% de participação no mercado doméstico poderão contratar até R$ 972 milhões por grupo econômico, enquanto as demais companhias dividirão um limite de R$ 84 milhões.",
+        "As aéreas que acessaram a linha emergencial de maio de 2026 precisarão quitar os débitos anteriores antes de obter novos recursos, sendo que valores não contratados até 29 de março de 2027 poderão ser redistribuídos pelo CMN."
+      ],
+      "why_it_matters": "A transferência do risco de crédito para a União alivia o estrangulamento financeiro das companhias aéreas provocado pela alta contínua do querosene de aviação ao longo de 2026. A medida previne a descontinuidade de rotas comerciais ao dar fôlego operacional ao setor, embora transfira eventuais perdas por inadimplência para o orçamento público.",
+      "perspectives": [
+        {
+          "viewpoint": "Estabilização operacional e de malha",
+          "argument": "O aporte com funding público garante capital de giro às operadoras, evitando cancelamento de voos e falências operacionais em meio à pressão de custos globais de combustíveis."
+        },
+        {
+          "viewpoint": "Agravamento de passivos fiscais",
+          "argument": "A absorção integral das garantias pelo Tesouro Nacional expõe os cofres públicos a eventuais calotes corporativos em um setor historicamente marcado por volatilidade financeira."
+        }
+      ],
+      "executive_implications": [
+        "Companhias aéreas tendem a priorizar a liquidação dos financiamentos de 2026 no início do ano para liberar o teto individual de contratação antes do prazo limite de redistribuição de saldos.",
+        "Fornecedores de leasing e insumos aeronáuticos podem perceber menor risco de inadimplência no cumprimento das obrigações de curto prazo das aéreas brasileiras."
+      ],
+      "what_to_watch": "Data-limite de 29 de março de 2027 para a solicitação dos recursos antes da redistribuição de saldos pelo CMN.",
+      "sources": [
+        {
+          "source_name": "Poder360",
+          "title": "Aéreas terão até R$ 3 bilhões em crédito com risco da União",
+          "url": "https://www.poder360.com.br/poder-economia/aereas-terao-ate-r-3-bilhoes-em-credito-com-risco-da-uniao/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "tech_ai",
+      "title": "Balanço de cibersegurança em 2026 aponta alta em violações críticas",
+      "summary": "Levantamento anual de incidentes cibernéticos em 2026 indicou aumento expressivo em ataques contra infraestruturas críticas, agências federais e vazamentos de dados em massa.",
+      "source_name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Agentes autônomos de IA elevam riscos à privacidade dos usuários",
+      "summary": "A expansão de agentes autônomos de inteligência artificial traz novos desafios para a privacidade e a conformidade regulatória de dados ao automatizar tarefas diárias.",
+      "source_name": "Wired AI",
+      "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/"
+    }
+  ],
+  "next_week_agenda": [],
+  "daily_editions_synthesized": 0,
+  "sources_consulted": 24,
+  "articles_analyzed": 180,
+  "estimated_read_minutes": 13,
+  "quality_warnings": [],
+  "source_stats": [
+    {
+      "source_id": "fed-monetary",
+      "source_name": "Federal Reserve Monetary Policy",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-press",
+      "source_name": "Bank for International Settlements",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ecb-press",
+      "source_name": "European Central Bank",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "boe-news",
+      "source_name": "Bank of England",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bcb-noticias",
+      "source_name": "Banco Central do Brasil",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cvm-legislacao",
+      "source_name": "CVM Legislação",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "financial-times",
+      "source_name": "Financial Times",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "valor-investe",
+      "source_name": "Valor Investe",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 11,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-finance",
+      "source_name": "CNBC Finance",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 3,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "infomoney",
+      "source_name": "InfoMoney",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-economia",
+      "source_name": "Agência Brasil Economia",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "oilprice",
+      "source_name": "OilPrice",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 15,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "brazil-journal",
+      "source_name": "Brazil Journal",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "neofeed",
+      "source_name": "NeoFeed",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "exame-invest",
+      "source_name": "Exame Invest",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 14,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-business",
+      "source_name": "BBC Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 8,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "pipeline-valor",
+      "source_name": "Pipeline Valor",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "fintechs-brasil",
+      "source_name": "Finsiders Brasil",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "poder360",
+      "source_name": "Poder360",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "camara-noticias",
+      "source_name": "Câmara dos Deputados Economia",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "jota",
+      "source_name": "JOTA",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 17,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-politica",
+      "source_name": "Agência Brasil Política",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 3,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-world",
+      "source_name": "BBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 23,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-world",
+      "source_name": "CNBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 20,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "mit-tech-review",
+      "source_name": "MIT Technology Review",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 3,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ars-technica",
+      "source_name": "Ars Technica",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "wired-ai",
+      "source_name": "Wired AI",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "hn-best",
+      "source_name": "Hacker News Best",
+      "tier": 3,
+      "status": "error",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": "Server error '502 Bad Gateway' for url 'https://hnrss.org/best?count=15'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502"
+    }
+  ]
+}

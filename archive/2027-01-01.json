@@ -1,0 +1,695 @@
+{
+  "edition_type": "daily",
+  "edition_number": 7,
+  "edition_date": "2027-01-01",
+  "week_start": null,
+  "week_end": null,
+  "headline": "Tensões geopolíticas no Oriente Médio impulsionam alta do petróleo, enquanto tributação de 5% sobre LCI e LCA entra em vigor no Brasil",
+  "executive_summary": [
+    "O presidente Donald Trump negou uma ofensiva militar imediata contra o Irã, mas o impasse no Estreito de Ormuz sustentou o maior ganho anual do petróleo em cinco anos.",
+    "A cobrança de 5% de Imposto de Renda sobre novas emissões de LCI, LCA, CRI, CRA e LIG entra em vigor neste 1º de janeiro de 2027, mantendo a isenção apenas para títulos antigos.",
+    "O governo dos EUA assinou uma proclamação elevando as tarifas sobre automóveis de passeio e peças essenciais importados do Canadá de 25% para 35%.",
+    "O Brasil atingiu 84,6 milhões de consumidores negativados, forçando corporações a reestruturar a cobrança de dívidas para evitar perdas diretas no fluxo de caixa."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 168104.0,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "-0.07%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7331.44,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "-0.84%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6768,
+      "unit": "BRL",
+      "reference_date": "31/12/2026",
+      "delta": "estável",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.06,
+      "unit": "% a.a.",
+      "reference_date": "30/12/2026",
+      "delta": "-0.01 p.p.",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 88.09,
+      "unit": "USD",
+      "reference_date": "29/12/2026",
+      "delta": "-2.24%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 16.82,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "+1.27",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "01/01/2027",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "30/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "politics_regulation",
+      "region": "GLOBAL",
+      "status": "evolving",
+      "relevance_score": 8.7,
+      "title": "Tensões no Estreito de Ormuz impulsionam alta anual do petróleo e mantêm juros globais sob pressão",
+      "bluf": "O presidente Donald Trump negou uma ofensiva militar imediata contra o Irã, mas o impasse no Estreito de Ormuz sustentou o maior ganho anual do petróleo em cinco anos.",
+      "facts": [
+        "O petróleo Brent encerrou 2026 cotado a US$ 90,33 o barril, acumulando valorização de 48% no ano devido às interrupções no tráfego comercial pelo Estreito de Ormuz.",
+        "O presidente dos EUA, Donald Trump, reuniu sua equipe de segurança em Mar-a-Lago para avaliar opções militares, mas afirmou na véspera de Ano Novo que não há ataques iminentes planejados contra o Irã.",
+        "O ministro das Relações Exteriores iraniano, Abbas Araghchi, declarou que as forças armadas do país estão prontas para responder a qualquer nova agressão após o colapso do acordo preliminar firmado em junho de 2026.",
+        "A substituição de Benjamin Netanyahu por Gadi Eisenkot no cargo de primeiro-ministro de Israel em dezembro de 2026 alterou a dinâmica bilateral, sem planos imediatos para novos ataques maciços conjuntos."
+      ],
+      "why_it_matters": "A restrição prolongada ao fluxo de navios no Estreito de Ormuz mantém o choque de oferta de energia ativo, sustentando a inflação global em patamares elevados. Esse cenário pressiona para cima os rendimentos das Treasuries (títulos do Tesouro americano), reduzindo o espaço para cortes nas taxas de juros globais.",
+      "perspectives": [
+        {
+          "viewpoint": "Analistas de segurança e geopolítica",
+          "argument": "Avaliam que a ausência de negociações diretas e a continuidade dos ataques a embarcações podem estender o conflito por todo o ano de 2027."
+        },
+        {
+          "viewpoint": "Assessores econômicos da Casa Branca",
+          "argument": "Divergem sobre a eficácia de novas ações militares, ponderando que bombardeios adicionais podem encarecer ainda mais a energia sem forçar uma solução diplomática."
+        }
+      ],
+      "executive_implications": [
+        "O encarecimento continuado dos combustíveis tende a pressionar as margens operacionais de setores intensivos em transporte e logística.",
+        "A manutenção das taxas dos títulos americanos em níveis elevados pode restringir o fluxo de capital para mercados emergentes e sustentar a volatilidade cambial."
+      ],
+      "what_to_watch": "A evolução do tráfego marítimo escoltado no Golfo Pérsico e os desdobramentos da intermediação diplomática conduzida pelo Catar.",
+      "sources": [
+        {
+          "source_name": "BBC World",
+          "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+          "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "source_name": "BBC World",
+          "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+          "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "source_name": "CNBC World",
+          "title": "Will the Iran war end in 2027? Why experts see a prolonged standoff",
+          "url": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html"
+        },
+        {
+          "source_name": "CNBC World",
+          "title": "Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+          "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.5,
+      "title": "Tributação de 5% sobre novas LCI e LCA altera custo de captação e renda fixa",
+      "bluf": "A cobrança de 5% de Imposto de Renda sobre novas emissões de LCI, LCA, CRI, CRA e LIG entra em vigor neste 1º de janeiro de 2027, mantendo a isenção apenas para títulos antigos.",
+      "facts": [
+        "A alíquota de 5% de Imposto de Renda passa a incidir sobre emissões a partir de 1º de janeiro de 2027 para LCI (Letras de Crédito Imobiliário), LCA (Letras de Crédito do Agronegócio), CRI (Certificados de Recebíveis Imobiliários), CRA (Certificados de Recebíveis do Agronegócio) e LIG (Letras Imobiliárias Garantidas), enquanto papéis integralizados até 31 de dezembro de 2026 seguem isentos até o vencimento.",
+        "Com a nova cobrança, a rentabilidade de uma LCI necessária para empatar com um CDB (Certificado de Depósito Bancário) de 100% do CDI (Certificado de Depósito Interbancário) em prazos acima de dois anos subiu de 85% para 89,5% do CDI.",
+        "Permanecem totalmente isentas de Imposto de Renda a caderneta de poupança, as debêntures incentivadas (títulos de dívida corporativa para infraestrutura) e a LCD (Letra de Crédito do Desenvolvimento).",
+        "A tabela regressiva tradicional de Imposto de Renda (entre 22,5% e 15%) continua inalterada para CDBs, Tesouro Direto e debêntures comuns."
+      ],
+      "why_it_matters": "A redução do benefício fiscal encarece o financiamento imobiliário e do agronegócio, pois os bancos precisam oferecer taxas maiores para atrair investidores em novas emissões. O movimento altera a dinâmica de alocação no mercado financeiro brasileiro, comprimindo a vantagem relativa desses títulos frente a CDBs com liquidez diária e debêntures incentivadas.",
+      "perspectives": [
+        {
+          "viewpoint": "Visão das instituições emissoras e gestoras",
+          "argument": "Destaca que a elevação da taxa mínima de atratividade exige aumento no spread (diferencial de juros oferecido), o que deve ser repassado ao custo final do crédito imobiliário e agrícola."
+        },
+        {
+          "viewpoint": "Visão de alocadores e consultores tributários",
+          "argument": "Pondera que a proximidade de retorno entre títulos tributados e isentos diminui o incentivo para prender capital em papéis de longo prazo sem liquidez imediata."
+        }
+      ],
+      "executive_implications": [
+        "Bancos e emissoras imobiliárias tendem a registrar alta no custo de funding (captação de recursos para empréstimos), pressionando as margens do crédito consignado, imobiliário e rural.",
+        "Investidores sujeitos ao imposto mínimo sobre a alta renda podem preferir ativos tributados como CDBs, cujo IR recolhido permite abater a obrigação fiscal anual ao contrário dos papéis isentos."
+      ],
+      "what_to_watch": "Divulgação dos primeiros relatórios de emissão bancária e fluxo de captação de janeiro de 2027 para medir o volume de migração de recursos rumo a debêntures incentivadas.",
+      "sources": [
+        {
+          "source_name": "InfoMoney",
+          "title": "Isenção acaba para novas LCI e LCA; veja como fica o imposto da renda fixa em 2027",
+          "url": "https://www.infomoney.com.br/onde-investir/isencao-acaba-para-novas-lci-e-lca-veja-como-fica-o-imposto-da-renda-fixa-em-2027/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "GLOBAL",
+      "status": "new",
+      "relevance_score": 8.2,
+      "title": "EUA elevam tarifas sobre automóveis e autopeças do Canadá para 35%",
+      "bluf": "O governo dos EUA assinou uma proclamação elevando as tarifas sobre automóveis de passeio e peças essenciais importados do Canadá de 25% para 35%.",
+      "facts": [
+        "O presidente dos EUA, Donald Trump, assinou uma proclamação aumentando as alíquotas de importação sobre veículos de passeio e autopeças canadenses de 25% para 35%, com vigência prevista para até uma semana após a publicação oficial pelo Departamento de Comércio.",
+        "A elevação tarifária baseia-se na Seção 232 da Lei de Expansão Comercial de 1962 (dispositivo legal norte-americano para proteção de setores estratégicos por segurança nacional), ficando abaixo do teto de 50% anteriormente ameaçado para 1º de janeiro de 2027.",
+        "O primeiro-ministro do Canadá, Mark Carney, classificou a medida como injustificada, afirmando que a decisão viola o CUSMA (Acordo Canadá-Estados Unidos-México) e prometeu retaliação rápida caso as tarifas entrem em vigor.",
+        "Analistas e lideranças do setor alertam que a cadeia automotiva norte-americana opera sob o modelo just-in-time (produção enxuta com estoques de autopeças para cerca de um dia), o que pode paralisar linhas de montagem em poucas semanas e elevar os preços finais dos veículos."
+      ],
+      "why_it_matters": "A medida atinge uma das cadeias fabris mais integradas do mundo, que emprega 1,92 milhão de trabalhadores nos EUA, México e Canadá. O aumento do custo de componentes importados encarece a produção automotiva na América do Norte, transferindo custos para o consumidor final e aumentando o risco de gargalos operacionais imediatos devido à escassez de peças.",
+      "perspectives": [
+        {
+          "viewpoint": "Governo dos EUA (Casa Branca)",
+          "argument": "Afirma que a elevação tarifária responde a medidas retaliatórias anteriores de Ottawa e busca proteger a indústria nacional e a segurança da base fabril americana."
+        },
+        {
+          "viewpoint": "Governo do Canadá e representantes da indústria",
+          "argument": "Sustentam que as alíquotas desrespeitam os compromissos do CUSMA, desorganizam a logística transfronteiriça de montagem e elevam custos para indústrias e consumidores de ambos os lados da fronteira."
+        }
+      ],
+      "executive_implications": [
+        "Montadoras e fornecedores com operações integradas na América do Norte podem enfrentar compressão de margens e interrupções logísticas nas linhas de montagem.",
+        "A elevação nos custos de peças e veículos tende a renovar a pressão sobre a inflação de bens duráveis no mercado americano.",
+        "Empresas de máquinas agrícolas e equipamentos de construção podem sofrer encarecimento de insumos metálicos e componentes importados."
+      ],
+      "what_to_watch": "Publicação formal da notificação pelo Departamento de Comércio dos EUA no Registro Federal e a definição do pacote de retaliação comercial pelo governo canadense.",
+      "sources": [
+        {
+          "source_name": "Financial Times",
+          "title": "Trump to hit Canadian cars with 35% tariff in escalation of trade war",
+          "url": "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1"
+        },
+        {
+          "source_name": "OilPrice",
+          "title": "Trump’s Proposed 50% Tariffs Threaten North America’s Auto Industry",
+          "url": "https://oilprice.com/Energy/Energy-General/Trumps-Proposed-50-Tariffs-Threaten-North-Americas-Auto-Industry.html"
+        },
+        {
+          "source_name": "BBC Business",
+          "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss"
+        },
+        {
+          "source_name": "CNBC World",
+          "title": "Trump hikes Canada auto tariffs to 35%",
+          "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.1,
+      "title": "Recorde de 84,6 milhões de inadimplentes pressiona caixa corporativo e expõe gargalo judiciário",
+      "bluf": "O Brasil atingiu 84,6 milhões de consumidores negativados, forçando corporações a reestruturar a cobrança de dívidas para evitar perdas diretas no fluxo de caixa.",
+      "facts": [
+        "O volume de consumidores inadimplentes no Brasil atingiu o recorde de 84,6 milhões de pessoas, segundo o Mapa da Inadimplência da Serasa Experian.",
+        "O endividamento das famílias alcançou 81,6%, com 29,3% das famílias registrando contas em atraso e 12,2% sem condições de quitação, aponta a Pesquisa de Endividamento e Inadimplência do Consumidor (Peic) da CNC.",
+        "Quase uma em cada cinco famílias endividadas compromete mais da metade de sua renda mensal com o pagamento de dívidas.",
+        "Os tribunais brasileiros registraram 40,9 milhões de novos processos em 2025, pico histórico medido pelo Conselho Nacional de Justiça (CNJ) que congestiona a recuperação de crédito na fase de execução judicial."
+      ],
+      "why_it_matters": "O envelhecimento da carteira inadimplida corrói diretamente a liquidez corporativa e exige maior provisionamento para devedores duvidosos nos balanços. A dependência do modelo contencioso tradicional estagna o capital no gargalo da fase de execução do Judiciário, exigindo a adoção de segmentação preditiva e cobrança baseada em dados para evitar a desvalorização dos haveres.",
+      "perspectives": [
+        {
+          "viewpoint": "Recuperação orientada a dados",
+          "argument": "Especialistas em crédito defendem abandonar a judicialização generalizada em favor da triagem analítica, priorizando acordos extrajudiciais em carteiras com real capacidade de pagamento."
+        },
+        {
+          "viewpoint": "Gargalo estrutural do Judiciário",
+          "argument": "Advogados e gestores ressaltam que o acúmulo de execuções não pagas gera despesas com custas e honorários sem converter sentenças em liquidez efetiva para os credores."
+        }
+      ],
+      "executive_implications": [
+        "A alta taxa de comprometimento de renda das famílias pode forçar varejistas e prestadores de serviço a elevar o provisionamento contra calotes, reduzindo as margens operacionais líquidas.",
+        "Empresas tendem a revisar suas réguas de concessão de crédito e reestruturar os departamentos de recuperação para focar em cobranças preventivas antes do vencimento dos títulos."
+      ],
+      "what_to_watch": "Divulgação dos próximos balanços corporativos de varejo e serviços para avaliar o impacto do provisionamento nos resultados operacionais.",
+      "sources": [
+        {
+          "source_name": "Finsiders Brasil",
+          "title": "Cobrar mais ou cobrar melhor? O que o recorde de endividamento exige das empresas",
+          "url": "https://finsidersbrasil.com.br/credito-digital/cobrar-mais-ou-cobrar-melhor-o-que-o-recorde-de-endividamento-exige-das-empresas/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "business_management",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 7.9,
+      "title": "Fintechs brasileiras listadas nos EUA fecham 2026 com queda média de 30%",
+      "bluf": "As ações de fintechs e plataformas brasileiras negociadas em Nova York acumularam desvalorização média de 30,23% em 2026, pressionadas pela elevação da inadimplência e por mudanças fiscais.",
+      "facts": [
+        "Entre 31 de dezembro de 2025 e 31 de dezembro de 2026, as ações de Inter (-54,60%), Stone (-51,66%), Nubank (-23,95%) e PagBank (-20,02%) registraram queda, enquanto a XP apresentou o menor recuo (-0,92%).",
+        "A deterioração da qualidade do crédito no terceiro trimestre de 2026 levou PagBank, Stone e PicPay a reduzirem suas projeções oficiais de desempenho (guidance) comunicadas ao mercado.",
+        "O Congresso aprovou em dezembro de 2026 o aumento da CSLL (Contribuição Social sobre o Lucro Líquido) dos bancos e fintechs de 20% para 25%, com vigência a partir de abril de 2027.",
+        "Apesar da retração das cotações, o lucro líquido conjunto de sete fintechs somou R$ 9,16 bilhões no terceiro trimestre de 2026, um avanço de 2,5% em relação ao trimestre anterior, beneficiado pelos cortes da Selic de 15% para 13,75% ao ano."
+      ],
+      "why_it_matters": "A desvalorização reflete o aumento no custo do capital e a compressão das margens esperadas diante da elevação da inadimplência. A alta da taxa da CSLL a partir de 2027 impõe uma redução direta no retorno sobre o patrimônio líquido (ROE), forçando as empresas a priorizar a eficiência operacional e a disciplina na concessão de crédito em detrimento do crescimento acelerado de usuários.",
+      "perspectives": [
+        {
+          "viewpoint": "Resiliência operacional e geração de caixa",
+          "argument": "Defensores do setor apontam que a expansão dos lucros no terceiro trimestre comprova a maturidade dos modelos de negócios para gerar resultado mesmo sob condições macroeconômicas adversas."
+        },
+        {
+          "viewpoint": "Cautela com rentabilidade futura",
+          "argument": "Investidores institucionais ponderam que os cortes em projeções operacionais combinados ao aumento da carga tributária limitam a reprecificação dos papéis no curto prazo."
+        }
+      ],
+      "executive_implications": [
+        "Neobancos e fintechs tendem a endurecer os critérios de concessão de crédito não garantido ao longo do primeiro semestre de 2027 para mitigar provisões contra devedores duvidosos.",
+        "O aumento da alíquota da CSLL em abril de 2027 pode levar a revisões nos planos de investimento em tecnologia (capex) e no volume de dividendos distribuídos aos acionistas."
+      ],
+      "what_to_watch": "Divulgação dos balanços financeiros do quarto trimestre de 2026 e o início da vigência da nova alíquota da CSLL em abril de 2027.",
+      "sources": [
+        {
+          "source_name": "Finsiders Brasil",
+          "title": "Fintechs brasileiras perdem 30% em média nos EUA em 2026; Inter tem a maior queda",
+          "url": "https://finsidersbrasil.com.br/noticias-sobre-fintechs/fintechs-brasileiras-perdem-30-em-media-nos-eua-em-2026-inter-tem-a-maior-queda/"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "politics_regulation",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 7.7,
+      "title": "CNJ bloqueia R$ 1,2 bilhão em precatórios de Mato Grosso na primeira intervenção administrativa contra irregularidades",
+      "bluf": "O CNJ (Conselho Nacional de Justiça) suspendeu o pagamento de R$ 1,2 bilhão em precatórios (títulos de dívidas do Poder Público reconhecidas pela Justiça) emitidos em Mato Grosso, inaugurando seu mecanismo de auditoria administrativa sobre execuções judiciais.",
+      "facts": [
+        "Em 30 de dezembro de 2026, o ministro Edson Fachin acolheu pedido da AGU (Advocacia-Geral da União) e da Funai (Fundação Nacional dos Povos Indígenas) para suspender sete precatórios relativos a indenizações por desapropriação na Terra Indígena Parabubure.",
+        "A AGU sustentou que os títulos foram expedidos antes do trânsito em julgado (encerramento definitivo do processo sem possibilidade de recurso) e em desrespeito à ordem cronológica de pagamentos.",
+        "A análise do caso caberá à recém-criada Câmara de Conformidade de Precatórios do CNJ, colegiado de sete membros instituído sob o respaldo da Emenda Constitucional nº 143/2026."
+      ],
+      "why_it_matters": "A decisão inaugura uma camada de filtragem administrativa sobre requisições judiciais, reduzindo a exposição da União a desembolsos indevidos por falhas processuais. No entanto, a criação dessa instância revisora eleva a volatilidade e o risco de prazo no mercado secundário de direitos creditórios.",
+      "perspectives": [
+        {
+          "viewpoint": "Defesa da conformidade e sustentabilidade fiscal",
+          "argument": "AGU e CNJ argumentam que a checagem prévia evita fraudes bilionárias e garante que o orçamento público cumpra rigorosamente as filas de preferência constitucional."
+        },
+        {
+          "viewpoint": "Incerteza no mercado de ativos judiciais",
+          "argument": "Securitizadoras e investidores de dívida pública avaliam que a revisão administrativa de títulos já expedidos amplia o risco de iliquidez e eleva o custo de capital para o segmento."
+        }
+      ],
+      "executive_implications": [
+        "Gestores de fundos de direitos creditórios podem aumentar as taxas de desconto (spreads de risco) na aquisição de precatórios federais oriundos da 1ª instância.",
+        "Departamentos jurídicos e tesourarias corporativas tendem a revisar auditorias de pré-aquisição para atestar o esgotamento de recursos em fases de execução."
+      ],
+      "what_to_watch": "A publicação da pauta da Câmara de Conformidade de Precatórios do CNJ para a primeira sessão de julgamento do mérito do caso.",
+      "sources": [
+        {
+          "source_name": "JOTA",
+          "title": "CNJ abre primeiro procedimento para apurar fraude em precatório e suspende R$ 1,2 bi",
+          "url": "https://www.jota.info/justica/cnj-abre-primeiro-procedimento-para-apurar-fraude-em-precatorio-e-suspende-r-12-bi"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "tech_ai",
+      "title": "Governo dos EUA obtém opção de participação em startup de IA",
+      "summary": "A Administração Federal de Aviação dos EUA (FAA) firmou acordo que concede à agência a opção de adquirir até 10% de uma startup de inteligência artificial contratada para otimizar o gerenciamento do tráfego aéreo.",
+      "source_name": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Falhas de privacidade em apps de IA para desktop expõem dados",
+      "summary": "Ferramentas de inteligência artificial para desktop como Claude e ChatGPT acenderam alertas de cibersegurança após relatórios revelarem o envio não autorizado de títulos de chats e códigos locais a rastreadores externos.",
+      "source_name": "Hacker News Best",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+    }
+  ],
+  "next_week_agenda": [],
+  "daily_editions_synthesized": 0,
+  "sources_consulted": 18,
+  "articles_analyzed": 127,
+  "estimated_read_minutes": 12,
+  "quality_warnings": [],
+  "source_stats": [
+    {
+      "source_id": "fed-monetary",
+      "source_name": "Federal Reserve Monetary Policy",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-press",
+      "source_name": "Bank for International Settlements",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ecb-press",
+      "source_name": "European Central Bank",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "boe-news",
+      "source_name": "Bank of England",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bcb-noticias",
+      "source_name": "Banco Central do Brasil",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cvm-legislacao",
+      "source_name": "CVM Legislação",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "financial-times",
+      "source_name": "Financial Times",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "valor-investe",
+      "source_name": "Valor Investe",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-finance",
+      "source_name": "CNBC Finance",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "infomoney",
+      "source_name": "InfoMoney",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-economia",
+      "source_name": "Agência Brasil Economia",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "oilprice",
+      "source_name": "OilPrice",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 7,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "brazil-journal",
+      "source_name": "Brazil Journal",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "neofeed",
+      "source_name": "NeoFeed",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "exame-invest",
+      "source_name": "Exame Invest",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 3,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-business",
+      "source_name": "BBC Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 5,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "pipeline-valor",
+      "source_name": "Pipeline Valor",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "fintechs-brasil",
+      "source_name": "Finsiders Brasil",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "poder360",
+      "source_name": "Poder360",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "camara-noticias",
+      "source_name": "Câmara dos Deputados Economia",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "jota",
+      "source_name": "JOTA",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 16,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-politica",
+      "source_name": "Agência Brasil Política",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-world",
+      "source_name": "BBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 15,
+      "selected_topic_count": 3,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-world",
+      "source_name": "CNBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 17,
+      "selected_topic_count": 3,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "mit-tech-review",
+      "source_name": "MIT Technology Review",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ars-technica",
+      "source_name": "Ars Technica",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "wired-ai",
+      "source_name": "Wired AI",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "hn-best",
+      "source_name": "Hacker News Best",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 15,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    }
+  ]
+}

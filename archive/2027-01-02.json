@@ -1,0 +1,528 @@
+{
+  "edition_type": "daily",
+  "edition_number": 8,
+  "edition_date": "2027-01-02",
+  "week_start": null,
+  "week_end": null,
+  "headline": "EUA e Israel lançam ofensiva militar contra o Irã e elevam risco no mercado global de energia",
+  "executive_summary": [
+    "Após dias de incerteza geopolítica no Oriente Médio, os Estados Unidos e Israel iniciaram uma ofensiva militar conjunta contra o Irã, visando Teerã e o líder supremo Mojtaba Khamenei.",
+    "Em 1º de janeiro de 2027, entraram em vigor a consolidação obrigatória de dados no crédito rotativo pelo Banco Central e as medidas de contenção de gastos e reoneração do pacote fiscal."
+  ],
+  "indicators": [
+    {
+      "id": "ibovespa",
+      "name": "Ibovespa",
+      "value": 168104.0,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "-0.07%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "B3 / Yahoo"
+    },
+    {
+      "id": "sp500",
+      "name": "S&P 500",
+      "value": 7331.44,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "-0.84%",
+      "display_tier": "pulse",
+      "delta_polarity": "up_good",
+      "source_name": "FRED"
+    },
+    {
+      "id": "usd-brl-ptax",
+      "name": "USD/BRL (PTAX)",
+      "value": 5.6768,
+      "unit": "BRL",
+      "reference_date": "31/12/2026",
+      "delta": "estável",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "us-10y-treasury",
+      "name": "US 10Y Treasury",
+      "value": 5.06,
+      "unit": "% a.a.",
+      "reference_date": "30/12/2026",
+      "delta": "-0.01 p.p.",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "brent-oil",
+      "name": "Petróleo Brent",
+      "value": 88.09,
+      "unit": "USD",
+      "reference_date": "29/12/2026",
+      "delta": "-2.24%",
+      "display_tier": "pulse",
+      "delta_polarity": "neutral",
+      "source_name": "FRED"
+    },
+    {
+      "id": "vix",
+      "name": "VIX (Risco)",
+      "value": 16.82,
+      "unit": "pts",
+      "reference_date": "30/12/2026",
+      "delta": "+1.27",
+      "display_tier": "pulse",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    },
+    {
+      "id": "selic-meta",
+      "name": "Selic Meta",
+      "value": 13.75,
+      "unit": "% a.a.",
+      "reference_date": "02/01/2027",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "ipca-12m",
+      "name": "IPCA 12m",
+      "value": 4.82,
+      "unit": "% (12m)",
+      "reference_date": "01/11/2026",
+      "delta": "+0.19 p.p.",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "BCB SGS"
+    },
+    {
+      "id": "fed-funds",
+      "name": "Fed Funds",
+      "value": 4.14,
+      "unit": "% a.a.",
+      "reference_date": "30/12/2026",
+      "delta": "estável",
+      "display_tier": "anchor",
+      "delta_polarity": "up_stress",
+      "source_name": "FRED"
+    }
+  ],
+  "topics": [
+    {
+      "pillar": "macro_markets",
+      "region": "GLOBAL",
+      "status": "evolving",
+      "relevance_score": 8.9,
+      "title": "EUA e Israel lançam ofensiva militar contra o Irã e elevam risco no mercado global de energia",
+      "bluf": "Após dias de incerteza geopolítica no Oriente Médio, os Estados Unidos e Israel iniciaram uma ofensiva militar conjunta contra o Irã, visando Teerã e o líder supremo Mojtaba Khamenei.",
+      "facts": [
+        "Em 2 de janeiro de 2027, forças dos EUA e de Israel realizaram ataques aéreos coordenados contra alvos no Irã, atingindo instalações em Teerã e a liderança do regime.",
+        "A Casa Branca fundamentou a intervenção em um relatório desclassificado do NCTC (Centro Nacional de Contraterrorismo, na sigla em inglês), divulgado em 31 de dezembro de 2026, apontando o avanço de planos iranianos contra alvos americanos e aliados.",
+        "O documento do NCTC registrou a desarticulação de operações atribuídas ao Irã ou a grupos alinhados ao regime em diversos países ao longo de 2026, incluindo planos de sabotagem e ataques no Reino Unido, Austrália, Alemanha, Peru e EUA.",
+        "A decisão do presidente Donald Trump antecede em poucos dias a posse da nova maioria democrata no Congresso americano, intensificando a disputa política em Washington sobre o conflito."
+      ],
+      "why_it_matters": "A deflagração de confrontos diretos na região reacende os temores de interrupção no fornecimento pelo Estreito de Ormuz, pressionando os preços do petróleo e elevando os rendimentos das Treasuries (títulos da dívida soberana dos EUA). O consequente encarecimento da energia e o aperto nas condições financeiras mundiais tendem a retardar a flexibilização monetária pelos principais bancos centrais.",
+      "perspectives": [
+        {
+          "viewpoint": "Governo dos EUA e inteligência militar",
+          "argument": "A intervenção é justificada como medida preventiva indispensável para neutralizar a expansão das capacidades operacionais e os ataques planejados pela Força Quds da Guarda Revolucionária no exterior."
+        },
+        {
+          "viewpoint": "Liderança política e militar iraniana",
+          "argument": "Teerã promete retaliação direta, sustentada por uma estrutura de poder mais dogmática e militarizada disposta a enfrentar o aumento da presença militar ocidental na região."
+        }
+      ],
+      "executive_implications": [
+        "A alta da volatilidade nas cotações de combustíveis tende a repassar custos operacionais adicionais às cadeias globais de suprimento e transporte.",
+        "A busca por proteção em dólar e a elevação das taxas dos títulos americanos podem pressionar o câmbio em mercados emergentes e aumentar o custo de captação corporativa externa."
+      ],
+      "what_to_watch": "A magnitude das retaliações iranianas nas próximas horas e o impacto sobre os contratos futuros de petróleo na reabertura dos mercados globais.",
+      "sources": [
+        {
+          "source_name": "Financial Times",
+          "title": "US and Israel launch strikes against Iran as Middle East war reignites",
+          "url": "https://www.ft.com/content/374f9b50-d1ec-422e-ad4b-47c06352010b"
+        },
+        {
+          "source_name": "Financial Times",
+          "title": "Trump pins legacy on revival of Iran war",
+          "url": "https://www.ft.com/content/b7d2e8a5-a02a-42ac-a1dd-1584455cd311?syn-25a6b1a6=1"
+        },
+        {
+          "source_name": "Financial Times",
+          "title": "Trump gambles against battle-hardened Iran",
+          "url": "https://www.ft.com/content/01183fa8-c6a2-4106-98cb-d3b879bd9219?syn-25a6b1a6=1"
+        },
+        {
+          "source_name": "InfoMoney",
+          "title": "O que diz o relatório de inteligência dos EUA para legitimar a ofensiva contra o Irã",
+          "url": "https://www.infomoney.com.br/mundo/casa-branca-relatorio-inteligencia-operacoes-ira/"
+        }
+      ],
+      "confidence_note": null,
+      "full_text_enriched": true
+    },
+    {
+      "pillar": "macro_markets",
+      "region": "BR",
+      "status": "new",
+      "relevance_score": 8.4,
+      "title": "Entram em vigor novas regras para o crédito rotativo e diretrizes do pacote fiscal no Brasil",
+      "bluf": "Em 1º de janeiro de 2027, entraram em vigor a consolidação obrigatória de dados no crédito rotativo pelo Banco Central e as medidas de contenção de gastos e reoneração do pacote fiscal.",
+      "facts": [
+        "Instituições financeiras e de pagamento passaram a obrigatoriamente consultar dados consolidados de crédito via Sistema de Informações de Créditos (SCR) e Open Finance para monitorar o uso recorrente do rotativo a partir de 1º de janeiro de 2027.",
+        "A restrição que exige a redução gradual e impede o aumento de limites de crédito para clientes com saldo financiado no rotativo em 3 ou mais faturas nos 6 meses anteriores entra em vigor em 1º de julho de 2027.",
+        "O pacote fiscal (Lei Complementar nº 239/2026, Emenda Constitucional nº 143/2026 e Lei nº 15.888) entrou em vigor projetando arrecadação extra de R$ 15,1 bilhões em 2027 e economia potencial de até R$ 56 bilhões no Orçamento de 2027.",
+        "Foi estabelecido um corte linear adicional de 10 pontos percentuais em incentivos fiscais (totalizando 20%), com vigência em 1º de janeiro de 2027 para o Imposto de Renda e em 1º de março de 2027 para PIS, Cofins, CSLL e IPI, preservando o Simples Nacional e a Zona Franca de Manaus.",
+        "As regras do arcabouço fiscal foram alteradas para reduzir o teto de crescimento real das despesas federais de 2,5% para 2,0% ao ano caso o resultado primário fique abaixo do piso da meta fiscal, com gatilho de 1,8% em caso de alta da dívida."
+      ],
+      "why_it_matters": "O monitoramento integrado de crédito eleva a rigorosidade na concessão de limites e pode conter a inadimplência estrutural do consumo, enquanto a reoneração tributária e os gatilhos no crescimento de gastos buscam estancar a trajetória de crescimento da dívida pública. A combinação reduz o ímpeto de consumo no curto prazo e eleva o custo fiscal para empresas beneficiadas por isenções, ajustando as condições de liquidez na economia.",
+      "perspectives": [
+        {
+          "viewpoint": "Fortalecimento do perfil de crédito e responsabilidade fiscal",
+          "argument": "O acompanhamento cruzado entre instituições pelo BC mitiga o risco de sobre-endividamento das famílias, enquanto o pacote fiscal estabelece regras mais rígidas para impedir a expansão de despesas sem contrapartida de receita."
+        },
+        {
+          "viewpoint": "Pressão sobre o fluxo de caixa corporativo e restrição ao consumo",
+          "argument": "A redução de incentivos tributários eleva a carga sobre empresas a partir de março de 2027, enquanto o limite compulsório ao crédito rotativo pode retrair as vendas do varejo dependentes de financiamento bancário."
+        }
+      ],
+      "executive_implications": [
+        "Empresas beneficiadas por incentivos em PIS, Cofins, CSLL e IPI devem recalibrar seus planejamentos orçamentários para a elevação de tributos a partir de 1º de março de 2027.",
+        "Instituições financeiras e redes de varejo com cartões próprios tendem a revisar seus modelos de análise de risco e provisionamento antes da entrada em vigor dos cortes compulsórios de limite em julho de 2027."
+      ],
+      "what_to_watch": "Início dos efeitos da reoneração de PIS, Cofins, CSLL e IPI em 1º de março de 2027 e a entrada em vigor da restrição aos limites do rotativo em 1º de julho de 2027.",
+      "sources": [
+        {
+          "source_name": "Agência Brasil Economia",
+          "title": "Cartões de crédito terão novas regras a partir de janeiro",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cartoes-de-credito-terao-novas-regras-partir-de-janeiro"
+        },
+        {
+          "source_name": "Agência Brasil Economia",
+          "title": "Pacote fiscal: veja mudanças que começam a valer nesta sexta-feira",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pacote-fiscal-veja-mudancas-que-comecam-valer-nesta-sexta-feira"
+        }
+      ],
+      "confidence_note": "Baseado em fonte única; aguardar confirmação independente.",
+      "full_text_enriched": true
+    }
+  ],
+  "radar": [
+    {
+      "pillar": "tech_ai",
+      "title": "Retorno de SPACs",
+      "summary": "O retorno das SPACs (empresas de propósito específico de aquisição criadas para abrir o capital de empresas) tem atraído fabricantes de robótica para ofertas públicas.",
+      "source_name": "TechCrunch",
+      "url": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/"
+    },
+    {
+      "pillar": "tech_ai",
+      "title": "Avanço da IA física",
+      "summary": "O forte crescimento da inteligência artificial aplicada à robótica industrial no último ano revelou desafios e gargalos estruturais nas cadeias de suprimentos globais.",
+      "source_name": "Ars Technica",
+      "url": "https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/"
+    }
+  ],
+  "next_week_agenda": [],
+  "daily_editions_synthesized": 0,
+  "sources_consulted": 18,
+  "articles_analyzed": 90,
+  "estimated_read_minutes": 5,
+  "quality_warnings": [],
+  "source_stats": [
+    {
+      "source_id": "fed-monetary",
+      "source_name": "Federal Reserve Monetary Policy",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bis-press",
+      "source_name": "Bank for International Settlements",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ecb-press",
+      "source_name": "European Central Bank",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "boe-news",
+      "source_name": "Bank of England",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bcb-noticias",
+      "source_name": "Banco Central do Brasil",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cvm-legislacao",
+      "source_name": "CVM Legislação",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "financial-times",
+      "source_name": "Financial Times",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 3,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "valor-investe",
+      "source_name": "Valor Investe",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-finance",
+      "source_name": "CNBC Finance",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "infomoney",
+      "source_name": "InfoMoney",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 1,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-economia",
+      "source_name": "Agência Brasil Economia",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 2,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "oilprice",
+      "source_name": "OilPrice",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 3,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "brazil-journal",
+      "source_name": "Brazil Journal",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "neofeed",
+      "source_name": "NeoFeed",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "exame-invest",
+      "source_name": "Exame Invest",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 4,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-business",
+      "source_name": "BBC Business",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "pipeline-valor",
+      "source_name": "Pipeline Valor",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "fintechs-brasil",
+      "source_name": "Finsiders Brasil",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "poder360",
+      "source_name": "Poder360",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "camara-noticias",
+      "source_name": "Câmara dos Deputados Economia",
+      "tier": 1,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "jota",
+      "source_name": "JOTA",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 9,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "agencia-brasil-politica",
+      "source_name": "Agência Brasil Política",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "bbc-world",
+      "source_name": "BBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 11,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "cnbc-world",
+      "source_name": "CNBC World",
+      "tier": 2,
+      "status": "ok",
+      "fetched_count": 5,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "mit-tech-review",
+      "source_name": "MIT Technology Review",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 1,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "ars-technica",
+      "source_name": "Ars Technica",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 6,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "techcrunch",
+      "source_name": "TechCrunch",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 2,
+      "selected_topic_count": 0,
+      "selected_radar_count": 1,
+      "error_message": null
+    },
+    {
+      "source_id": "wired-ai",
+      "source_name": "Wired AI",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 0,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    },
+    {
+      "source_id": "hn-best",
+      "source_name": "Hacker News Best",
+      "tier": 3,
+      "status": "ok",
+      "fetched_count": 10,
+      "selected_topic_count": 0,
+      "selected_radar_count": 0,
+      "error_message": null
+    }
+  ]
+}
